@@ -49,4 +49,4 @@ The text was rewritten and shortened, and most code examples were rewritten. No 
 
 The dashboard list in `no-ai-design-slop` is based on the signs published by [Juliano Faccioni](https://www.instagram.com/reel/DfprYblibPD/), rewritten.
 
-The remaining skills and all templates are original to this repository. `templates/backend-laravel` starts from [laravel/laravel](https://github.com/laravel/laravel), and `templates/mobile-expo` uses the default icons and settings from [create-expo-app](https://github.com/expo/expo). Both are MIT licensed. The web template installs the Figtree font from npm (SIL Open Font License).
+The remaining skills and all templates are original to this repository. `templates/backend-laravel` starts from [laravel/laravel](https://github.com/laravel/laravel), and `templates/mobile-expo` uses the default icons and settings from [create-expo-app](https://github.com/expo/expo). Both are MIT licensed. The web template installs the Bricolage Grotesque and Figtree fonts from npm (SIL Open Font License).

@@ -35,6 +35,10 @@ src/shared/              cliente HTTP e interface compartilhada
 
 O Painel usa dados de exemplo de `sample.ts`, e as mudanças feitas nele somem ao recarregar. A marca d'água avisa isso: remova-a quando ligar os seus dados.
 
+## Direção
+
+Três palavras guiam as escolhas: **acolhedor, claro, confiável**. O gesto próprio é o fio curvo que liga um bloco ao que depende dele. Troque as palavras pelas da sua marca antes de mudar fontes, cantos ou cores.
+
 ## Cores
 
 A paleta nasce de uma cor principal, em HSB, no topo de `src/app/globals.css`:

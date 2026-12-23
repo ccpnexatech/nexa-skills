@@ -9,7 +9,7 @@ interface Props {
 
 export function TeamFilter({ people, selected, onSelect }: Props) {
   return (
-    <fieldset className="flex -space-x-1.5">
+    <fieldset className="flex -space-x-1">
       <legend className="sr-only">Filtrar por pessoa</legend>
       {people.map((person) => (
         <button
@@ -20,7 +20,7 @@ export function TeamFilter({ people, selected, onSelect }: Props) {
           title={person.name}
           onMouseDown={keepSelection}
           onClick={() => onSelect(selected === person.id ? null : person.id)}
-          className="grid size-10 place-items-center rounded-full transition-transform hover:z-10 hover:-translate-y-0.5"
+          className="grid size-11 place-items-center rounded-full transition-transform hover:z-10 hover:-translate-y-1 active:translate-y-0"
         >
           <Avatar person={person} active={selected === person.id} />
         </button>

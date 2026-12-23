@@ -10,7 +10,7 @@ import { Links } from './links'
 import { TaskBar } from './task-bar'
 import { TeamFilter } from './team-filter'
 
-const ROW = 'h-[4.5rem]'
+const ROW = 'h-18'
 
 export function PlannerBoard({ planner, people }: { planner: Planner; people: Person[] }) {
   const [drag, setDrag] = useState<{ id: string; move: Move } | null>(null)
@@ -31,8 +31,8 @@ export function PlannerBoard({ planner, people }: { planner: Planner; people: Pe
     <section aria-label="Planejamento da semana" className="rounded-card bg-surface shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
         <div>
-          <h2 className="font-semibold text-xl tracking-tight">{pendingHeadline(planner.tasks)}</h2>
-          <p className="text-muted">Arraste um bloco e os que dependem dele vão junto.</p>
+          <h2 className="font-semibold text-lg">{pendingHeadline(planner.tasks)}</h2>
+          <p className="mt-1 text-muted">Arraste um bloco e os que dependem dele vão junto.</p>
         </div>
         <TeamFilter people={people} selected={person} onSelect={setPerson} />
       </div>
@@ -109,18 +109,22 @@ function TaskLabel({ task, people, onToggle }: LabelProps) {
         aria-label={`${task.title} confirmada`}
         onMouseDown={keepSelection}
         onClick={() => onToggle(task.id)}
-        className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted/70 text-on-action transition-colors hover:border-action aria-pressed:border-action aria-pressed:bg-action"
+        className="group -mx-2 grid size-11 shrink-0 place-items-center rounded-full"
       >
-        <svg viewBox="0 0 12 12" className="size-3 fill-none stroke-current" aria-hidden="true">
+        <span className="grid size-6 place-items-center rounded-full border-2 border-muted/70 text-on-action transition-[background-color,border-color,scale] group-hover:border-action group-active:scale-90 group-aria-pressed:border-action group-aria-pressed:bg-action">
           {task.confirmed ? (
-            <path
-              d="m2.5 6.5 2.5 2.5 4.5-5"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <svg viewBox="0 0 12 12" className="size-3 fill-none stroke-current" aria-hidden="true">
+              <path
+                d="m2.5 6.5 2.5 2.5 4.5-5"
+                pathLength="1"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="draw-check"
+              />
+            </svg>
           ) : null}
-        </svg>
+        </span>
       </button>
       <span className="min-w-0 flex-1 leading-snug">
         <span className="block truncate font-semibold">{task.title}</span>
@@ -152,7 +156,7 @@ function TaskSummary({ task, followers }: { task: Task; followers: number }) {
 /** Soft columns instead of grid lines. */
 function DayColumns() {
   return (
-    <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5 gap-1.5">
+    <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5 gap-1">
       {DAYS.map((day) => (
         <span key={day} className="rounded-control bg-page" />
       ))}

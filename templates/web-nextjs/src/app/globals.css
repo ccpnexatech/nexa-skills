@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* True when the dark theme is on, chosen by the visitor or by the system. */
+@custom-variant is-dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="system"] *) {
+      @slot;
+    }
+  }
+}
+
 /*
  * Golden palette: choose the main color in HSB and the rest is calculated.
  *   accent  hue - 137.5 degrees, same saturation, brightness 95%
@@ -17,47 +29,81 @@
   --light: hwb(var(--h) calc(0.382 * 81%) 19%);
   --dark: hwb(var(--h) calc((1 - var(--s)) * var(--b) * 38.2%) calc((1 - var(--b) * 0.382) * 100%));
 
-  color-scheme: light;
+  /* Near-black, still in the brand's hue. */
+  --deep: color-mix(in oklab, var(--dark) 76%, black);
+
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: only light;
 }
 
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 /* Every surface, line and text tone is a mix of the four colors and white. */
 @theme inline {
   --color-*: initial;
-  --color-page: light-dark(color-mix(in oklab, var(--light) 7%, white), var(--dark));
-  --color-raised: light-dark(white, color-mix(in oklab, var(--light) 36%, var(--dark)));
-  --color-surface: light-dark(white, color-mix(in oklab, var(--light) 9%, var(--dark)));
+  --color-page: light-dark(color-mix(in oklab, var(--light) 8%, white), var(--deep));
+  --color-surface: light-dark(
+    color-mix(in oklab, var(--light) 1.5%, white),
+    color-mix(in oklab, var(--light) 9%, var(--deep))
+  );
+  --color-raised: light-dark(
+    color-mix(in oklab, var(--light) 1.5%, white),
+    color-mix(in oklab, var(--light) 32%, var(--deep))
+  );
   --color-soft: light-dark(
-    color-mix(in oklab, var(--light) 16%, white),
-    color-mix(in oklab, var(--light) 18%, var(--dark))
+    color-mix(in oklab, var(--light) 17%, white),
+    color-mix(in oklab, var(--light) 18%, var(--deep))
   );
   --color-line: light-dark(
     color-mix(in oklab, var(--light) 38%, white),
-    color-mix(in oklab, var(--light) 34%, var(--dark))
+    color-mix(in oklab, var(--light) 38%, var(--deep))
   );
-  --color-ink: light-dark(var(--dark), color-mix(in oklab, var(--light) 12%, white));
+  --color-ink: light-dark(var(--dark), color-mix(in oklab, var(--light) 10%, white));
   --color-muted: light-dark(
     color-mix(in oklab, var(--dark) 74%, white),
-    color-mix(in oklab, var(--light) 40%, white)
+    color-mix(in oklab, var(--light) 28%, color-mix(in oklab, white 78%, var(--deep)))
   );
-  --color-action: light-dark(var(--primary), var(--light));
-  --color-on-action: light-dark(white, var(--dark));
-  --color-accent: var(--accent);
+  /* Calmer in the dark theme, where a vivid color glows. */
+  --color-action: light-dark(var(--primary), color-mix(in oklab, var(--light) 82%, white));
+  --color-on-action: light-dark(white, var(--deep));
+  --color-accent: light-dark(var(--accent), color-mix(in oklab, var(--accent) 84%, white));
   --color-on-accent: var(--dark);
   --color-accent-soft: light-dark(
     color-mix(in oklab, var(--accent) 28%, white),
-    color-mix(in oklab, var(--accent) 24%, var(--dark))
+    color-mix(in oklab, var(--accent) 22%, var(--deep))
+  );
+  --color-accent-line: light-dark(
+    color-mix(in oklab, var(--accent) 62%, var(--dark)),
+    var(--accent)
   );
 
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-sans: "Figtree Variable", system-ui, sans-serif;
-  --radius-control: 0.875rem;
+
+  /* Each step is 1.25 times the previous one. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.9375rem;
+  --text-3xl: 2.4375rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out);
+
+  --radius-control: 0.75rem;
   --radius-card: 1.5rem;
   --shadow-card:
-    0 1px 2px color-mix(in oklab, var(--dark) 5%, transparent),
-    0 8px 24px color-mix(in oklab, var(--dark) 5%, transparent);
+    0 2px 4px color-mix(in oklab, var(--dark) 3%, transparent),
+    0 12px 32px color-mix(in oklab, var(--dark) 6%, transparent);
 }
 
 body {
@@ -68,14 +114,53 @@ body {
   line-height: 1.6;
 }
 
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+}
+
 button {
   cursor: pointer;
   user-select: none;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-action);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+/* The check is drawn when a block is confirmed. */
+.draw-check {
+  stroke-dasharray: 1;
+  animation: draw-check 200ms var(--ease-out);
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Skeletons breathe slowly, so waiting looks calm. */
+.skeleton {
+  background: var(--color-soft);
+  animation: skeleton 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,5 +169,6 @@ button {
   *::after {
     transition-duration: 1ms;
     animation-duration: 1ms;
+    animation-iteration-count: 1;
   }
 }

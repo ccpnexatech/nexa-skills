@@ -13,8 +13,23 @@ export interface ScheduleInput {
   startsAt: string
 }
 
+export interface FieldErrors {
+  customerName?: string
+  date?: string
+  time?: string
+}
+
+/** Says beside each field what is missing. Empty when the form can be sent. */
+export function checkFields(customerName: string, date: string, time: string): FieldErrors {
+  return {
+    ...(customerName.trim() ? {} : { customerName: 'Escreva o nome de quem vem.' }),
+    ...(parseLocalDateTime(date, '00:00') ? {} : { date: 'Use uma data válida, como 10/01/2031.' }),
+    ...(parseLocalDateTime('01/01/2031', time) ? {} : { time: 'Use uma hora válida, como 09:00.' }),
+  }
+}
+
 const MESSAGES: Record<string, string> = {
-  APPOINTMENT_IN_THE_PAST: 'Escolha um horário no futuro.',
+  APPOINTMENT_IN_THE_PAST: 'Esse horário já passou. Escolha um no futuro.',
   SLOT_ALREADY_TAKEN: 'Esse horário já foi reservado. Escolha outro.',
   VALIDATION_FAILED: 'Confira o nome, a data e a hora.',
   API_UNAVAILABLE: 'Não conseguimos falar com o servidor. Tente de novo.',

@@ -32,13 +32,14 @@ const { primary, accent, light, dark } = goldenPalette(MAIN)
 const colors = {
   transparent: 'transparent',
   page: tint(light, 0.09),
-  surface: hex(WHITE),
+  surface: tint(light, 0.015),
   soft: tint(light, 0.18),
   line: tint(dark, 0.45),
   ink: hex(dark),
   muted: tint(dark, 0.74),
   action: hex(primary),
   accent: hex(accent),
+  'on-action': hex(WHITE),
   'accent-soft': tint(accent, 0.28),
 }
 

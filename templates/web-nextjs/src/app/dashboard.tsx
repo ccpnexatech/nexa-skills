@@ -27,8 +27,8 @@ export function Dashboard() {
 
   return (
     <>
-      <h1 className="font-semibold text-3xl tracking-tight">Semana da oficina</h1>
-      <p className="mt-1 text-muted">Segunda a sexta, com dados de exemplo</p>
+      <h1 className="font-semibold text-2xl sm:text-3xl">Semana da oficina</h1>
+      <p className="mt-2 text-muted">Segunda a sexta, com dados de exemplo</p>
 
       <section aria-label="Resumo" className="my-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
         <KpiCard

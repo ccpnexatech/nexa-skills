@@ -17,8 +17,6 @@ interface Props {
   onHint: (anchor: Anchor | null) => void
 }
 
-const percent = (hours: number) => `${(hours / WEEK_HOURS) * 100}%`
-
 export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
   const grab = useRef<{ x: number; hourWidth: number } | null>(null)
 
@@ -60,14 +58,18 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
 
   const look = task.confirmed
     ? 'bg-action text-on-action'
-    : 'border-2 border-accent border-dashed bg-accent-soft text-ink'
+    : 'border-2 border-accent-line border-dashed bg-accent-soft text-ink'
 
   return (
     <button
       type="button"
       aria-label={`${task.title}, ${task.client}, ${formatRange(task)}`}
       aria-roledescription="bloco móvel"
-      style={{ left: percent(task.start), width: percent(task.hours) }}
+      // Moves with transform, which does not recalculate the layout.
+      style={{
+        width: `${(task.hours / WEEK_HOURS) * 100}%`,
+        translate: `${(task.start / task.hours) * 100}%`,
+      }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={() => release(on.onDrop)}
@@ -77,7 +79,7 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
       onFocus={(event) => showHint(event.currentTarget)}
       onBlur={() => on.onHint(null)}
       onKeyDown={handleKeyDown}
-      className={`absolute inset-y-3.5 touch-none select-none truncate rounded-control px-3.5 text-left font-semibold text-sm transition-[left,opacity] duration-200 ${look} ${
+      className={`absolute inset-y-3 left-0 touch-none select-none overflow-hidden whitespace-nowrap rounded-control px-3 sm:px-4 text-left font-semibold text-sm tabular-nums transition-[translate,opacity,box-shadow] hover:shadow-card focus-visible:transition-none ${look} ${
         dragging ? 'z-10 cursor-grabbing shadow-card' : 'cursor-grab'
       } ${dimmed ? 'opacity-40' : ''}`}
     >

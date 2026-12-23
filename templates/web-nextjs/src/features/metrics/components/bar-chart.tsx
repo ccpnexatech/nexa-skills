@@ -14,8 +14,8 @@ export function BarChart({ subject, bars }: { subject: string; bars: Bar[] }) {
   return (
     <figure className="rounded-card bg-surface p-6 shadow-card sm:p-8">
       <figcaption>
-        <h2 className="font-semibold text-xl tracking-tight">{loadHeadline(bars)}</h2>
-        <p className="text-muted">{subject}</p>
+        <h2 className="font-semibold text-lg">{loadHeadline(bars)}</h2>
+        <p className="mt-1 text-muted">{subject}</p>
       </figcaption>
       <ul className="mt-8 space-y-6">
         {ordered.map((bar) => (
@@ -29,12 +29,12 @@ export function BarChart({ subject, bars }: { subject: string; bars: Bar[] }) {
           >
             <span className="flex justify-between">
               {bar.label}
-              <span className="font-semibold">{bar.value}h</span>
+              <span className="font-semibold tabular-nums">{bar.value}h</span>
             </span>
             <span className="mt-2 block h-4 rounded-full bg-page">
               <span
                 style={{ width: `${(bar.value / top) * 100}%` }}
-                className={`block h-full rounded-full transition-[width] duration-300 ${
+                className={`block h-full rounded-full ${
                   bar.value === top ? 'bg-action' : 'bg-line'
                 }`}
               />

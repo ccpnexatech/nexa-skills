@@ -35,6 +35,10 @@ src/shared/              HTTP client and shared interface
 
 The dashboard uses sample data from `sample.ts`, and changes made there are lost on reload. The watermark says so: remove it when you connect your data.
 
+## Direction
+
+Three words guide the choices: **welcoming, clear, reliable**. The signature is the curved thread that links a block to what depends on it. Replace the words with your brand's before changing fonts, corners or colors.
+
 ## Colors
 
 The palette comes from one main color, in HSB, at the top of `src/app/globals.css`:

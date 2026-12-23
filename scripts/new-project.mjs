@@ -30,6 +30,7 @@ const MOBILE_DESIGN = [
   'design-first-ui-prompting',
   'golden-palette',
   'no-ai-design-slop',
+  'professional-ui',
   'workflow-progress-screenshots',
   'workflow-score-to-target',
 ]

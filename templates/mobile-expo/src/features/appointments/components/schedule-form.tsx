@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { Button } from '@/shared/ui/button'
 import { TextField } from '@/shared/ui/text-field'
-import { messageFor, parseLocalDateTime, type ScheduleInput } from '../model'
+import { checkFields, type FieldErrors, parseLocalDateTime, type ScheduleInput } from '../model'
 
 interface Props {
   busy: boolean
@@ -14,21 +14,22 @@ export function ScheduleForm({ busy, error, onSubmit }: Props) {
   const [customerName, setCustomerName] = useState('')
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
-  const [invalid, setInvalid] = useState(false)
+  const [errors, setErrors] = useState<FieldErrors>({})
 
   function submit() {
     const startsAt = parseLocalDateTime(date, time)
-    const name = customerName.trim()
-    setInvalid(!startsAt || !name)
-    if (startsAt && name) onSubmit({ customerName: name, startsAt: startsAt.toISOString() })
+    const problems = checkFields(customerName, date, time)
+    setErrors(problems)
+    if (startsAt && !problems.customerName) {
+      onSubmit({ customerName: customerName.trim(), startsAt: startsAt.toISOString() })
+    }
   }
-
-  const message = invalid ? messageFor('VALIDATION_FAILED') : error
 
   return (
     <View className="gap-5 rounded-card bg-surface p-6">
       <TextField
         label="Nome"
+        error={errors.customerName}
         value={customerName}
         onChangeText={setCustomerName}
         maxLength={120}
@@ -36,6 +37,7 @@ export function ScheduleForm({ busy, error, onSubmit }: Props) {
       />
       <TextField
         label="Data"
+        error={errors.date}
         value={date}
         onChangeText={setDate}
         placeholder="DD/MM/AAAA"
@@ -43,18 +45,19 @@ export function ScheduleForm({ busy, error, onSubmit }: Props) {
       />
       <TextField
         label="Hora"
+        error={errors.time}
         value={time}
         onChangeText={setTime}
         placeholder="HH:MM"
         keyboardType="numbers-and-punctuation"
       />
       <Button label={busy ? 'Reservando…' : 'Reservar horário'} busy={busy} onPress={submit} />
-      {message ? (
+      {error ? (
         <Text
           accessibilityRole="alert"
           className="rounded-control bg-accent-soft p-4 text-base text-ink"
         >
-          {message}
+          {error}
         </Text>
       ) : null}
     </View>

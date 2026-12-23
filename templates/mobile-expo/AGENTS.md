@@ -11,6 +11,8 @@ src/shared/              what more than one feature uses
 ## Rules
 
 - Colors are calculated from one main color in `palette.js`. Use the tokens and never write a color elsewhere. Say good, bad and error in words.
+- Direction: welcoming, clear, reliable. Spacing in multiples of 4, targets of at least 44, and every state designed.
+- Forms: the problem goes beside its field and says how to fix it. Typed text survives a failure.
 - Soft and readable: space and tone before lines, one radius for cards and one for controls, and chart titles that state the reading.
 - Expo changes with every SDK. Read the documentation for the version in `package.json` before using an API.
 - `src/app` has only parameters and navigation. The container connects data; the screen and components receive props.

@@ -44,7 +44,7 @@ Features do not import each other, and components do not call the API. `npm run 
 
 Colors come from the golden palette in `globals.css`: use its tokens and never write a color elsewhere. Separate with space and tone before lines. Show good, bad and error in words, and title each chart with its reading.
 
-For visual work use `no-ai-design-slop`, and `landing-page` for marketing pages.
+For visual work use `professional-ui` and `no-ai-design-slop`, and `landing-page` for marketing pages.
 
 ## Done
 

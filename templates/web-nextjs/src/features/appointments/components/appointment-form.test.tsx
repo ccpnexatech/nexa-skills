@@ -1,33 +1,55 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import type { ScheduleState } from '../actions'
+import { refused, type ScheduleState } from '../model'
 import { AppointmentForm } from './appointment-form'
 
-function submit(result: ScheduleState) {
+const BOOKED: ScheduleState = { status: 'success', message: 'Horário reservado.', errors: {} }
+const name = () => screen.getByLabelText<HTMLInputElement>('Nome')
+const time = () => screen.getByLabelText<HTMLInputElement>('Data e horário')
+const send = () => fireEvent.click(screen.getByRole('button', { name: 'Reservar horário' }))
+
+function show(result: ScheduleState) {
   const action = vi.fn(async (_previous: ScheduleState, _form: FormData) => result)
   render(<AppointmentForm action={action} />)
-  fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Ana' } })
-  fireEvent.change(screen.getByLabelText('Data e horário'), {
-    target: { value: '2999-01-10T09:00' },
-  })
-  fireEvent.click(screen.getByRole('button', { name: 'Reservar horário' }))
   return action
+}
+
+function fill() {
+  fireEvent.change(name(), { target: { value: 'Ana' } })
+  fireEvent.change(time(), { target: { value: '2999-01-10T09:00' } })
 }
 
 describe('AppointmentForm', () => {
   it('sends the chosen time as an instant in the browser timezone', async () => {
-    const action = submit({ status: 'success', message: 'Horário reservado.' })
+    const action = show(BOOKED)
+    fill()
+    send()
 
     expect(await screen.findByText('Horário reservado.')).toBeTruthy()
     expect(action.mock.calls[0]?.[1].get('startsAt')).toBe(
       new Date('2999-01-10T09:00').toISOString(),
     )
+    expect(name().value).toBe('')
   })
 
-  it('shows why the reservation was refused and keeps what was typed', async () => {
-    submit({ status: 'error', message: 'Esse horário já foi reservado. Escolha outro.' })
+  it('explains a refused time beside its field and keeps what was typed', async () => {
+    show(refused('SLOT_ALREADY_TAKEN'))
+    fill()
+    send()
 
-    expect(await screen.findByText(/já foi reservado/)).toBeTruthy()
-    expect(screen.getByLabelText<HTMLInputElement>('Nome').value).toBe('Ana')
+    const problem = await screen.findByText(/já foi reservado/)
+    expect(time().getAttribute('aria-describedby')).toBe(problem.id)
+    expect(document.activeElement).toBe(time())
+    expect(name().value).toBe('Ana')
+  })
+
+  it('points to each empty field without calling the server', async () => {
+    const action = show(BOOKED)
+    send()
+
+    expect(await screen.findByText('Escreva o nome de quem vem.')).toBeTruthy()
+    expect(screen.getByText('Escolha o dia e a hora.')).toBeTruthy()
+    expect(document.activeElement).toBe(name())
+    expect(action).not.toHaveBeenCalled()
   })
 })

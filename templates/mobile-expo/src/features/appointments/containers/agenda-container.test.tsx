@@ -18,7 +18,7 @@ beforeEach(async () => {
       <AgendaContainer />
     </QueryClientProvider>,
   )
-  await screen.findByText('Nenhum horário reservado ainda.')
+  await screen.findByText(/A lista começa aqui/)
 })
 
 afterEach(() => queryClient.clear())
@@ -61,6 +61,6 @@ it('explains a refused slot and keeps what was typed', async () => {
 it('does not call the API with a date that does not exist', async () => {
   await book('31/02/2031')
 
-  expect(await screen.findByText('Confira o nome, a data e a hora.')).toBeTruthy()
+  expect(await screen.findByText('Use uma data válida, como 10/01/2031.')).toBeTruthy()
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })

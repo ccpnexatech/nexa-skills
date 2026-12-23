@@ -4,7 +4,7 @@
 
 Skills for Claude Opus 5.6 and four project templates ready to build on: app, website and API.
 
-- **46 skills** for design, web, mobile and delivery. 40 are rewritten from [MengTo/Skills](https://github.com/MengTo/Skills) and 6 are new.
+- **47 skills** for design, web, mobile and delivery. 40 are rewritten from [MengTo/Skills](https://github.com/MengTo/Skills) and 7 are new.
 - **4 templates** with tool-enforced layers, strict types, tests and CI.
 - **One command** creates the project with the right skills inside.
 
@@ -47,7 +47,7 @@ Then ask as usual ("create a pricing page") or call a skill by name.
 | Topic | Skills |
 |---|---|
 | Start and build | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md) |
-| Design quality | [`golden-palette`](skills/golden-palette/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
+| Design quality | [`professional-ui`](skills/professional-ui/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
 | Pages | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
 | Animation | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md) |
 | Style and CSS | [`tailwindcss`](skills/tailwindcss/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |

@@ -16,9 +16,9 @@ export function KpiCard({ label, value, goal, current, previous, lowerIsBetter =
   const better = delta ? delta > 0 !== lowerIsBetter : null
 
   return (
-    <article className="grid grid-cols-[1fr_auto] items-center gap-x-4 rounded-card bg-surface p-5 shadow-card sm:block sm:p-7">
-      <h2 className="text-muted">{label}</h2>
-      <p className="col-start-2 row-span-2 font-semibold text-3xl sm:mt-1 tracking-tight sm:text-4xl">
+    <article className="grid grid-cols-[1fr_auto] items-center gap-x-4 rounded-card bg-surface p-5 shadow-card sm:block sm:p-6">
+      <h2 className="font-medium font-sans text-base text-muted tracking-normal">{label}</h2>
+      <p className="col-start-2 row-span-2 font-display font-semibold text-2xl tabular-nums leading-tight tracking-tight sm:mt-1 sm:text-3xl">
         {value}
       </p>
       <p className="col-start-1 row-start-2 text-sm sm:mt-4 leading-relaxed">

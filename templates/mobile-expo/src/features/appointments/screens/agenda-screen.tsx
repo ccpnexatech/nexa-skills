@@ -67,5 +67,9 @@ function EmptyAgenda({ loading, error }: { loading: boolean; error: string | nul
       </Text>
     )
   }
-  return <Text className="text-muted">Nenhum horário reservado ainda.</Text>
+  return (
+    <Text className="rounded-control bg-surface p-5 text-base text-muted">
+      A lista começa aqui. Preencha o formulário e a reserva aparece neste espaço.
+    </Text>
+  )
 }

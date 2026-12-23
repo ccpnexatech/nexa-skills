@@ -41,8 +41,8 @@ export function LineChart({ subject, points }: { subject: string; points: Point[
   return (
     <figure className="rounded-card bg-surface p-6 shadow-card sm:p-8">
       <figcaption>
-        <h2 className="font-semibold text-xl tracking-tight">{peakHeadline(points)}</h2>
-        <p className="text-muted">{subject}</p>
+        <h2 className="font-semibold text-lg">{peakHeadline(points)}</h2>
+        <p className="mt-1 text-muted">{subject}</p>
         <Legend />
       </figcaption>
 
@@ -167,8 +167,8 @@ function Legend() {
 
 function ValuesTable({ points }: { points: Point[] }) {
   return (
-    <details className="mt-6">
-      <summary className="w-fit cursor-pointer rounded-control text-muted hover:text-ink">
+    <details className="mt-4">
+      <summary className="min-h-11 w-fit cursor-pointer content-center rounded-control text-muted hover:text-ink">
         Ver os números
       </summary>
       <table className="mt-4 w-full text-left">
@@ -184,11 +184,11 @@ function ValuesTable({ points }: { points: Point[] }) {
         <tbody>
           {points.map(({ label, current, previous }) => (
             <tr key={label}>
-              <th scope="row" className="py-1.5 font-normal">
+              <th scope="row" className="py-2 font-normal">
                 {label}
               </th>
-              <td>{current}</td>
-              <td>{previous}</td>
+              <td className="tabular-nums">{current}</td>
+              <td className="tabular-nums">{previous}</td>
             </tr>
           ))}
         </tbody>

@@ -24,7 +24,7 @@ export function Avatar({ person, active = false }: { person: Person; active?: bo
 
 export function AvatarStack({ people }: { people: Person[] }) {
   return (
-    <span className="flex -space-x-1.5">
+    <span className="flex -space-x-1">
       {people.map((person) => (
         <Avatar key={person.id} person={person} />
       ))}

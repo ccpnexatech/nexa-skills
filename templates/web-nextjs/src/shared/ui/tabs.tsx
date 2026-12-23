@@ -27,7 +27,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
         role="tablist"
         aria-label={label}
         onKeyDown={handleKeyDown}
-        className="flex w-fit gap-1 rounded-full bg-soft p-1.5"
+        className="flex w-fit gap-1 rounded-full bg-soft p-1"
       >
         {tabs.map(({ id, label: text, badge }, index) => (
           <button
@@ -39,7 +39,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
             aria-controls={`${prefix}-${id}-panel`}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
-            className="flex min-h-11 items-center gap-2 rounded-full px-5 text-muted transition-[background-color,color,box-shadow] duration-200 hover:text-ink aria-selected:bg-raised aria-selected:font-semibold aria-selected:text-ink aria-selected:shadow-card"
+            className="flex min-h-11 items-center gap-2 rounded-full px-5 text-muted transition-[background-color,color,box-shadow] hover:text-ink aria-selected:bg-raised aria-selected:font-semibold aria-selected:text-ink aria-selected:shadow-card not-aria-selected:active:bg-line"
           >
             {text}
             {badge && badge.count > 0 ? <Badge {...badge} /> : null}
