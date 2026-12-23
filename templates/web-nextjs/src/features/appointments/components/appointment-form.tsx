@@ -9,7 +9,7 @@ interface Props {
 
 const IDLE: ScheduleState = { status: 'idle', message: '' }
 
-const field = 'mt-1 w-full rounded-lg border border-line bg-night px-3 py-2'
+const field = 'mt-2 min-h-12 w-full rounded-control bg-page px-4 ring-1 ring-muted/60 ring-inset'
 
 /** datetime-local has no timezone, so the browser's own timezone is applied here. */
 function readForm(element: HTMLFormElement): FormData {
@@ -38,19 +38,19 @@ export function AppointmentForm({ action }: Props) {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-      <label className="block text-sm font-medium">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+      <label className="block font-medium">
         Nome
         <input name="customerName" required maxLength={120} autoComplete="name" className={field} />
       </label>
-      <label className="block text-sm font-medium">
+      <label className="block font-medium">
         Data e horário
         <input name="startsAt" type="datetime-local" required className={field} />
       </label>
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-accent px-4 py-2 font-medium text-night disabled:opacity-60"
+        className="min-h-12 w-full rounded-control bg-action px-6 font-semibold text-on-action disabled:opacity-60"
       >
         {pending ? 'Reservando…' : 'Reservar horário'}
       </button>

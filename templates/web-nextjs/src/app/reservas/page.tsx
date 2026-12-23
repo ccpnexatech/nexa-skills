@@ -13,19 +13,22 @@ export default async function BookingsPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-bold text-2xl tracking-tight">Reservas</h1>
-      <div className="grid items-start gap-4 md:grid-cols-[2fr_3fr]">
+      <h1 className="mb-8 font-semibold text-3xl tracking-tight">Reservas</h1>
+      <div className="grid items-start gap-6 md:grid-cols-[2fr_3fr]">
         <section
           aria-labelledby="schedule"
-          className="rounded-md border border-line bg-surface p-5"
+          className="rounded-card bg-surface p-6 shadow-card sm:p-8"
         >
-          <h2 id="schedule" className="mb-5 font-semibold text-lg">
+          <h2 id="schedule" className="mb-6 font-semibold text-xl">
             Reserve um horário
           </h2>
           <AppointmentForm action={scheduleAppointment} />
         </section>
-        <section aria-labelledby="agenda" className="rounded-md border border-line bg-surface p-5">
-          <h2 id="agenda" className="mb-3 font-semibold text-lg">
+        <section
+          aria-labelledby="agenda"
+          className="rounded-card bg-surface p-6 shadow-card sm:p-8"
+        >
+          <h2 id="agenda" className="mb-4 font-semibold text-xl">
             Próximos horários
           </h2>
           {appointments.ok ? (

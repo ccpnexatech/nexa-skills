@@ -7,9 +7,9 @@ export function AppointmentList({ appointments }: { appointments: Appointment[] 
   }
 
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="space-y-2">
       {appointments.map(({ id, customerName, startsAt }) => (
-        <li key={id} className="flex justify-between gap-4 py-3">
+        <li key={id} className="flex justify-between gap-4 rounded-control bg-page px-4 py-3">
           <span className="min-w-0 break-words">{customerName}</span>
           <span className="shrink-0 text-muted">
             <LocalTime value={startsAt} />

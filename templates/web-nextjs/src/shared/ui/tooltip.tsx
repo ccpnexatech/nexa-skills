@@ -18,7 +18,7 @@ export function Tooltip({ anchor, children }: { anchor: Anchor; children: ReactN
         top: anchor.y,
         translate: `${nearRight ? '-100%' : '0'} ${nearTop ? '1.25rem' : 'calc(-100% - 0.75rem)'}`,
       }}
-      className="pointer-events-none fixed z-30 max-w-64 rounded-md border border-line bg-raised px-3 py-2 text-sm shadow-xl"
+      className="pointer-events-none fixed z-30 max-w-64 rounded-control bg-surface px-4 py-3 text-sm shadow-card ring-1 ring-line"
     >
       {children}
     </div>

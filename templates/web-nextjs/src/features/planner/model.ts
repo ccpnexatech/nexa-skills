@@ -72,4 +72,12 @@ export function describeMove({ hours, moved }: Move): string {
   return `Bloco e ${moved - 1} ${moved === 2 ? 'dependente movidos' : 'dependentes movidos'} ${amount}.`
 }
 
+export function pendingHeadline(tasks: Task[]): string {
+  const pending = tasks.filter(({ confirmed }) => !confirmed)
+  const [first] = pending
+  if (!first) return 'Tudo confirmado para esta semana'
+  if (pending.length === 1) return `Falta confirmar ${first.title}, de ${first.client}`
+  return `Faltam ${pending.length} confirmações nesta semana`
+}
+
 export const totalHours = (tasks: Task[]) => tasks.reduce((sum, { hours }) => sum + hours, 0)

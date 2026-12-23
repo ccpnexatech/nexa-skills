@@ -6,11 +6,11 @@ interface Props extends TextInputProps {
 
 export function TextField({ label, ...input }: Props) {
   return (
-    <View className="gap-1">
-      <Text className="font-medium text-ink text-sm">{label}</Text>
+    <View className="gap-2">
+      <Text className="font-medium text-base text-ink">{label}</Text>
       <TextInput
         accessibilityLabel={label}
-        className="min-h-12 rounded-lg border border-ink/25 bg-ink/5 px-3 text-base text-ink placeholder:text-ink/60"
+        className="min-h-14 rounded-control border border-line bg-page px-4 text-base text-ink placeholder:text-muted"
         {...input}
       />
     </View>

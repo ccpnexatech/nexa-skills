@@ -26,6 +26,8 @@ Keep established decisions unless a redesign was requested. On a narrow edit, fi
 - Motion explains state, cause or place. Reading and controls stay still, and reduced motion gets a complete static view.
 - One strong authored moment beats several unrelated effects.
 
+For dashboards and metrics screens, read [references/dashboards.md](references/dashboards.md).
+
 ## Removal test
 
 For each suspect element, name its job and imagine it gone. If nothing is lost, delete it. If something is lost, make the smallest correction with the existing system. Do not fill the gap with a new effect, and do not flatten a distinctive choice into a neutral template: density, humor and asymmetry can be the point.

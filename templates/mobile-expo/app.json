@@ -6,8 +6,7 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0d1b1e",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.example.mobileexpo"
@@ -15,7 +14,7 @@
     "android": {
       "package": "com.example.mobileexpo",
       "adaptiveIcon": {
-        "backgroundColor": "#0d1b1e",
+        "backgroundColor": "#f1fbf9",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

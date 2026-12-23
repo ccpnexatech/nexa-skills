@@ -26,7 +26,7 @@ export function ScheduleForm({ busy, error, onSubmit }: Props) {
   const message = invalid ? messageFor('VALIDATION_FAILED') : error
 
   return (
-    <View className="gap-4">
+    <View className="gap-5 rounded-card bg-surface p-6">
       <TextField
         label="Nome"
         value={customerName}
@@ -50,7 +50,10 @@ export function ScheduleForm({ busy, error, onSubmit }: Props) {
       />
       <Button label={busy ? 'Reservando…' : 'Reservar horário'} busy={busy} onPress={submit} />
       {message ? (
-        <Text accessibilityRole="alert" className="font-semibold text-ink">
+        <Text
+          accessibilityRole="alert"
+          className="rounded-control bg-accent-soft p-4 text-base text-ink"
+        >
           {message}
         </Text>
       ) : null}

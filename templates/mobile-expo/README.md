@@ -34,8 +34,8 @@ O módulo de agenda é um exemplo. Use como modelo e apague quando a sua primeir
 
 O app espera uma API em `EXPO_PUBLIC_API_URL`. Use o modelo `backend-nestjs` ou `backend-laravel`. No emulador Android, o endereço do seu computador é `10.0.2.2`.
 
-Antes de publicar: troque os ícones de `assets/`, os identificadores `com.example.*` em `app.json` e adicione autenticação. O app usa só o tema escuro.
+Antes de publicar: troque os ícones de `assets/`, os identificadores `com.example.*` em `app.json` e adicione autenticação. O app usa só o tema claro.
 
-São três cores, sempre: `night`, `ink` e `accent`, em `tailwind.config.js`. Tons mais suaves usam opacidade, e um teste impede a quarta cor.
+As cores são calculadas pela proporção áurea a partir de uma cor principal, em `palette.js`. Depois de trocar, rode `npx expo start --clear` e ajuste a cor de fundo do ícone em `app.json`.
 
 Verificado com testes, tipos, pacote Android e versão web no navegador. Não foi testado em aparelho nem emulador.

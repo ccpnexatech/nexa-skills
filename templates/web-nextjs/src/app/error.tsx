@@ -7,7 +7,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
       <button
         type="button"
         onClick={reset}
-        className="mt-6 rounded-lg border border-line px-4 py-2"
+        className="mt-6 min-h-12 rounded-control bg-action px-6 font-semibold text-on-action"
       >
         Tentar de novo
       </button>

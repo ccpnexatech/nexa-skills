@@ -59,8 +59,8 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
   }
 
   const look = task.confirmed
-    ? 'border-accent bg-accent text-night'
-    : 'border-accent border-dashed bg-surface text-accent'
+    ? 'bg-action text-on-action'
+    : 'border-2 border-accent border-dashed bg-accent-soft text-ink'
 
   return (
     <button
@@ -77,9 +77,9 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
       onFocus={(event) => showHint(event.currentTarget)}
       onBlur={() => on.onHint(null)}
       onKeyDown={handleKeyDown}
-      className={`absolute inset-y-2.5 touch-none select-none truncate rounded-sm border-2 px-2 text-left font-semibold text-xs transition-[left,opacity] duration-150 ${look} ${
-        dragging ? 'z-10 cursor-grabbing shadow-xl' : 'cursor-grab'
-      } ${dimmed ? 'opacity-35' : ''}`}
+      className={`absolute inset-y-3.5 touch-none select-none truncate rounded-control px-3.5 text-left font-semibold text-sm transition-[left,opacity] duration-200 ${look} ${
+        dragging ? 'z-10 cursor-grabbing shadow-card' : 'cursor-grab'
+      } ${dimmed ? 'opacity-40' : ''}`}
     >
       {task.hours}h
     </button>

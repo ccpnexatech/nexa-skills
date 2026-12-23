@@ -34,8 +34,8 @@ The appointment module is a sample. Use it as a model and delete it when your fi
 
 The app expects an API at `EXPO_PUBLIC_API_URL`. Use the `backend-nestjs` or `backend-laravel` template. In the Android emulator, your computer is `10.0.2.2`.
 
-Before publishing: replace the icons in `assets/` and the `com.example.*` identifiers in `app.json`, and add authentication. The app has only a dark theme.
+Before publishing: replace the icons in `assets/` and the `com.example.*` identifiers in `app.json`, and add authentication. The app has only a light theme.
 
-Three colors, always: `night`, `ink` and `accent`, in `tailwind.config.js`. Softer tones use opacity, and a test blocks a fourth color.
+Colors are calculated with the golden ratio from one main color, in `palette.js`. After changing it, run `npx expo start --clear` and adjust the icon background color in `app.json`.
 
 Verified with tests, types, the Android bundle and the web version in a browser. Not tested on a device or emulator.

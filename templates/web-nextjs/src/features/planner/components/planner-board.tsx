@@ -4,21 +4,13 @@ import { useState } from 'react'
 import { AvatarStack, type Person } from '@/shared/ui/avatar-stack'
 import { keepSelection } from '@/shared/ui/keep-selection'
 import { type Anchor, Tooltip } from '@/shared/ui/tooltip'
-import {
-  chainOf,
-  DAYS,
-  formatRange,
-  HOURS_PER_DAY,
-  type Move,
-  type Task,
-  WEEK_HOURS,
-} from '../model'
+import { chainOf, DAYS, formatRange, type Move, pendingHeadline, type Task } from '../model'
 import type { Planner } from '../use-planner'
 import { Links } from './links'
 import { TaskBar } from './task-bar'
 import { TeamFilter } from './team-filter'
 
-const ROW = 'h-14'
+const ROW = 'h-[4.5rem]'
 
 export function PlannerBoard({ planner, people }: { planner: Planner; people: Person[] }) {
   const [drag, setDrag] = useState<{ id: string; move: Move } | null>(null)
@@ -36,19 +28,19 @@ export function PlannerBoard({ planner, people }: { planner: Planner; people: Pe
   }
 
   return (
-    <section aria-label="Planejamento da semana" className="pt-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-prose text-muted text-sm">
-          Arraste um bloco e os dependentes vão junto. No teclado, use as setas para mover 1 hora e
-          Shift + setas para mover 1 dia.
-        </p>
+    <section aria-label="Planejamento da semana" className="rounded-card bg-surface shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
+        <div>
+          <h2 className="font-semibold text-xl tracking-tight">{pendingHeadline(planner.tasks)}</h2>
+          <p className="text-muted">Arraste um bloco e os que dependem dele vão junto.</p>
+        </div>
         <TeamFilter people={people} selected={person} onSelect={setPerson} />
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-line bg-surface">
-        <div className="grid min-w-[60rem] grid-cols-[15rem_1fr]">
-          <div className="border-line border-r">
-            <div className="h-10 border-line border-b" />
+      <div className="mt-6 overflow-x-auto pb-6 sm:px-8 sm:pb-8">
+        <div className="grid min-w-[46rem] grid-cols-[11rem_1fr] sm:grid-cols-[17rem_1fr]">
+          <div className="sticky left-0 z-20 bg-surface pl-6 sm:pl-0">
+            <div className="h-10" />
             {tasks.map((task) => (
               <TaskLabel
                 key={task.id}
@@ -60,15 +52,15 @@ export function PlannerBoard({ planner, people }: { planner: Planner; people: Pe
           </div>
 
           <div>
-            <div className="grid h-10 grid-cols-5 border-line border-b text-muted text-sm">
+            <div className="grid h-10 grid-cols-5 text-muted text-sm">
               {DAYS.map((day) => (
-                <span key={day} className="self-center border-line px-3 not-first:border-l">
+                <span key={day} className="self-center text-center">
                   {day}
                 </span>
               ))}
             </div>
             <div data-track className="relative">
-              <DayLines />
+              <DayColumns />
               <Links tasks={tasks} />
               {tasks.map((task) => (
                 <div key={task.id} className={`relative ${ROW}`}>
@@ -88,6 +80,9 @@ export function PlannerBoard({ planner, people }: { planner: Planner; people: Pe
             </div>
           </div>
         </div>
+        <p className="mt-6 px-6 text-muted text-sm sm:px-0">
+          No teclado: setas movem 1 hora, Shift + setas movem 1 dia e Ctrl + Z desfaz.
+        </p>
       </div>
 
       {hinted && hint ? (
@@ -107,24 +102,33 @@ interface LabelProps {
 
 function TaskLabel({ task, people, onToggle }: LabelProps) {
   return (
-    <div className={`flex items-center gap-3 border-line px-3 not-last:border-b ${ROW}`}>
+    <div className={`flex items-center gap-3 pr-4 ${ROW}`}>
       <button
         type="button"
         aria-pressed={task.confirmed}
         aria-label={`${task.title} confirmada`}
         onMouseDown={keepSelection}
         onClick={() => onToggle(task.id)}
-        className="grid size-5 shrink-0 place-items-center rounded-sm border border-muted text-night aria-pressed:border-accent aria-pressed:bg-accent"
+        className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted/70 text-on-action transition-colors hover:border-action aria-pressed:border-action aria-pressed:bg-action"
       >
         <svg viewBox="0 0 12 12" className="size-3 fill-none stroke-current" aria-hidden="true">
-          {task.confirmed ? <path d="m2 6.5 2.5 2.5L10 3" strokeWidth="2" /> : null}
+          {task.confirmed ? (
+            <path
+              d="m2.5 6.5 2.5 2.5 4.5-5"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
         </svg>
       </button>
-      <span className="min-w-0 flex-1 leading-tight">
-        <span className="block truncate font-medium text-sm">{task.title}</span>
-        <span className="block truncate text-muted text-xs">{task.client}</span>
+      <span className="min-w-0 flex-1 leading-snug">
+        <span className="block truncate font-semibold">{task.title}</span>
+        <span className="block truncate text-muted text-sm">{task.client}</span>
       </span>
-      <AvatarStack people={people.filter(({ id }) => task.team.includes(id))} />
+      <span className="hidden sm:block">
+        <AvatarStack people={people.filter(({ id }) => task.team.includes(id))} />
+      </span>
     </div>
   )
 }
@@ -135,7 +139,7 @@ function TaskSummary({ task, followers }: { task: Task; followers: number }) {
       <strong className="block font-semibold">{task.title}</strong>
       <span className="block text-muted">{task.client}</span>
       <span className="block">{formatRange(task)}</span>
-      {task.confirmed ? null : <span className="block text-accent">A confirmar</span>}
+      {task.confirmed ? null : <span className="block font-semibold">A confirmar</span>}
       {followers > 0 ? (
         <span className="block text-muted">
           {followers === 1 ? '1 bloco depende deste' : `${followers} blocos dependem deste`}
@@ -145,15 +149,12 @@ function TaskSummary({ task, followers }: { task: Task; followers: number }) {
   )
 }
 
-function DayLines() {
+/** Soft columns instead of grid lines. */
+function DayColumns() {
   return (
-    <div aria-hidden="true" className="absolute inset-0">
-      {DAYS.slice(1).map((day, index) => (
-        <span
-          key={day}
-          style={{ left: `${(((index + 1) * HOURS_PER_DAY) / WEEK_HOURS) * 100}%` }}
-          className="absolute inset-y-0 border-line border-l"
-        />
+    <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5 gap-1.5">
+      {DAYS.map((day) => (
+        <span key={day} className="rounded-control bg-page" />
       ))}
     </div>
   )

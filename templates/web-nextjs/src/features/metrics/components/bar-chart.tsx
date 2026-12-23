@@ -2,62 +2,54 @@
 
 import { useState } from 'react'
 import { type Anchor, Tooltip } from '@/shared/ui/tooltip'
-import { axisTicks, type Bar } from '../model'
-import { ChartFrame } from './chart-frame'
+import { type Bar, loadHeadline } from '../model'
 
-interface Props {
-  title: string
-  unit: string
-  bars: Bar[]
-}
-
-export function BarChart({ title, unit, bars }: Props) {
+/** Ordered bars with the value beside each one, so no axis is needed. */
+export function BarChart({ subject, bars }: { subject: string; bars: Bar[] }) {
   const [hover, setHover] = useState<{ bar: Bar; anchor: Anchor } | null>(null)
-  const ticks = axisTicks(bars.map(({ value }) => value))
-  const top = ticks.at(-1) ?? 1
+  const ordered = bars.toSorted((one, other) => other.value - one.value)
+  const top = Math.max(ordered[0]?.value ?? 0, 1)
   const total = bars.reduce((sum, { value }) => sum + value, 0)
 
   return (
-    <ChartFrame
-      title={title}
-      description={`${title}. Os valores estão na tabela abaixo.`}
-      ticks={ticks}
-      labels={bars.map(({ label }) => label)}
-      table={{ head: ['Pessoa', title], rows: bars.map(({ label, value }) => [label, value]) }}
-    >
-      <div className="absolute inset-0 flex">
-        {bars.map((bar) => (
-          <div
+    <figure className="rounded-card bg-surface p-6 shadow-card sm:p-8">
+      <figcaption>
+        <h2 className="font-semibold text-xl tracking-tight">{loadHeadline(bars)}</h2>
+        <p className="text-muted">{subject}</p>
+      </figcaption>
+      <ul className="mt-8 space-y-6">
+        {ordered.map((bar) => (
+          <li
             key={bar.label}
-            className="flex flex-1 items-end justify-center"
             onPointerEnter={(event) => {
               const box = event.currentTarget.getBoundingClientRect()
-              const height = (bar.value / top) * box.height
-              setHover({ bar, anchor: { x: box.left + box.width / 2, y: box.bottom - height } })
+              setHover({ bar, anchor: { x: box.left + box.width / 2, y: box.top } })
             }}
             onPointerLeave={() => setHover(null)}
           >
-            <span
-              style={{ height: `${(bar.value / top) * 100}%` }}
-              className={`w-1/2 max-w-12 rounded-t-sm bg-accent transition-[height,opacity] duration-200 ${
-                hover && hover.bar.label !== bar.label ? 'opacity-45' : ''
-              }`}
-            />
-          </div>
+            <span className="flex justify-between">
+              {bar.label}
+              <span className="font-semibold">{bar.value}h</span>
+            </span>
+            <span className="mt-2 block h-4 rounded-full bg-page">
+              <span
+                style={{ width: `${(bar.value / top) * 100}%` }}
+                className={`block h-full rounded-full transition-[width] duration-300 ${
+                  bar.value === top ? 'bg-action' : 'bg-line'
+                }`}
+              />
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
       {hover ? (
         <Tooltip anchor={hover.anchor}>
-          <strong className="block font-semibold text-ink">{hover.bar.label}</strong>
-          <span className="block text-ink">
-            {hover.bar.value}
-            {unit}
-          </span>
-          <span className="block text-muted">
-            {total ? Math.round((hover.bar.value / total) * 100) : 0}% do total
+          <strong className="block font-semibold">{hover.bar.label}</strong>
+          <span className="block">
+            {total ? Math.round((hover.bar.value / total) * 100) : 0}% das horas da equipe
           </span>
         </Tooltip>
       ) : null}
-    </ChartFrame>
+    </figure>
   )
 }

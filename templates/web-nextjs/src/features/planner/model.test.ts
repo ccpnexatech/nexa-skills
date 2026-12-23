@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chainOf, describeMove, formatRange, moveChain, type Task } from './model'
+import { chainOf, describeMove, formatRange, moveChain, pendingHeadline, type Task } from './model'
 
 const task = (id: string, start: number, hours: number, after: string | null = null): Task => ({
   id,
@@ -50,4 +50,13 @@ it('describes the move', () => {
     'Bloco e 2 dependentes movidos 5h para frente.',
   )
   expect(describeMove(moveChain(tasks, 'c', -2))).toBe('Bloco movido 2h para trás.')
+})
+
+it('says what is left to confirm', () => {
+  const [first, ...rest] = tasks as [Task, ...Task[]]
+  const open = { ...first, title: 'Entrega', client: 'Lia', confirmed: false }
+
+  expect(pendingHeadline(tasks)).toBe('Tudo confirmado para esta semana')
+  expect(pendingHeadline([open, ...rest])).toBe('Falta confirmar Entrega, de Lia')
+  expect(pendingHeadline([open, { ...open, id: 'x' }])).toBe('Faltam 2 confirmações nesta semana')
 })

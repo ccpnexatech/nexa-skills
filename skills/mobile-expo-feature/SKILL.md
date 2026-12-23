@@ -38,7 +38,7 @@ A feature never imports another feature. What both need moves to `shared`. `npm 
 - Server data lives in React Query, not in `useState` or a global store.
 - `useEffect` is for syncing with something outside React. Derived values are calculated during render, and reactions to a tap go in the handler.
 - Long or growing lists use `FlatList` with a stable key.
-- Three colors, always: `night`, `ink` and `accent`, with opacity for softer tones. No red for errors: say what went wrong.
+- Colors come from the golden palette in `palette.js`: use its tokens and never write a color elsewhere. No red for errors: say what went wrong.
 - Every touchable has a role, a label and at least 44 by 44 points. Color is never the only signal.
 - Tokens belong in `expo-secure-store`. `EXPO_PUBLIC_` values are visible to anyone with the app.
 - Errors show a message the person can act on. No empty `catch`.

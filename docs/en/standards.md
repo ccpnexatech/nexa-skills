@@ -16,7 +16,7 @@ The standards behind all four templates. Whenever possible a tool enforces the r
 8. **The database guarantees uniqueness and balances.** A check in code loses to two simultaneous requests.
 9. **Dates are instants with a timezone.** The screen converts to the person's timezone. Money is an integer, in cents.
 10. **The same command runs on your machine and in CI.**
-11. **Three colors, always:** background, text and accent. Every other tone is a mix of them. Good, bad and error are shown with words and icons, and a test blocks a fourth color.
+11. **One main color generates the palette** with the golden ratio: accent, light and dark. Every other tone is a mix of them with white. Good, bad and error are written in words, and a test blocks loose colors.
 
 ## What to avoid
 

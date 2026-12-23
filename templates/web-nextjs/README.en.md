@@ -30,14 +30,22 @@ src/shared/              HTTP client and shared interface
 
 ## What is on screen
 
-- **Dashboard (Painel):** KPI cards with deltas, tabs, a weekly planner whose blocks move together with their dependents, a notice with Undo (or Ctrl+Z), a line chart with the previous week dashed, and a bar chart.
+- **Dashboard (Painel):** KPI cards with deltas, tabs, a weekly planner whose blocks move together with their dependents, a notice with Undo (or Ctrl+Z), a line chart with the previous week dotted, and ordered bars. Chart titles are calculated from the data.
 - **Bookings (Reservas):** form and list connected to the API.
 
 The dashboard uses sample data from `sample.ts`, and changes made there are lost on reload. The watermark says so: remove it when you connect your data.
 
-## Three colors, always
+## Colors
 
-`night` (background), `ink` (text) and `accent` (action and emphasis) live in `src/app/globals.css`. Every other tone is a mix of the three. To rebrand, change only those values. The test `src/three-colors.test.ts` fails if someone adds a fourth color.
+The palette comes from one main color, in HSB, at the top of `src/app/globals.css`:
+
+```css
+--h: 170; /* hue, 0 to 360 */
+--s: 0.6; /* saturation */
+--b: 0.5; /* brightness */
+```
+
+The accent, light and dark variants are calculated with the golden ratio, and backgrounds are mixes of them with white. Change the three numbers and the whole screen follows, in the light and dark themes. The test `src/palette.test.ts` fails if contrast gets low or a color appears outside the palette.
 
 ## Before using
 

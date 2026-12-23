@@ -1,33 +1,71 @@
 @import "tailwindcss";
 
 /*
- * Three colors, always. Every other tone is a mix of these three.
- * To rebrand, change only these values. src/three-colors.test.ts blocks a fourth color.
+ * Golden palette: choose the main color in HSB and the rest is calculated.
+ *   accent  hue - 137.5 degrees, same saturation, brightness 95%
+ *   light   same hue, saturation 61.8%, brightness 81%
+ *   dark    same hue and saturation, brightness x 0.382
+ * hwb() is HSB written another way: white = (1 - S) x B, black = 1 - B.
  */
 :root {
-  color-scheme: dark;
-  --night: #0d1b1e;
-  --ink: #e9f1ee;
-  --accent: #ffb000;
+  --h: 170;
+  --s: 0.6;
+  --b: 0.5;
+
+  --primary: hwb(var(--h) calc((1 - var(--s)) * var(--b) * 100%) calc((1 - var(--b)) * 100%));
+  --accent: hwb(calc(var(--h) - 137.5) calc((1 - var(--s)) * 95%) 5%);
+  --light: hwb(var(--h) calc(0.382 * 81%) 19%);
+  --dark: hwb(var(--h) calc((1 - var(--s)) * var(--b) * 38.2%) calc((1 - var(--b) * 0.382) * 100%));
+
+  color-scheme: light;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Every surface, line and text tone is a mix of the four colors and white. */
 @theme inline {
   --color-*: initial;
-  --color-night: var(--night);
-  --color-ink: var(--ink);
+  --color-page: light-dark(color-mix(in oklab, var(--light) 7%, white), var(--dark));
+  --color-raised: light-dark(white, color-mix(in oklab, var(--light) 36%, var(--dark)));
+  --color-surface: light-dark(white, color-mix(in oklab, var(--light) 9%, var(--dark)));
+  --color-soft: light-dark(
+    color-mix(in oklab, var(--light) 16%, white),
+    color-mix(in oklab, var(--light) 18%, var(--dark))
+  );
+  --color-line: light-dark(
+    color-mix(in oklab, var(--light) 38%, white),
+    color-mix(in oklab, var(--light) 34%, var(--dark))
+  );
+  --color-ink: light-dark(var(--dark), color-mix(in oklab, var(--light) 12%, white));
+  --color-muted: light-dark(
+    color-mix(in oklab, var(--dark) 74%, white),
+    color-mix(in oklab, var(--light) 40%, white)
+  );
+  --color-action: light-dark(var(--primary), var(--light));
+  --color-on-action: light-dark(white, var(--dark));
   --color-accent: var(--accent);
-  --color-surface: color-mix(in oklab, var(--ink) 6%, var(--night));
-  --color-raised: color-mix(in oklab, var(--ink) 13%, var(--night));
-  --color-line: color-mix(in oklab, var(--ink) 18%, var(--night));
-  --color-muted: color-mix(in oklab, var(--ink) 68%, var(--night));
-  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-on-accent: var(--dark);
+  --color-accent-soft: light-dark(
+    color-mix(in oklab, var(--accent) 28%, white),
+    color-mix(in oklab, var(--accent) 24%, var(--dark))
+  );
+
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --radius-control: 0.875rem;
+  --radius-card: 1.5rem;
+  --shadow-card:
+    0 1px 2px color-mix(in oklab, var(--dark) 5%, transparent),
+    0 8px 24px color-mix(in oklab, var(--dark) 5%, transparent);
 }
 
 body {
   min-height: 100dvh;
-  background: var(--night);
-  color: var(--ink);
+  background: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
 }
 
 button {
@@ -36,8 +74,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-action);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

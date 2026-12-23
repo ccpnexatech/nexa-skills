@@ -10,7 +10,8 @@ src/shared/              what more than one feature uses
 
 ## Rules
 
-- Three colors, always: `night`, `ink`, `accent`. Softer tones are mixes of them. State good, bad and error with words and icons, never with a new color.
+- Colors are calculated from one main color in `palette.js`. Use the tokens and never write a color elsewhere. Say good, bad and error in words.
+- Soft and readable: space and tone before lines, one radius for cards and one for controls, and chart titles that state the reading.
 - Expo changes with every SDK. Read the documentation for the version in `package.json` before using an API.
 - `src/app` has only parameters and navigation. The container connects data; the screen and components receive props.
 - Features do not import each other. Shared code moves to `src/shared`.

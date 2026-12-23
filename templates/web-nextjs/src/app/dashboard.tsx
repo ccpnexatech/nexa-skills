@@ -11,13 +11,12 @@ import { usePlanner } from '@/features/planner/use-planner'
 import { Tabs } from '@/shared/ui/tabs'
 import { UndoToast } from '@/shared/ui/toast'
 
-const PREVIOUS = { hours: 46, confirmed: 6, missed: 5 }
+const PREVIOUS = { hours: 46, missed: 5 }
 
 export function Dashboard() {
   const planner = usePlanner(TASKS)
   const { tasks, notice } = planner
   const pending = tasks.filter(({ confirmed }) => !confirmed).length
-  const confirmed = tasks.length - pending
   const bookings = BOOKINGS.reduce((sum, { current }) => sum + current, 0)
   const previousBookings = BOOKINGS.reduce((sum, { previous }) => sum + previous, 0)
   const hours = totalHours(tasks)
@@ -28,31 +27,32 @@ export function Dashboard() {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-bold text-2xl tracking-tight">Semana da oficina</h1>
-        <p className="text-muted text-sm">Dados de exemplo</p>
-      </div>
+      <h1 className="font-semibold text-3xl tracking-tight">Semana da oficina</h1>
+      <p className="mt-1 text-muted">Segunda a sexta, com dados de exemplo</p>
 
-      <section aria-label="Resumo" className="mb-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section aria-label="Resumo" className="my-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
         <KpiCard
           label="Reservas"
           value={`${bookings}`}
+          goal="Meta: 120"
           current={bookings}
           previous={previousBookings}
         />
         <KpiCard
           label="Horas planejadas"
           value={`${hours}h`}
+          goal="Meta: 50h"
           current={hours}
           previous={PREVIOUS.hours}
         />
         <KpiCard
-          label="Blocos confirmados"
-          value={`${confirmed} de ${tasks.length}`}
-          current={confirmed}
-          previous={PREVIOUS.confirmed}
+          label="Faltas"
+          value="4"
+          goal="Meta: até 3"
+          current={4}
+          previous={PREVIOUS.missed}
+          lowerIsBetter
         />
-        <KpiCard label="Faltas" value="4" current={4} previous={PREVIOUS.missed} lowerIsBetter />
       </section>
 
       <Tabs
@@ -68,9 +68,12 @@ export function Dashboard() {
             id: 'metrics',
             label: 'Indicadores',
             content: (
-              <div className="grid items-start gap-4 pt-5 xl:grid-cols-[3fr_2fr]">
-                <LineChart title="Reservas por dia" points={BOOKINGS} />
-                <BarChart title="Horas por pessoa" unit="h" bars={load} />
+              <div className="grid items-start gap-6 xl:grid-cols-[3fr_2fr]">
+                <LineChart
+                  subject="Reservas por dia, comparadas com a semana anterior"
+                  points={BOOKINGS}
+                />
+                <BarChart subject="Horas planejadas por pessoa nesta semana" bars={load} />
               </div>
             ),
           },

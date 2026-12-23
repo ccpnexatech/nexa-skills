@@ -1,6 +1,8 @@
-import '@fontsource-variable/schibsted-grotesk'
+import '@fontsource-variable/figtree'
 import type { Metadata } from 'next'
+import { readTheme } from '@/shared/theme/theme'
 import { Sidebar } from '@/shared/ui/sidebar'
+import { ThemeSwitch } from '@/shared/ui/theme-switch'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -9,12 +11,16 @@ export const metadata: Metadata = {
   description: 'Planeje a semana, acompanhe os indicadores e receba reservas.',
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const theme = await readTheme()
+
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" data-theme={theme}>
       <body className="lg:flex">
-        <Sidebar />
-        <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-6 lg:px-8 lg:py-8">
+        <Sidebar>
+          <ThemeSwitch theme={theme} />
+        </Sidebar>
+        <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
           {children}
         </main>
       </body>

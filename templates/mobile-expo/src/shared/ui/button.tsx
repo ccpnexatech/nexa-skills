@@ -14,9 +14,9 @@ export function Button({ label, onPress, busy = false }: Props) {
       accessibilityState={{ busy, disabled: busy }}
       disabled={busy}
       onPress={onPress}
-      className={`min-h-12 items-center justify-center rounded-lg bg-accent px-4 ${busy ? 'opacity-60' : ''}`}
+      className={`min-h-14 items-center justify-center rounded-control bg-action px-4 ${busy ? 'opacity-60' : ''}`}
     >
-      <Text className="font-semibold text-base text-night">{label}</Text>
+      <Text className="font-semibold text-base text-surface">{label}</Text>
     </Pressable>
   )
 }

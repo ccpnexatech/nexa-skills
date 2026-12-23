@@ -30,14 +30,22 @@ src/shared/              cliente HTTP e interface compartilhada
 
 ## O que vem na tela
 
-- **Painel:** cartões de indicadores com variação, abas, planejamento semanal com blocos que se arrastam junto com os dependentes, aviso com Desfazer (ou Ctrl+Z), gráfico de linha com a semana anterior tracejada e gráfico de barras.
+- **Painel:** cartões de indicadores com variação, abas, planejamento semanal com blocos que se arrastam junto com os dependentes, aviso com Desfazer (ou Ctrl+Z), gráfico de linha com a semana anterior pontilhada e barras ordenadas. Os títulos dos gráficos são calculados dos dados.
 - **Reservas:** formulário e lista ligados à API.
 
 O Painel usa dados de exemplo de `sample.ts`, e as mudanças feitas nele somem ao recarregar. A marca d'água avisa isso: remova-a quando ligar os seus dados.
 
-## Três cores, sempre
+## Cores
 
-`night` (fundo), `ink` (texto) e `accent` (ação e destaque) ficam em `src/app/globals.css`. Os outros tons são misturas das três. Para mudar a marca, troque só esses valores. O teste `src/three-colors.test.ts` falha se alguém criar uma quarta cor.
+A paleta nasce de uma cor principal, em HSB, no topo de `src/app/globals.css`:
+
+```css
+--h: 170; /* matiz, de 0 a 360 */
+--s: 0.6; /* saturação */
+--b: 0.5; /* brilho */
+```
+
+O destaque, a variante clara e a escura são calculados pela proporção áurea, e os fundos são misturas delas com branco. Troque os três números e a tela inteira acompanha, nos temas claro e escuro. O teste `src/palette.test.ts` falha se o contraste ficar baixo ou se surgir uma cor fora da paleta.
 
 ## Antes de usar
 

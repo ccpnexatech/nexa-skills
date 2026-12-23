@@ -17,14 +17,14 @@ interface Props {
 
 export function AgendaScreen(props: Props) {
   return (
-    <SafeAreaView className="flex-1 bg-night">
+    <SafeAreaView className="flex-1 bg-page">
       <FlatList
         data={props.appointments}
         keyExtractor={({ id }) => id}
         renderItem={({ item }) => <AppointmentRow appointment={item} />}
         ListHeaderComponent={
-          <View className="gap-6 pb-6">
-            <Text accessibilityRole="header" className="font-bold text-3xl text-ink">
+          <View className="gap-7 pb-5">
+            <Text accessibilityRole="header" className="font-semibold text-3xl text-ink">
               Reserve um horário
             </Text>
             <ScheduleForm
@@ -50,16 +50,16 @@ export function AgendaScreen(props: Props) {
 
 function AppointmentRow({ appointment }: { appointment: Appointment }) {
   return (
-    <View className="gap-1 border-ink/20 border-t py-3">
-      <Text className="text-base text-ink">{appointment.customerName}</Text>
-      <Text className="text-ink/70 text-sm">{formatLocalDateTime(appointment.startsAt)}</Text>
+    <View className="mb-3 gap-1 rounded-control bg-surface px-5 py-4">
+      <Text className="font-semibold text-base text-ink">{appointment.customerName}</Text>
+      <Text className="text-base text-muted">{formatLocalDateTime(appointment.startsAt)}</Text>
     </View>
   )
 }
 
 function EmptyAgenda({ loading, error }: { loading: boolean; error: string | null }) {
   if (loading)
-    return <ActivityIndicator className="text-accent" accessibilityLabel="Carregando agenda" />
+    return <ActivityIndicator className="text-action" accessibilityLabel="Carregando agenda" />
   if (error) {
     return (
       <Text accessibilityRole="alert" className="font-semibold text-ink">
@@ -67,5 +67,5 @@ function EmptyAgenda({ loading, error }: { loading: boolean; error: string | nul
       </Text>
     )
   }
-  return <Text className="text-ink/70">Nenhum horário reservado ainda.</Text>
+  return <Text className="text-muted">Nenhum horário reservado ainda.</Text>
 }

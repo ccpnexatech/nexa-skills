@@ -10,7 +10,8 @@ src/shared/              HTTP client and shared interface
 
 ## Rules
 
-- Three colors, always: `night`, `ink`, `accent`. Softer tones are mixes of them. State good, bad and error with words and icons, never with a new color.
+- Colors are calculated from one main color in `src/app/globals.css`. Use the tokens and never write a color elsewhere. Say good, bad and error in words.
+- Soft and readable: space and tone before lines, one radius for cards and one for controls, and chart titles that state the reading.
 - Next.js changes between versions. Read the matching guide in `node_modules/next/dist/docs/` before using an API.
 - Pages and server actions call `api.ts`. Components receive data and actions by props.
 - Features do not import each other. Shared code moves to `src/shared`.

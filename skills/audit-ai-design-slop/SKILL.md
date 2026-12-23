@@ -25,6 +25,8 @@ Open the real artifact: rendered pages at the relevant widths, states, copy and,
 - **Fake proof:** invented numbers, logos, testimonials, ratings or dashboards shown as real.
 - **Broken basics:** low contrast, clipping, overflow, unclear primary action, missing states, hover-only information, invisible focus, dead links.
 
+For dashboards, also use [the dashboard list](../no-ai-design-slop/references/dashboards.md) when that skill is installed.
+
 ## Removal test
 
 For each candidate, name the job it does (information, state, action, hierarchy or brand). If removing it loses nothing, recommend removal. If it does a job badly, recommend the smallest fix inside the existing system. Suggest a replacement only when removal leaves a real gap. Do not propose a new font, palette or art direction unless asked.

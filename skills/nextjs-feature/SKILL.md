@@ -42,7 +42,7 @@ Features do not import each other, and components do not call the API. `npm run 
 
 ## Look
 
-Three colors, always: the `night`, `ink` and `accent` tokens. Mix them for softer tones. Show good, bad and error with words and icons, and separate chart series by dash or label.
+Colors come from the golden palette in `globals.css`: use its tokens and never write a color elsewhere. Separate with space and tone before lines. Show good, bad and error in words, and title each chart with its reading.
 
 For visual work use `no-ai-design-slop`, and `landing-page` for marketing pages.
 

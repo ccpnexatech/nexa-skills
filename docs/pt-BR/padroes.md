@@ -16,7 +16,7 @@ Os padrões que valem nos quatro modelos. Sempre que dá, uma ferramenta cobra a
 8. **Unicidade e saldo são garantidos pelo banco.** Uma checagem no código perde para dois pedidos simultâneos.
 9. **Datas são instantes com fuso.** A tela converte para o fuso da pessoa. Dinheiro é inteiro, em centavos.
 10. **O mesmo comando roda na sua máquina e no CI.**
-11. **Três cores, sempre:** fundo, texto e destaque. Os outros tons são misturas delas. Bom, ruim e erro aparecem em palavras e ícones, e um teste impede a quarta cor.
+11. **Uma cor principal gera a paleta** pela proporção áurea: destaque, clara e escura. Os outros tons são misturas delas com branco. Bom, ruim e erro aparecem em palavras, e um teste impede cores soltas.
 
 ## O que evitar
 

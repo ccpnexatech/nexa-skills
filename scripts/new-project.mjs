@@ -28,6 +28,7 @@ const MOBILE_DESIGN = [
   'audit-ai-design-slop',
   'audit-reference-originality',
   'design-first-ui-prompting',
+  'golden-palette',
   'no-ai-design-slop',
   'workflow-progress-screenshots',
   'workflow-score-to-target',
