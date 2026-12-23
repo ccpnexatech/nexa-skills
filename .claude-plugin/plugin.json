@@ -1,0 +1,17 @@
+{
+  "name": "nexa-skills",
+  "version": "0.1.0",
+  "description": "Design, web, mobile and delivery skills tuned for Claude Opus 5.6, with project templates.",
+  "author": {
+    "name": "Caio César Passos Viana Ponte"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "design",
+    "nextjs",
+    "expo",
+    "laravel",
+    "nestjs"
+  ]
+}

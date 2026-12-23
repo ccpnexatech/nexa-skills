@@ -1,0 +1,74 @@
+# nexa-skills
+
+*[Português](README.md)*
+
+Skills for Claude Opus 5.6 and four project templates ready to build on: app, website and API.
+
+- **45 skills** for design, web, mobile and delivery. 40 are rewritten from [MengTo/Skills](https://github.com/MengTo/Skills) and 5 are new.
+- **4 templates** with tool-enforced layers, strict types, tests and CI.
+- **One command** creates the project with the right skills inside.
+
+![Web template dashboard: KPIs and weekly planner in three colors](docs/images/web-dashboard.png)
+
+## Start a project
+
+You need Node 22 or newer. The Laravel template also needs PHP 8.3 and Composer.
+
+```bash
+git clone https://github.com/ccpnexatech/nexa-skills.git
+cd nexa-skills
+node scripts/new-project.mjs web-nextjs ../my-site
+```
+
+| Template | For | Check |
+|---|---|---|
+| [`mobile-expo`](templates/mobile-expo) | Android and iOS | `npm run check` |
+| [`web-nextjs`](templates/web-nextjs) | websites and web apps | `npm run check` |
+| [`backend-laravel`](templates/backend-laravel) | API in PHP | `composer check` |
+| [`backend-nestjs`](templates/backend-nestjs) | API in TypeScript | `npm run check` |
+
+The site and the app use **three colors, always**, and a test blocks a fourth. All four templates share one sample, a booking agenda, with the same API contract. The app and the website work with either API. Sample interface text is in Brazilian Portuguese.
+
+## Use only the skills
+
+In Claude Code, as a plugin:
+
+```text
+/plugin marketplace add ccpnexatech/nexa-skills
+/plugin install nexa-skills@nexa
+```
+
+Or copy the folders you want from `skills/` to your project's `.claude/skills/`. Take `LICENSE` with them.
+
+Then ask as usual ("create a pricing page") or call a skill by name.
+
+## Skills
+
+| Topic | Skills |
+|---|---|
+| Start and build | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md) |
+| Design quality | [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
+| Pages | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
+| Animation | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md) |
+| Style and CSS | [`tailwindcss`](skills/tailwindcss/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |
+| 3D | [`threejs`](skills/threejs/SKILL.md), [`webgl-3d-object`](skills/webgl-3d-object/SKILL.md), [`light-threejs-backgrounds`](skills/light-threejs-backgrounds/SKILL.md) |
+| Delivery and checks | [`workflow-ship-change`](skills/workflow-ship-change/SKILL.md), [`publish-project-to-github`](skills/publish-project-to-github/SKILL.md), [`iterate-until-verified`](skills/iterate-until-verified/SKILL.md), [`workflow-score-to-target`](skills/workflow-score-to-target/SKILL.md), [`workflow-progress-screenshots`](skills/workflow-progress-screenshots/SKILL.md), [`audit-verify-explain`](skills/audit-verify-explain/SKILL.md), [`optimize-web-animations`](skills/optimize-web-animations/SKILL.md), [`create-project-history`](skills/create-project-history/SKILL.md) |
+
+## Documentation
+
+- [Development standards](docs/en/standards.md): what the templates require and the mistakes they prevent.
+- [Writing for Opus 5.6](docs/en/opus-5-6.md): what changed in the skills, and why.
+
+## Limits
+
+- The sample APIs have no authentication. Do not publish them without it.
+- The NestJS template keeps data in memory. Switch to your database's implementation before real use.
+- Skills guide Claude but do not guarantee the result. Each template's check is what blocks mistakes.
+
+## Contributing
+
+Read [AGENTS.md](AGENTS.md) and run `node scripts/validate-skills.mjs` before opening a pull request.
+
+## License
+
+[MIT](LICENSE), with credits in [ATTRIBUTION.md](ATTRIBUTION.md). Independent project, not affiliated with Anthropic or Meng To.

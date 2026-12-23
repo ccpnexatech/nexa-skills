@@ -1,0 +1,48 @@
+---
+name: mobile-expo-feature
+description: "Add or change a feature in an Expo and React Native app that follows the mobile-expo template: route, container, screen, queries, model and tests. Use for a new screen, form or list (\"nova tela no app\")."
+license: MIT
+---
+
+# Feature in the Expo app
+
+Expo changes with every SDK. Read the version in `package.json` and that version's documentation before using an Expo API.
+
+## Where things go
+
+```
+src/app/                       routes only: parameters and navigation
+src/features/<name>/
+  model.ts                     types, schemas and pure rules
+  api.ts                       HTTP calls
+  queries.ts                   React Query hooks and keys
+  containers/<name>-container  connects data to a screen
+  screens/<name>-screen        layout, receives everything by props
+  components/                  parts used only by this feature
+src/shared/                    what two or more features need
+```
+
+A feature never imports another feature. What both need moves to `shared`. `npm run architecture` enforces this.
+
+## Steps
+
+1. Search `shared` and the feature for something that already does the job.
+2. `model.ts`: zod schema for what the API returns, and pure rules with tests.
+3. `api.ts` and `queries.ts`. A mutation invalidates the keys it changed.
+4. Screen by props. Design loading, empty, error, refreshing and offline, not only the filled state.
+5. Container, then a thin route.
+6. Test the container with a fake `fetch`: success, an API refusal, and invalid input.
+
+## Rules
+
+- Server data lives in React Query, not in `useState` or a global store.
+- `useEffect` is for syncing with something outside React. Derived values are calculated during render, and reactions to a tap go in the handler.
+- Long or growing lists use `FlatList` with a stable key.
+- Three colors, always: `night`, `ink` and `accent`, with opacity for softer tones. No red for errors: say what went wrong.
+- Every touchable has a role, a label and at least 44 by 44 points. Color is never the only signal.
+- Tokens belong in `expo-secure-store`. `EXPO_PUBLIC_` values are visible to anyone with the app.
+- Errors show a message the person can act on. No empty `catch`.
+
+## Done
+
+`npm run check` passes, and the flow was opened on a device or emulator with large text and without network. If you could not run a device, say so.

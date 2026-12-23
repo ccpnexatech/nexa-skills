@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-skills.mjs
+  node-templates:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [mobile-expo, web-nextjs, backend-nestjs]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/new-project.mjs ${{ matrix.template }} "$RUNNER_TEMP/sample-app"
+      - run: git init -q && npm ci && npm run check
+        working-directory: ${{ runner.temp }}/sample-app
+  laravel-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: node scripts/new-project.mjs backend-laravel "$RUNNER_TEMP/sample-api"
+      - run: composer install --no-interaction --prefer-dist && composer check
+        working-directory: ${{ runner.temp }}/sample-api

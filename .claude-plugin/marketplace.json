@@ -1,0 +1,13 @@
+{
+  "name": "nexa",
+  "owner": {
+    "name": "Caio César Passos Viana Ponte"
+  },
+  "plugins": [
+    {
+      "name": "nexa-skills",
+      "source": "./",
+      "description": "Design, web, mobile and delivery skills tuned for Claude Opus 5.6."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+import { Avatar, type Person } from '@/shared/ui/avatar-stack'
+import { keepSelection } from '@/shared/ui/keep-selection'
+
+interface Props {
+  people: Person[]
+  selected: string | null
+  onSelect: (id: string | null) => void
+}
+
+export function TeamFilter({ people, selected, onSelect }: Props) {
+  return (
+    <fieldset className="flex -space-x-1.5">
+      <legend className="sr-only">Filtrar por pessoa</legend>
+      {people.map((person) => (
+        <button
+          key={person.id}
+          type="button"
+          aria-pressed={selected === person.id}
+          aria-label={person.name}
+          title={person.name}
+          onMouseDown={keepSelection}
+          onClick={() => onSelect(selected === person.id ? null : person.id)}
+          className="grid size-10 place-items-center rounded-full transition-transform hover:z-10 hover:-translate-y-0.5"
+        >
+          <Avatar person={person} active={selected === person.id} />
+        </button>
+      ))}
+    </fieldset>
+  )
+}
