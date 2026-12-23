@@ -1,0 +1,10 @@
+{
+    "error.UNKNOWN": "Algo deu errado. Tente de novo.",
+    "error.API_UNAVAILABLE": "Não conseguimos falar com o servidor. Tente de novo.",
+    "error.NOT_FOUND": "Não encontramos o que você pediu.",
+    "error.BAD_REQUEST": "Não entendemos o pedido.",
+    "error.INTERNAL_ERROR": "Algo deu errado do nosso lado. Tente de novo.",
+    "error.VALIDATION_FAILED": "Confira os campos e tente de novo.",
+    "error.APPOINTMENT_IN_THE_PAST": "Esse horário já passou. Escolha um no futuro.",
+    "error.SLOT_ALREADY_TAKEN": "Esse horário já foi reservado. Escolha outro."
+}

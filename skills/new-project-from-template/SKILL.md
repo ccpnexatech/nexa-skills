@@ -23,6 +23,12 @@ From a copy of the `nexa-skills` repository:
 node scripts/new-project.mjs mobile-expo ../my-app
 ```
 
+For the web template, `--system` chooses the kind: `sales`, `clinic`, `store`, `finance`, `school` or `projects`. If none fits, start from the closest one and rewrite `src/system/presets/<kind>.ts`: name, color, metrics and only the screens the project has.
+
+```bash
+node scripts/new-project.mjs web-nextjs ../my-store --system store
+```
+
 It copies the template, sets the project name and installs the matching skills in `.claude/skills`. It refuses a folder that is not empty.
 
 ## First steps
@@ -31,7 +37,7 @@ It copies the template, sets the project name and installs the matching skills i
 2. Copy `.env.example` to `.env` (`.env.local` in Next.js).
 3. In the app, replace the name, `scheme`, `bundleIdentifier` and `package` in `app.json`. They are hard to change after publishing.
 4. Build the first real feature beside the sample, following the skill for that stack.
-5. Remove the sample `appointment` module when the first feature works.
+5. Remove the sample `appointment` module when the first feature works, and the screens the system does not use.
 
 ## Decide early
 

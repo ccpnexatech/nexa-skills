@@ -24,35 +24,35 @@ Runs formatting, types, layer boundaries and tests. CI uses the same command.
 
 ```
 src/app/                 routes: load data and compose the page
+src/system/              what this system is: name, color, menu, screens and data
+src/design/              themes, icons, languages and Tailwind preset
 src/features/<name>/     model, api, actions, components
 src/shared/              HTTP client and shared interface
 ```
 
-## What is on screen
+## Kinds of system
 
-- **Dashboard (Painel):** KPI cards with deltas, tabs, a weekly planner whose blocks move together with their dependents, a notice with Undo (or Ctrl+Z), a line chart with the previous week dotted, and ordered bars. Chart titles are calculated from the data.
-- **Bookings (Reservas):** form and list connected to the API.
+| Kind       | System   | Screens                                  |
+| ---------- | -------- | ---------------------------------------- |
+| `sales`    | Sales    | dashboard, customers, deals, visits      |
+| `clinic`   | Clinic   | dashboard, patients, appointments        |
+| `store`    | Store    | dashboard, products, orders              |
+| `finance`  | Finance  | dashboard, charges                       |
+| `school`   | School   | dashboard, students, enrollments, visits |
+| `projects` | Projects | dashboard, projects, tasks, week         |
 
-The dashboard uses sample data from `sample.ts`, and changes made there are lost on reload. The watermark says so: remove it when you connect your data.
+The project starts as `sales`. To change it, edit the file imported in `src/system/index.ts`. To create yours, copy one of the files in `src/system/presets` and fill in the name, the color, the metrics and only the screens it has. The menu builds itself.
 
-## Direction
+The data is a sample, and changes to it are lost on reload. Bookings is the only screen already connected to the API. When you connect yours, remove the "Sample data" note from `layout.tsx`.
 
-Three words guide the choices: **welcoming, clear, reliable**. The signature is the curved thread that links a block to what depends on it. Replace the words with your brand's before changing fonts, corners or colors.
+## Themes and languages
 
-## Colors
+The preferences button changes the language (Portuguese, English or Spanish), the color (six) and the appearance (light, dark or the system's). On the first visit the site follows the browser.
 
-The palette comes from one main color, in HSB, at the top of `src/app/globals.css`:
-
-```css
---h: 170; /* hue, 0 to 360 */
---s: 0.6; /* saturation */
---b: 0.5; /* brightness */
-```
-
-The accent, light and dark variants are calculated with the golden ratio, and backgrounds are mixes of them with white. Change the three numbers and the whole screen follows, in the light and dark themes. The test `src/palette.test.ts` fails if contrast gets low or a color appears outside the palette.
+Everything comes from `src/design`, the same as in the app. The tests refuse a loose color, a sentence inside a component, an animation that moves the layout and low contrast.
 
 ## Before using
 
 The site expects an API at `API_URL`. Use the `backend-nestjs` or `backend-laravel` template. Without it, the bookings page shows a notice.
 
-Before publishing: set `SITE_URL`, add authentication, and add a Content-Security-Policy that fits the services you use.
+Before publishing: set `SITE_URL`, replace `icon.svg`, create the privacy and terms pages, add authentication, and add a Content-Security-Policy that fits the services you use.

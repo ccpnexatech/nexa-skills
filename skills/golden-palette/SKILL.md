@@ -15,8 +15,10 @@ One decision, the main color in HSB. The rest is calculated.
 | Light | H | 61.8% | 81% |
 | Dark | H | S | B × 0.382 |
 
+When the accent lands on green (90° to 170°), which reads as "done", take the same angle to the other side: H + 137.5°.
+
 ```bash
-node scripts/palette.mjs 170 60 50
+node scripts/palette.mjs 218 62 74
 ```
 
 Run it from this skill's folder. It prints the four colors and the contrast of the pairs that carry text. Reference example: `220 100 70` gives `#003bb2`, `#97f200`, `#4f79cf` and `#001744`.
@@ -34,5 +36,6 @@ HSB is not HSL. With an HSL or hex color, convert it first.
 - **Dark** for text. **Primary** for actions and the main data series. **Light** for tints, and for actions in the dark theme. **Accent** only for what needs attention, with dark text on it.
 - Backgrounds, lines and secondary text are mixes of these four with white, not new colors: about 7% light for the page, 16% for soft areas, 74% dark for secondary text.
 - Dark theme: dark is the page, and surfaces get lighter as they come forward.
-- Say good, bad and error in words or icons. The palette has no red or green on purpose, and color alone excludes people.
+- Say good, bad and error with an icon and a word. Add one red outside the palette, only for what went wrong.
+- Mix in OKLab: the steps look even and never muddy.
 - Keep the calculation in one file, and add a test that fails when a color appears anywhere else.

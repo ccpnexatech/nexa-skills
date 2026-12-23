@@ -29,16 +29,19 @@ function contrast(one, other) {
   return (bright + 0.05) / (dim + 0.05)
 }
 
+// Green reads as "done". When the accent lands on it, the same angle goes to the other side.
+const before = (h - 137.5 + 360) % 360
+const accent = before > 90 && before < 170 ? (h + 137.5) % 360 : before
+
 const colors = {
   primary: fromHsb(h, s, b),
-  accent: fromHsb(h - 137.5, s, 95),
+  accent: fromHsb(accent, s, 95),
   light: fromHsb(h, 61.8, 81),
   dark: fromHsb(h, s, b * 0.382),
 }
 const pairs = [
   ['white on primary', [1, 1, 1], colors.primary],
   ['dark on accent', colors.dark, colors.accent],
-  ['dark on light', colors.dark, colors.light],
   ['dark on white', colors.dark, [1, 1, 1]],
 ]
 

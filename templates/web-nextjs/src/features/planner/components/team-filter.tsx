@@ -1,3 +1,4 @@
+import { useText } from '@/shared/text/text-provider'
 import { Avatar, type Person } from '@/shared/ui/avatar-stack'
 import { keepSelection } from '@/shared/ui/keep-selection'
 
@@ -8,9 +9,10 @@ interface Props {
 }
 
 export function TeamFilter({ people, selected, onSelect }: Props) {
+  const { t } = useText()
   return (
     <fieldset className="flex -space-x-1">
-      <legend className="sr-only">Filtrar por pessoa</legend>
+      <legend className="sr-only">{t('plan.filter')}</legend>
       {people.map((person) => (
         <button
           key={person.id}

@@ -24,35 +24,35 @@ Roda formatação, tipos, fronteiras entre camadas e testes. É o mesmo comando 
 
 ```
 src/app/                 rotas: carregam dados e compõem a página
+src/system/              o que é este sistema: nome, cor, menu, telas e dados
+src/design/              temas, ícones, idiomas e preset do Tailwind
 src/features/<nome>/     model, api, actions, components
 src/shared/              cliente HTTP e interface compartilhada
 ```
 
-## O que vem na tela
+## Tipos de sistema
 
-- **Painel:** cartões de indicadores com variação, abas, planejamento semanal com blocos que se arrastam junto com os dependentes, aviso com Desfazer (ou Ctrl+Z), gráfico de linha com a semana anterior pontilhada e barras ordenadas. Os títulos dos gráficos são calculados dos dados.
-- **Reservas:** formulário e lista ligados à API.
+| Tipo       | Sistema    | Telas                                  |
+| ---------- | ---------- | -------------------------------------- |
+| `sales`    | Vendas     | painel, clientes, negociações, visitas |
+| `clinic`   | Clínica    | painel, pacientes, consultas           |
+| `store`    | Loja       | painel, produtos, pedidos              |
+| `finance`  | Financeiro | painel, cobranças                      |
+| `school`   | Escola     | painel, alunos, matrículas, visitas    |
+| `projects` | Projetos   | painel, projetos, tarefas, semana      |
 
-O Painel usa dados de exemplo de `sample.ts`, e as mudanças feitas nele somem ao recarregar. A marca d'água avisa isso: remova-a quando ligar os seus dados.
+O projeto começa como `sales`. Para trocar, mude o arquivo importado em `src/system/index.ts`. Para criar o seu, copie um dos arquivos de `src/system/presets` e preencha: nome, cor, indicadores e só as telas que ele tem. O menu se monta sozinho.
 
-## Direção
+Os dados são de exemplo, e as mudanças feitas neles somem ao recarregar. A única tela já ligada à API é a de agendamentos. Quando ligar as suas, retire o aviso "Dados de exemplo" do `layout.tsx`.
 
-Três palavras guiam as escolhas: **acolhedor, claro, confiável**. O gesto próprio é o fio curvo que liga um bloco ao que depende dele. Troque as palavras pelas da sua marca antes de mudar fontes, cantos ou cores.
+## Temas e idiomas
 
-## Cores
+O botão de preferências troca o idioma (português, inglês ou espanhol), a cor (seis) e a aparência (clara, escura ou a do sistema). Na primeira visita, o site segue o navegador.
 
-A paleta nasce de uma cor principal, em HSB, no topo de `src/app/globals.css`:
-
-```css
---h: 170; /* matiz, de 0 a 360 */
---s: 0.6; /* saturação */
---b: 0.5; /* brilho */
-```
-
-O destaque, a variante clara e a escura são calculados pela proporção áurea, e os fundos são misturas delas com branco. Troque os três números e a tela inteira acompanha, nos temas claro e escuro. O teste `src/palette.test.ts` falha se o contraste ficar baixo ou se surgir uma cor fora da paleta.
+Tudo vem de `src/design`, igual ao do app. Os testes recusam cor solta, frase dentro de componente, animação que mexe no layout e contraste baixo.
 
 ## Antes de usar
 
-O site espera uma API em `API_URL`. Use o modelo `backend-nestjs` ou `backend-laravel`. Sem ela, a página Reservas mostra um aviso.
+O site espera uma API em `API_URL`. Use o modelo `backend-nestjs` ou `backend-laravel`. Sem ela, a página de agendamentos mostra um aviso.
 
-Antes de publicar: defina `SITE_URL`, adicione autenticação e uma Content-Security-Policy que combine com os serviços que você usar.
+Antes de publicar: defina `SITE_URL`, troque o `icon.svg`, crie as páginas de privacidade e termos, adicione autenticação e uma Content-Security-Policy que combine com os serviços que você usar.

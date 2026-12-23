@@ -23,28 +23,38 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
 
   return (
     <>
-      <div
-        role="tablist"
-        aria-label={label}
-        onKeyDown={handleKeyDown}
-        className="flex w-fit gap-1 rounded-full bg-soft p-1"
-      >
-        {tabs.map(({ id, label: text, badge }, index) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`${prefix}-${id}`}
-            aria-selected={index === active}
-            aria-controls={`${prefix}-${id}-panel`}
-            tabIndex={index === active ? 0 : -1}
-            onClick={() => setActive(index)}
-            className="flex min-h-11 items-center gap-2 rounded-full px-5 text-muted transition-[background-color,color,box-shadow] hover:text-ink aria-selected:bg-raised aria-selected:font-semibold aria-selected:text-ink aria-selected:shadow-card not-aria-selected:active:bg-line"
-          >
-            {text}
-            {badge && badge.count > 0 ? <Badge {...badge} /> : null}
-          </button>
-        ))}
+      <div className="-mx-5 overflow-x-auto px-5 py-1 sm:mx-0 sm:px-1">
+        <div
+          role="tablist"
+          aria-label={label}
+          onKeyDown={handleKeyDown}
+          className="relative grid w-max auto-cols-fr grid-flow-col rounded-group bg-soft p-1"
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: `calc((100% - 0.5rem) / ${tabs.length})`,
+              translate: `${active * 100}%`,
+            }}
+            className="absolute inset-y-1 left-1 rounded-control bg-action transition-[translate] duration-base"
+          />
+          {tabs.map(({ id, label: text, badge }, index) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`${prefix}-${id}`}
+              aria-selected={index === active}
+              aria-controls={`${prefix}-${id}-panel`}
+              tabIndex={index === active ? 0 : -1}
+              onClick={() => setActive(index)}
+              className="relative flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-control px-4 font-semibold text-muted transition-colors hover:text-ink aria-selected:text-on-action"
+            >
+              {text}
+              {badge && badge.count > 0 ? <Badge {...badge} /> : null}
+            </button>
+          ))}
+        </div>
       </div>
       {tabs.map(({ id, content }, index) => (
         <div
@@ -53,7 +63,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
           id={`${prefix}-${id}-panel`}
           aria-labelledby={`${prefix}-${id}`}
           hidden={index !== active}
-          className="pt-6"
+          className="pt-4"
         >
           {content}
         </div>
@@ -64,7 +74,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
 
 function Badge({ count, meaning }: { count: number; meaning: string }) {
   return (
-    <span className="grid h-6 min-w-6 place-items-center rounded-full bg-accent px-2 font-semibold text-on-accent text-xs">
+    <span className="grid h-6 min-w-6 place-items-center rounded-chip bg-accent px-2 font-semibold text-on-accent text-xs">
       {count}
       <span className="sr-only"> {meaning}</span>
     </span>

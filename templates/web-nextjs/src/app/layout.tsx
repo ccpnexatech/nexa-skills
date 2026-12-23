@@ -1,38 +1,52 @@
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/figtree'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/plus-jakarta-sans'
 import type { Metadata } from 'next'
-import { readTheme } from '@/shared/theme/theme'
-import { Sidebar } from '@/shared/ui/sidebar'
-import { ThemeSwitch } from '@/shared/ui/theme-switch'
+import { readPreferences } from '@/shared/preferences/read'
+import { messagesFor, readText } from '@/shared/text/server'
+import { TextProvider } from '@/shared/text/text-provider'
+import { PreferencesMenu } from '@/shared/ui/preferences'
+import { Topbar } from '@/shared/ui/topbar'
+import { pagesOf, readSystem } from '@/system'
 import './globals.css'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3001'),
-  title: { default: 'Agenda', template: '%s | Agenda' },
-  description: 'Planeje a semana, acompanhe os indicadores e receba reservas.',
+export async function generateMetadata(): Promise<Metadata> {
+  const { name, description } = await readSystem()
+  return {
+    metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3001'),
+    title: { default: name, template: `%s | ${name}` },
+    description,
+  }
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const theme = await readTheme()
+  const [{ locale, theme, mode }, system, { t }] = await Promise.all([
+    readPreferences(),
+    readSystem(),
+    readText(),
+  ])
 
   return (
-    <html lang="pt-BR" data-theme={theme}>
-      <body className="lg:flex">
-        <a
-          href="#conteudo"
-          className="sr-only z-50 rounded-control bg-action px-4 py-3 text-on-action focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
-        >
-          Pular para o conteúdo
-        </a>
-        <Sidebar>
-          <ThemeSwitch />
-        </Sidebar>
-        <main
-          id="conteudo"
-          className="mx-auto w-full min-w-0 max-w-6xl px-5 py-8 lg:px-10 lg:py-10"
-        >
-          {children}
-        </main>
+    <html lang={locale} data-mode={mode} data-color={theme ?? system.theme}>
+      <body>
+        <TextProvider locale={locale} messages={await messagesFor(locale)}>
+          <a
+            href="#content"
+            className="sr-only z-50 rounded-control bg-action px-4 py-3 text-on-action focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          >
+            {t('action.skip')}
+          </a>
+          <Topbar
+            name={system.name}
+            label={t('nav.main')}
+            pages={pagesOf(system, t('nav.dashboard'))}
+          >
+            <PreferencesMenu systemTheme={system.theme} />
+          </Topbar>
+          <main id="content" className="mx-auto w-full max-w-7xl px-5 pt-6 pb-12 lg:px-10">
+            {children}
+            <p className="mt-10 text-muted text-sm">{t('app.sample')}</p>
+          </main>
+        </TextProvider>
       </body>
     </html>
   )

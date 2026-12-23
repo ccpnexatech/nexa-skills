@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { MessageKey, Text } from '@/design/text'
 
 export const appointmentSchema = z.object({
   id: z.string(),
@@ -13,30 +14,20 @@ export interface ScheduleInput {
   startsAt: string
 }
 
+/** Keys of the sentences, so the person reads them in the chosen language. */
 export interface FieldErrors {
-  customerName?: string
-  date?: string
-  time?: string
+  customerName?: MessageKey
+  date?: MessageKey
+  time?: MessageKey
 }
 
 /** Says beside each field what is missing. Empty when the form can be sent. */
 export function checkFields(customerName: string, date: string, time: string): FieldErrors {
   return {
-    ...(customerName.trim() ? {} : { customerName: 'Escreva o nome de quem vem.' }),
-    ...(parseLocalDateTime(date, '00:00') ? {} : { date: 'Use uma data válida, como 10/01/2031.' }),
-    ...(parseLocalDateTime('01/01/2031', time) ? {} : { time: 'Use uma hora válida, como 09:00.' }),
+    ...(customerName.trim() ? {} : { customerName: 'booking.nameMissing' as const }),
+    ...(parseLocalDateTime(date, '00:00') ? {} : { date: 'booking.dateInvalid' as const }),
+    ...(parseLocalDateTime('01/01/2031', time) ? {} : { time: 'booking.timeInvalid' as const }),
   }
-}
-
-const MESSAGES: Record<string, string> = {
-  APPOINTMENT_IN_THE_PAST: 'Esse horário já passou. Escolha um no futuro.',
-  SLOT_ALREADY_TAKEN: 'Esse horário já foi reservado. Escolha outro.',
-  VALIDATION_FAILED: 'Confira o nome, a data e a hora.',
-  API_UNAVAILABLE: 'Não conseguimos falar com o servidor. Tente de novo.',
-}
-
-export function messageFor(code: string): string {
-  return MESSAGES[code] ?? 'Algo deu errado. Tente de novo.'
 }
 
 /** Reads "10/01/2031" and "09:00" in the device timezone. Null when the date does not exist. */
@@ -53,10 +44,14 @@ export function parseLocalDateTime(date: string, time: string): Date | null {
   return rolledOver ? null : parsed
 }
 
-const twoDigits = (value: number) => String(value).padStart(2, '0')
-
-export function formatLocalDateTime(value: string): string {
-  const date = new Date(value)
-  const day = `${twoDigits(date.getDate())}/${twoDigits(date.getMonth() + 1)}/${date.getFullYear()}`
-  return `${day} às ${twoDigits(date.getHours())}:${twoDigits(date.getMinutes())}`
+/** An instant in the device timezone and in the language of the person. */
+export function formatWhen(value: string, { date }: Text): string {
+  return date(value, {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }

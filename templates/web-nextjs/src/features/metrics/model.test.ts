@@ -1,12 +1,17 @@
 import { expect, it } from 'vitest'
+import messages from '@/design/locales/pt-BR.json'
+import { createText } from '@/design/text'
 import {
   axisTicks,
   formatDelta,
-  loadHeadline,
+  goalState,
   peakHeadline,
   percentDelta,
+  rankingHeadline,
   smoothPath,
 } from './model'
+
+const text = createText('pt-BR', messages)
 
 it.each([
   [112, 100, '+12%'],
@@ -14,7 +19,7 @@ it.each([
   [100, 100, '0%'],
   [5, 0, 'sem comparação'],
 ])('compares %d with %d', (current, previous, expected) => {
-  expect(formatDelta(percentDelta(current, previous))).toBe(expected)
+  expect(formatDelta(percentDelta(current, previous), text)).toBe(expected)
 })
 
 it.each([
@@ -29,19 +34,32 @@ it.each([
 })
 
 it('says what the charts show', () => {
-  const point = (label: string, current: number) => ({ label, current, previous: 0 })
-  expect(peakHeadline([point('Quinta', 30), point('Sexta', 70)])).toBe(
-    'Sexta foi o dia mais cheio, com 70% das reservas',
-  )
-  expect(peakHeadline([point('Quinta', 0)])).toBe('Nenhuma reserva nesta semana')
+  const trend = (values: [string, number][]) => ({
+    subject: '',
+    noun: 'das vendas',
+    unit: 'count' as const,
+    periods: { current: '', previous: '' },
+    points: values.map(([label, current]) => ({ label, current, previous: 0 })),
+  })
+  expect(
+    peakHeadline(
+      trend([
+        ['Quinta', 30],
+        ['Sexta', 70],
+      ]),
+      text,
+    ),
+  ).toBe('Sexta concentrou 70% das vendas')
+  expect(peakHeadline(trend([['Quinta', 0]]), text)).toBe('Ainda não há dados neste período')
 
   const lia = { label: 'Lia', value: 9 }
   const ivo = { label: 'Ivo', value: 9 }
-  expect(loadHeadline([lia, { label: 'Davi', value: 4 }])).toBe('Lia tem a maior carga: 9h')
-  expect(loadHeadline([lia, ivo, { label: 'Davi', value: 4 }])).toBe(
-    'Lia e Ivo têm a maior carga: 9h',
-  )
-  expect(loadHeadline([lia, ivo])).toBe('A carga está igual para todos')
+  const davi = { label: 'Davi', value: 4 }
+  const ranking = (...bars: (typeof lia)[]) =>
+    rankingHeadline({ subject: '', unit: 'hours', bars }, text)
+  expect(ranking(lia, davi)).toBe('Lia lidera, com 9h')
+  expect(ranking(lia, ivo, davi)).toBe('Lia e Ivo lideram, com 9h')
+  expect(ranking(lia, ivo)).toBe('Todos estão iguais')
 })
 
 it('keeps the curve flat at a peak, so it never passes the data', () => {
@@ -52,4 +70,14 @@ it('keeps the curve flat at a peak, so it never passes the data', () => {
       [6, 10],
     ]),
   ).toBe('M0 10C1 10 2 0 3 0C4 0 5 10 6 10')
+})
+
+it.each([
+  [128, 120, false, true, 'Meta de 120 batida'],
+  [90, 120, false, false, 'Abaixo da meta de 120'],
+  [3, 3, true, true, 'Dentro da meta de até 3'],
+  [4, 3, true, false, 'Acima da meta de até 3'],
+])('compares %d with the goal of %d', (current, goal, lowerIsBetter, met, expected) => {
+  const kpi = { label: '', unit: 'count' as const, current, previous: 0, goal, lowerIsBetter }
+  expect(goalState(kpi, text)).toEqual({ met, text: expected })
 })

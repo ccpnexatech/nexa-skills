@@ -4,7 +4,8 @@ Skills for Claude and project templates. Public repository: no secrets, client n
 
 - `skills/<name>/SKILL.md`: one skill per folder. Long material goes in `references/` and is linked from `SKILL.md`.
 - `templates/<name>/`: complete projects, each with its own `AGENTS.md` and check command.
-- `scripts/`: `validate-skills.mjs` and `new-project.mjs`, without dependencies.
+- `design-system/`: themes, icons, languages and the Tailwind preset. Change it here, then run `node scripts/sync-design-system.mjs`. Never edit the copies in `templates/*/src/design`, `messages.ts` or `lang/`.
+- `scripts/`: `validate-skills.mjs`, `sync-design-system.mjs` and `new-project.mjs`, without dependencies.
 - `docs/pt-BR` and `docs/en`: same content. Change both.
 
 ## Writing a skill
@@ -18,4 +19,4 @@ Skills for Claude and project templates. Public repository: no secrets, client n
 
 ## Before finishing
 
-`node scripts/validate-skills.mjs`, plus the check command of every template you touched.
+`node scripts/validate-skills.mjs` and `node scripts/sync-design-system.mjs --check`, plus the check command of every template you touched.

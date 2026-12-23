@@ -1,6 +1,7 @@
 'use client'
 
 import { type KeyboardEvent, type PointerEvent, useRef } from 'react'
+import { useText } from '@/shared/text/text-provider'
 import type { Anchor } from '@/shared/ui/tooltip'
 import { formatRange, HOURS_PER_DAY, type Move, moveChain, type Task, WEEK_HOURS } from '../model'
 
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
+  const text = useText()
   const grab = useRef<{ x: number; hourWidth: number } | null>(null)
 
   function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
@@ -63,8 +65,8 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
   return (
     <button
       type="button"
-      aria-label={`${task.title}, ${task.client}, ${formatRange(task)}`}
-      aria-roledescription="bloco móvel"
+      aria-label={`${task.title}, ${task.group}, ${formatRange(task, text)}`}
+      aria-roledescription={text.t('plan.movable')}
       // Moves with transform, which does not recalculate the layout.
       style={{
         width: `${(task.hours / WEEK_HOURS) * 100}%`,
@@ -79,7 +81,7 @@ export function TaskBar({ task, tasks, dragging, dimmed, ...on }: Props) {
       onFocus={(event) => showHint(event.currentTarget)}
       onBlur={() => on.onHint(null)}
       onKeyDown={handleKeyDown}
-      className={`absolute inset-y-3 left-0 touch-none select-none overflow-hidden whitespace-nowrap rounded-control px-3 sm:px-4 text-left font-semibold text-sm tabular-nums transition-[translate,opacity,box-shadow] hover:shadow-card focus-visible:transition-none ${look} ${
+      className={`absolute inset-y-3 left-0 touch-none select-none overflow-hidden whitespace-nowrap rounded-control px-3 sm:px-4 text-left font-semibold text-sm tabular-nums transition-[translate,opacity] hover:opacity-90 focus-visible:transition-none ${look} ${
         dragging ? 'z-10 cursor-grabbing shadow-card' : 'cursor-grab'
       } ${dimmed ? 'opacity-40' : ''}`}
     >

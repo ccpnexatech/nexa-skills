@@ -1,6 +1,14 @@
 // Creates a project from a template, with the matching skills. No dependencies.
-// Usage: node scripts/new-project.mjs <template> <folder>
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Usage: node scripts/new-project.mjs <template> <folder> [--system <kind>]
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,6 +36,7 @@ const MOBILE_DESIGN = [
   'audit-ai-design-slop',
   'audit-reference-originality',
   'design-first-ui-prompting',
+  'shared-components',
   'golden-palette',
   'no-ai-design-slop',
   'professional-ui',
@@ -58,10 +67,18 @@ function editJson(file, edit) {
   writeFileSync(file, `${JSON.stringify(data, null, indent)}\n`)
 }
 
-const [template, folder] = process.argv.slice(2)
+const PRESETS = 'src/system/presets'
+const systems = readdirSync(join(templatesDir, 'web-nextjs', PRESETS)).map((file) => basename(file, '.ts'))
+
+const args = process.argv.slice(2)
+const option = args.indexOf('--system')
+const system = option === -1 ? null : (args.splice(option, 2)[1] ?? '')
+const [template, folder] = args
 if (!templates.includes(template) || !folder) {
-  fail(`Usage: node scripts/new-project.mjs <${templates.join('|')}> <folder>`)
+  fail(`Usage: node scripts/new-project.mjs <${templates.join('|')}> <folder> [--system ${systems.join('|')}]`)
 }
+if (system !== null && template !== 'web-nextjs') fail('--system is only for the web-nextjs template.')
+if (system !== null && !systems.includes(system)) fail(`Choose a system: ${systems.join(', ')}.`)
 const target = resolve(folder)
 const name = basename(target)
 if (!/^[a-z][a-z0-9-]*$/.test(name)) {
@@ -73,6 +90,15 @@ cpSync(join(templatesDir, template), target, {
   recursive: true,
   filter: (source) => !SKIPPED.has(basename(source)),
 })
+
+// Keeps one kind of system and leaves the samples of the others behind.
+if (system) {
+  const index = join(target, 'src/system/index.ts')
+  writeFileSync(index, readFileSync(index, 'utf8').replace(/presets\/\w+/, `presets/${system}`))
+  for (const other of systems) {
+    if (other !== system) rmSync(join(target, PRESETS, `${other}.ts`))
+  }
+}
 
 const rename = (data) => {
   data.name = name

@@ -15,7 +15,7 @@ export function Avatar({ person, active = false }: { person: Person; active?: bo
   return (
     <span
       aria-hidden="true"
-      className={`grid size-8 shrink-0 place-items-center rounded-full font-semibold text-xs ring-2 ring-surface ${tone}`}
+      className={`grid size-8 shrink-0 place-items-center rounded-chip font-semibold text-xs ring-2 ring-surface ${tone}`}
     >
       {initials(person.name)}
     </span>

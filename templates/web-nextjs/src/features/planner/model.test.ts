@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { chainOf, describeMove, formatRange, moveChain, pendingHeadline, type Task } from './model'
+import english from '@/design/locales/en.json'
+import messages from '@/design/locales/pt-BR.json'
+import { createText } from '@/design/text'
+import { chainOf, formatRange, hoursHeadline, moveChain, pendingHeadline, type Task } from './model'
 
 const task = (id: string, start: number, hours: number, after: string | null = null): Task => ({
   id,
   title: id,
-  client: '',
+  group: '',
   start,
   hours,
   after,
@@ -40,23 +43,27 @@ it('finds indirect followers', () => {
   expect([...chainOf(tasks, 'a')]).toEqual(['a', 'b', 'c'])
 })
 
+const text = createText('pt-BR', messages)
+
 it('keeps an end of day on the same day', () => {
-  expect(formatRange({ start: 6, hours: 4 })).toBe('Seg 14h – Seg 18h')
-  expect(formatRange({ start: 8, hours: 4 })).toBe('Seg 16h – Ter 10h')
+  expect(formatRange({ start: 6, hours: 4 }, text)).toBe('Seg 14h às 18h')
+  expect(formatRange({ start: 8, hours: 4 }, text)).toBe('Seg 16h até Ter 10h')
 })
 
-it('describes the move', () => {
-  expect(describeMove(moveChain(tasks, 'a', 5))).toBe(
-    'Bloco e 2 dependentes movidos 5h para frente.',
-  )
-  expect(describeMove(moveChain(tasks, 'c', -2))).toBe('Bloco movido 2h para trás.')
+it('writes the days in the chosen language', () => {
+  expect(formatRange({ start: 8, hours: 4 }, createText('en', english))).toBe('Mon 16h to Tue 10h')
 })
 
 it('says what is left to confirm', () => {
   const [first, ...rest] = tasks as [Task, ...Task[]]
-  const open = { ...first, title: 'Entrega', client: 'Lia', confirmed: false }
+  const open = { ...first, confirmed: false }
 
-  expect(pendingHeadline(tasks)).toBe('Tudo confirmado para esta semana')
-  expect(pendingHeadline([open, ...rest])).toBe('Falta confirmar Entrega, de Lia')
-  expect(pendingHeadline([open, { ...open, id: 'x' }])).toBe('Faltam 2 confirmações nesta semana')
+  expect(pendingHeadline(tasks, text)).toBe('Semana toda confirmada')
+  expect(pendingHeadline([open, ...rest], text)).toBe('Falta 1 confirmação nesta semana')
+  expect(pendingHeadline([open, open], text)).toBe('Faltam 2 confirmações nesta semana')
+})
+
+it('says how the planned hours changed', () => {
+  expect(hoursHeadline(52, 46, text)).toBe('52h planejadas, 6h a mais que na semana anterior')
+  expect(hoursHeadline(46, 46, text)).toBe('46h planejadas, como na semana anterior')
 })

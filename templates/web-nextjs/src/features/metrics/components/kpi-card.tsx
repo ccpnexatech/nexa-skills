@@ -1,30 +1,25 @@
-import { formatDelta, percentDelta } from '../model'
+import { readText } from '@/shared/text/server'
+import { Icon } from '@/shared/ui/icon'
+import { formatDelta, goalState, type Kpi, percentDelta } from '../model'
 
-interface Props {
-  label: string
-  value: string
-  goal: string
-  current: number
-  previous: number
-  /** For measures where a drop is good, such as missed appointments. */
-  lowerIsBetter?: boolean
-}
-
-/** Number, comparison and goal. Good or bad is written, so it never depends on color. */
-export function KpiCard({ label, value, goal, current, previous, lowerIsBetter = false }: Props) {
-  const delta = percentDelta(current, previous)
-  const better = delta ? delta > 0 !== lowerIsBetter : null
+/** Number, comparison and goal. The state has an icon and words, never color alone. */
+export async function KpiCard({ kpi }: { kpi: Kpi }) {
+  const text = await readText()
+  const { met, text: state } = goalState(kpi, text)
+  const delta = formatDelta(percentDelta(kpi.current, kpi.previous), text)
 
   return (
-    <article className="grid grid-cols-[1fr_auto] items-center gap-x-4 rounded-card bg-surface p-5 shadow-card sm:block sm:p-6">
-      <h2 className="font-medium font-sans text-base text-muted tracking-normal">{label}</h2>
-      <p className="col-start-2 row-span-2 font-display font-semibold text-2xl tabular-nums leading-tight tracking-tight sm:mt-1 sm:text-3xl">
-        {value}
+    <article className="rounded-card border border-line bg-surface p-5 sm:p-6">
+      <h2 className="font-medium font-sans text-base text-muted tracking-normal">{kpi.label}</h2>
+      <p className="mt-2 font-display font-semibold text-2xl tabular-nums tracking-tight">
+        {text.short(kpi.current, kpi.unit)}
       </p>
-      <p className="col-start-1 row-start-2 text-sm sm:mt-4 leading-relaxed">
-        <span className="font-semibold">{formatDelta(delta)}</span> vs. semana anterior
-        {better === null ? '' : better ? ', melhorou' : ', piorou'}
-        <span className="block text-muted">{goal}</span>
+      <p className="mt-2 text-muted text-sm">{text.t('metrics.change', { delta })}</p>
+      <p
+        className={`mt-4 flex items-start gap-2 font-semibold text-sm ${met ? 'text-action' : 'text-danger'}`}
+      >
+        <Icon name={met ? 'check' : 'alert'} />
+        {state}
       </p>
     </article>
   )

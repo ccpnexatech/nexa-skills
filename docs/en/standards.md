@@ -16,7 +16,8 @@ The standards behind all four templates. Whenever possible a tool enforces the r
 8. **The database guarantees uniqueness and balances.** A check in code loses to two simultaneous requests.
 9. **Dates are instants with a timezone.** The screen converts to the person's timezone. Money is an integer, in cents.
 10. **The same command runs on your machine and in CI.**
-11. **One main color generates the palette** with the golden ratio: accent, light and dark. Every other tone is a mix of them with white. Good, bad and error are written in words, and a test blocks loose colors.
+11. **Website and app share one design base.** Colors, icons, sentences and motion times come from `design-system/`, and tests refuse what strays from it.
+12. **The API answers in the client's language.** The error code is fixed; the sentence follows `Accept-Language`.
 
 ## What to avoid
 

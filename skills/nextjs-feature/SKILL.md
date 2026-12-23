@@ -42,7 +42,7 @@ Features do not import each other, and components do not call the API. `npm run 
 
 ## Look
 
-Colors come from the golden palette in `globals.css`: use its tokens and never write a color elsewhere. Separate with space and tone before lines. Show good, bad and error in words, and title each chart with its reading.
+Use the shared components, tokens and sentences as `shared-components` says. Separate with space and tone before lines, and title each chart with its reading.
 
 For visual work use `professional-ui` and `no-ai-design-slop`, and `landing-page` for marketing pages.
 

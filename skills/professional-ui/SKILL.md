@@ -17,12 +17,16 @@ Before any screen, write:
 - **one signature:** a gesture only this product has, repeated with restraint;
 - two or three real references, taking principles and not layouts.
 
+**Hierarchy:** one large element, two medium ones to support it, and everything else small and quiet. One message and one main action per screen. When a design feels weak, raise the contrast before adding anything.
+
+**Signs of a generated interface:** purple gradients, fully rounded buttons, invented reviews, vague copy, the same number shown twice, uneven spacing, everything animated. Premium comes from removing.
+
 ## 2. Foundations
 
-- **Type:** a display face with character for titles and a plain one for text. Sizes grow by one ratio, 1.25 by default: 12, 14, 16, 20, 25, 31, 39. Text at 16 px or more with 1.5 to 1.7 line height; titles at 1.05 to 1.2, slightly tight. Up to 65 characters per line, aligned left. At most three sizes in a component.
+- **Type:** a display face with character for titles and a plain one for text. Sizes grow by one ratio, 1.25 by default: 12, 14, 16, 20, 25, 31, 39. Text at 16 px or more with 1.5 to 1.7 line height; subtitles at 1.25, titles at 1 to 1.1, slightly tight. No word alone on the last line (`text-wrap: pretty` and `balance`). Up to 65 characters per line, aligned left. At most three sizes in a component.
 - **Color:** one accent, mostly neutrals tinted toward the brand, no pure black or white over large areas. The `golden-palette` skill calculates a set.
 - **Space:** multiples of 4. Close means related: 4 to 8 px from label to field, 24 px or more between groups.
-- **Surface:** separate with space, then with tone, and only then with a faint line. Never two borders for one job. Inner radius is the outer radius minus the padding. Shadows are wide and faint.
+- **Surface:** separate with space, then with tone, and only then with a faint line. Never two borders for one job. Outer radius is the inner radius plus the gap between them. Shadows are wide and faint.
 - Put all of this in tokens. One change should reach every screen.
 
 ## 3. Behavior
@@ -32,6 +36,8 @@ Before any screen, write:
 - **Forms:** visible label, the right input type and autocomplete, the problem beside its field saying how to fix it, focus on the first problem, and typed text kept after a failure.
 - **Loading:** show what is ready and use a skeleton with the final shape for the rest. A spinner only for short actions.
 - **Feedback:** every action answers. Prefer undo to a confirmation dialog when the action can be reversed.
+- **The end is remembered:** finishing something important gets its own screen with what was done, not a notice that vanishes.
+- **Micro-interactions** do not appear unless asked for by name: a check that draws itself, a menu born from its button, a tab that slides, a number that rolls.
 - **Motion:** 150 to 250 ms, ease-out, from the element that caused it, with `transform` and `opacity` only. The more often an action is used, the less it moves; keyboard actions are immediate.
 
 ## 4. Words

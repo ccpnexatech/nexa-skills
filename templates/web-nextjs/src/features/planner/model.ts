@@ -1,4 +1,8 @@
-export const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'] as const
+import type { Text } from '@/design/text'
+import type { Person } from '@/shared/ui/avatar-stack'
+
+/** Monday to Friday. */
+export const DAYS = [0, 1, 2, 3, 4] as const
 export const FIRST_HOUR = 8
 export const HOURS_PER_DAY = 10
 export const WEEK_HOURS = DAYS.length * HOURS_PER_DAY
@@ -6,7 +10,7 @@ export const WEEK_HOURS = DAYS.length * HOURS_PER_DAY
 export interface Task {
   id: string
   title: string
-  client: string
+  group: string
   /** Working hour of the week: 0 is Monday 8:00, 10 is Tuesday 8:00. */
   start: number
   hours: number
@@ -14,6 +18,14 @@ export interface Task {
   after: string | null
   team: string[]
   confirmed: boolean
+}
+
+export interface Plan {
+  /** Name in the menu. */
+  label: string
+  previousHours: number
+  people: Person[]
+  tasks: Task[]
 }
 
 export interface Move {
@@ -56,28 +68,42 @@ export function moveChain(tasks: Task[], id: string, hours: number): Move {
   }
 }
 
-function moment(hour: number, day: number): string {
-  return `${DAYS[day]} ${hour - day * HOURS_PER_DAY + FIRST_HOUR}h`
+export const dayOf = (hour: number) => Math.floor(hour / HOURS_PER_DAY)
+
+const MONDAY = Date.UTC(2024, 0, 1)
+const ONE_DAY = 86_400_000
+
+/** "seg" or "segunda-feira", in the language of the person. */
+export function dayName(day: number, weekday: 'short' | 'long', { date }: Text): string {
+  const name = date(new Date(MONDAY + day * ONE_DAY), { weekday, timeZone: 'UTC' })
+  return name.charAt(0).toUpperCase() + name.slice(1).replace('.', '')
 }
+
+const clock = (hour: number, day: number) => hour - day * HOURS_PER_DAY + FIRST_HOUR
 
 /** An end at 18:00 belongs to the day that ends, not to the next morning. */
-export function formatRange({ start, hours }: Pick<Task, 'start' | 'hours'>): string {
-  const end = start + hours
-  return `${moment(start, Math.floor(start / HOURS_PER_DAY))} – ${moment(end, Math.floor((end - 1) / HOURS_PER_DAY))}`
+export function formatRange(task: Pick<Task, 'start' | 'hours'>, text: Text): string {
+  const finish = task.start + task.hours
+  const [first, last] = [dayOf(task.start), dayOf(finish - 1)]
+  const values = {
+    day: dayName(first, 'short', text),
+    start: clock(task.start, first),
+    endDay: dayName(last, 'short', text),
+    end: clock(finish, last),
+  }
+  return text.t(first === last ? 'plan.sameDay' : 'plan.manyDays', values)
 }
 
-export function describeMove({ hours, moved }: Move): string {
-  const amount = `${Math.abs(hours)}h ${hours > 0 ? 'para frente' : 'para trás'}`
-  if (moved === 1) return `Bloco movido ${amount}.`
-  return `Bloco e ${moved - 1} ${moved === 2 ? 'dependente movidos' : 'dependentes movidos'} ${amount}.`
+export function pendingHeadline(tasks: Task[], { t }: Text): string {
+  const n = tasks.filter(({ confirmed }) => !confirmed).length
+  return n === 0 ? t('plan.done') : t('plan.pending', { n })
 }
 
-export function pendingHeadline(tasks: Task[]): string {
-  const pending = tasks.filter(({ confirmed }) => !confirmed)
-  const [first] = pending
-  if (!first) return 'Tudo confirmado para esta semana'
-  if (pending.length === 1) return `Falta confirmar ${first.title}, de ${first.client}`
-  return `Faltam ${pending.length} confirmações nesta semana`
+/** The planned hours and how they changed. */
+export function hoursHeadline(hours: number, previous: number, { t }: Text): string {
+  const change = Math.abs(hours - previous)
+  if (change === 0) return t('plan.hoursSame', { hours })
+  return t(hours > previous ? 'plan.hoursMore' : 'plan.hoursLess', { hours, change })
 }
 
 export const totalHours = (tasks: Task[]) => tasks.reduce((sum, { hours }) => sum + hours, 0)

@@ -1,5 +1,13 @@
 import type { z } from 'zod'
+import type { Locale } from '@/design/text'
 import { parseApiError } from './api-error'
+
+interface RequestOptions {
+  method?: 'GET' | 'POST'
+  body?: unknown
+  /** The API answers in the language of the person. */
+  locale: Locale
+}
 
 const TIMEOUT_MS = 8_000
 
@@ -13,7 +21,7 @@ export class ApiError extends Error {
 export async function request<Schema extends z.ZodType>(
   path: string,
   schema: Schema,
-  init: { method?: 'GET' | 'POST'; body?: unknown } = {},
+  init: RequestOptions,
 ): Promise<z.output<Schema>> {
   const { status, payload } = await send(path, init)
   if (status >= 400) throw new ApiError(parseApiError(payload))
@@ -23,7 +31,7 @@ export async function request<Schema extends z.ZodType>(
   return parsed.data
 }
 
-async function send(path: string, init: { method?: string; body?: unknown }) {
+async function send(path: string, init: RequestOptions) {
   const baseUrl = process.env.EXPO_PUBLIC_API_URL
   if (!baseUrl) throw new Error('EXPO_PUBLIC_API_URL is not set. Copy .env.example to .env.')
 
@@ -32,7 +40,11 @@ async function send(path: string, init: { method?: string; body?: unknown }) {
   try {
     const response = await fetch(`${baseUrl}${path}`, {
       method: init.method ?? 'GET',
-      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'accept-language': init.locale,
+      },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
       signal: controller.signal,
     })

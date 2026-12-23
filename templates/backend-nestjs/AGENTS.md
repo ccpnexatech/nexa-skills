@@ -17,7 +17,8 @@ src/shared/                   clock, base error, filter and validation
 - Time comes from `Clock`. Broken rules throw a `DomainError` with a stable code.
 - Every body goes through `ZodBodyPipe`.
 - No `any`, no empty `catch`, no disabled rule to make the check pass.
-- Code and identifiers in English. Interface text in the audience's language.
+- Every error leaves as `{ error: { code, message } }`. The code never changes; the message follows `Accept-Language` and its sentence is in `src/shared/infrastructure/messages.ts`, in the three languages.
+- Code and identifiers in English.
 - Conventional Commits, one change per commit.
 
 For a new feature, follow the `nestjs-use-case` skill in `.claude/skills` when it is installed. If a rule and a request conflict, say so before changing the rule.

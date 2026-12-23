@@ -48,4 +48,30 @@ describe('Appointments API', () => {
     expect([taken.status, taken.body.error.code]).toEqual([409, 'SLOT_ALREADY_TAKEN'])
     expect([past.status, past.body.error.code]).toEqual([422, 'APPOINTMENT_IN_THE_PAST'])
   })
+
+  it.each([
+    ['es-MX', 'es', 'Ese horario ya pasó. Elige uno en el futuro.'],
+    ['en', 'en', 'That time has passed. Choose one in the future.'],
+    ['ja', 'pt-BR', 'Esse horário já passou. Escolha um no futuro.'],
+  ])('answers %s in %s', async (asked, language, message) => {
+    const response = await post({ customerName: 'Ana', startsAt: '2000-01-10T12:00:00Z' }).set(
+      'accept-language',
+      asked,
+    )
+
+    expect(response.headers['content-language']).toBe(language)
+    expect(response.headers.vary).toContain('Accept-Language')
+    expect(response.body.error).toEqual({ code: 'APPOINTMENT_IN_THE_PAST', message })
+  })
+
+  it('keeps the same shape for an unknown address and a broken body', async () => {
+    const missing = await request(app.getHttpServer()).get('/api/v1/nothing')
+    const broken = await request(app.getHttpServer())
+      .post(url)
+      .set('content-type', 'application/json')
+      .send('{')
+
+    expect([missing.status, missing.body.error.code]).toEqual([404, 'NOT_FOUND'])
+    expect([broken.status, broken.body.error.code]).toEqual([400, 'BAD_REQUEST'])
+  })
 })

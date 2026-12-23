@@ -1,20 +1,30 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { useText } from '../text/text-provider'
 
-const format = (value: string, timeZone?: string) =>
-  new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(
-    new Date(value),
-  )
+const FORMATS = {
+  day: { day: '2-digit' },
+  month: { month: 'short' },
+  time: { weekday: 'long', hour: '2-digit', minute: '2-digit' },
+  full: { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' },
+} satisfies Record<string, Intl.DateTimeFormatOptions>
 
 const subscribe = () => () => undefined
 
-/** Shows UTC in the server HTML and the visitor's timezone after hydration. */
-export function LocalTime({ value }: { value: string }) {
-  const text = useSyncExternalStore(
+/** UTC in the server HTML, the visitor's timezone after hydration. */
+export function LocalTime({
+  value,
+  part = 'full',
+}: {
+  value: string
+  part?: keyof typeof FORMATS
+}) {
+  const { date } = useText()
+  const shown = useSyncExternalStore(
     subscribe,
-    () => format(value),
-    () => `${format(value, 'UTC')} UTC`,
+    () => date(value, FORMATS[part]),
+    () => date(value, { ...FORMATS[part], timeZone: 'UTC' }),
   )
-  return <time dateTime={value}>{text}</time>
+  return <time dateTime={value}>{shown.replace('.', '')}</time>
 }

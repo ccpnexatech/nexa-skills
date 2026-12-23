@@ -1,0 +1,10 @@
+{
+    "error.UNKNOWN": "Algo salió mal. Inténtalo de nuevo.",
+    "error.API_UNAVAILABLE": "No pudimos conectar con el servidor. Inténtalo de nuevo.",
+    "error.NOT_FOUND": "No encontramos lo que pediste.",
+    "error.BAD_REQUEST": "No entendimos la solicitud.",
+    "error.INTERNAL_ERROR": "Algo salió mal de nuestro lado. Inténtalo de nuevo.",
+    "error.VALIDATION_FAILED": "Revisa los campos e inténtalo de nuevo.",
+    "error.APPOINTMENT_IN_THE_PAST": "Ese horario ya pasó. Elige uno en el futuro.",
+    "error.SLOT_ALREADY_TAKEN": "Ese horario ya está reservado. Elige otro."
+}

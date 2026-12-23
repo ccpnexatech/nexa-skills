@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { MessageKey } from '@/design/text'
 
 export const appointmentSchema = z.object({
   id: z.string(),
@@ -15,15 +16,16 @@ export const scheduleSchema = z.object({
 
 export type ScheduleInput = z.output<typeof scheduleSchema>
 
+/** Keys of the sentences, so the person reads them in the chosen language. */
 export interface FieldErrors {
-  customerName?: string
-  startsAt?: string
+  customerName?: MessageKey
+  startsAt?: MessageKey
 }
 
 export interface ScheduleState {
   status: 'idle' | 'success' | 'error'
-  /** What concerns the whole form. Problems with one field go in `errors`. */
-  message: string
+  /** Answer of the API about the whole form. Problems with one field go in `errors`. */
+  code: string | null
   errors: FieldErrors
 }
 
@@ -33,28 +35,17 @@ export function checkFields(input: Record<string, unknown>): FieldErrors {
   return {
     ...(customerName.safeParse(input.customerName).success
       ? {}
-      : { customerName: 'Escreva o nome de quem vem.' }),
-    ...(startsAt.safeParse(input.startsAt).success ? {} : { startsAt: 'Escolha o dia e a hora.' }),
+      : { customerName: 'booking.nameMissing' as const }),
+    ...(startsAt.safeParse(input.startsAt).success
+      ? {}
+      : { startsAt: 'booking.whenMissing' as const }),
   }
 }
 
-const TIME_PROBLEMS = new Set(['APPOINTMENT_IN_THE_PAST', 'SLOT_ALREADY_TAKEN'])
-
 /** Puts the API's refusal where the visitor can fix it. */
 export function refused(code: string): ScheduleState {
-  const message = messageFor(code)
-  return TIME_PROBLEMS.has(code)
-    ? { status: 'error', message: '', errors: { startsAt: message } }
-    : { status: 'error', message, errors: {} }
-}
-
-const MESSAGES: Record<string, string> = {
-  APPOINTMENT_IN_THE_PAST: 'Esse horário já passou. Escolha um no futuro.',
-  SLOT_ALREADY_TAKEN: 'Esse horário já foi reservado. Escolha outro.',
-  VALIDATION_FAILED: 'Confira o nome e o horário.',
-  API_UNAVAILABLE: 'Não conseguimos falar com o servidor. Tente de novo.',
-}
-
-export function messageFor(code: string): string {
-  return MESSAGES[code] ?? 'Algo deu errado. Tente de novo.'
+  if (code === 'APPOINTMENT_IN_THE_PAST' || code === 'SLOT_ALREADY_TAKEN') {
+    return { status: 'error', code: null, errors: { startsAt: `error.${code}` } }
+  }
+  return { status: 'error', code, errors: {} }
 }

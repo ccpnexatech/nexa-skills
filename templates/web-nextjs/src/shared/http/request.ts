@@ -1,5 +1,6 @@
 import 'server-only'
 import type { z } from 'zod'
+import { readPreferences } from '../preferences/read'
 import { parseApiError } from './api-error'
 
 export type Result<Data> = { ok: true; data: Data } | { ok: false; code: string }
@@ -19,13 +20,18 @@ export async function request<Schema extends z.ZodType>(
   init: { method?: 'GET' | 'POST'; body?: unknown } = {},
 ): Promise<Result<z.output<Schema>>> {
   const url = apiUrl(path)
+  const { locale } = await readPreferences()
   let response: Response
   let payload: unknown
 
   try {
     response = await fetch(url, {
       method: init.method ?? 'GET',
-      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'accept-language': locale,
+      },
       ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
       cache: 'no-store',
       signal: AbortSignal.timeout(TIMEOUT_MS),

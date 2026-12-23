@@ -1,4 +1,5 @@
 import { type ComponentProps, useId } from 'react'
+import { Icon } from './icon'
 
 interface Props extends ComponentProps<'input'> {
   label: string
@@ -18,11 +19,12 @@ export function Field({ label, error, ...input }: Props) {
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="mt-1 block min-h-12 w-full rounded-control bg-page px-4 ring-1 ring-muted/60 ring-inset transition-shadow hover:ring-muted aria-invalid:bg-accent-soft aria-invalid:ring-2 aria-invalid:ring-accent-line"
+        className="mt-1 block min-h-12 w-full rounded-control bg-page px-4 ring-1 ring-edge ring-inset transition-shadow hover:ring-ink aria-invalid:bg-danger-soft aria-invalid:ring-2 aria-invalid:ring-danger"
         {...input}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-sm">
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-2 text-danger text-sm">
+          <Icon name="alert" className="size-5" />
           {error}
         </p>
       ) : null}

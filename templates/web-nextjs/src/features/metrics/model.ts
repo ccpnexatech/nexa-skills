@@ -1,3 +1,31 @@
+import type { Text, Unit } from '@/design/text'
+
+export interface Kpi {
+  label: string
+  unit: Unit
+  current: number
+  previous: number
+  goal: number
+  /** For measures where a drop is good, such as missed appointments. */
+  lowerIsBetter?: boolean
+}
+
+export interface Trend {
+  subject: string
+  /** Completes the headline: "Sexta concentrou 27% das vendas". */
+  noun: string
+  unit: Unit
+  /** Names of the two series. */
+  periods: { current: string; previous: string }
+  points: Point[]
+}
+
+export interface Ranking {
+  subject: string
+  unit: Unit
+  bars: Bar[]
+}
+
 export interface Point {
   label: string
   current: number
@@ -14,27 +42,47 @@ export function percentDelta(current: number, previous: number): number | null {
   return previous === 0 ? null : Math.round(((current - previous) / previous) * 100)
 }
 
-export function formatDelta(delta: number | null): string {
-  if (delta === null) return 'sem comparação'
+/** Whether the number respects the goal, for "at least" and for "at most". */
+export function goalState({ current, goal, lowerIsBetter, unit }: Kpi, { t, short }: Text) {
+  const values = { goal: short(goal, unit) }
+  if (lowerIsBetter) {
+    return current <= goal
+      ? { met: true, text: t('metrics.limitMet', values) }
+      : { met: false, text: t('metrics.limitMissed', values) }
+  }
+  return current >= goal
+    ? { met: true, text: t('metrics.goalMet', values) }
+    : { met: false, text: t('metrics.goalMissed', values) }
+}
+
+export function formatDelta(delta: number | null, { t }: Text): string {
+  if (delta === null) return t('metrics.noChange')
   const sign = delta > 0 ? '+' : delta < 0 ? '−' : ''
   return `${sign}${Math.abs(delta)}%`
 }
 
-/** The reading, not the axis: which day led and by how much of the week. */
-export function peakHeadline(points: Point[]): string {
+/** The reading, not the axis: which point led and its share. */
+export function peakHeadline({ points, noun }: Trend, { t }: Text): string {
   const total = points.reduce((sum, { current }) => sum + current, 0)
+  if (total === 0) return t('metrics.noData')
   const peak = points.reduce((best, point) => (point.current > best.current ? point : best))
-  if (total === 0) return 'Nenhuma reserva nesta semana'
-  return `${peak.label} foi o dia mais cheio, com ${Math.round((peak.current / total) * 100)}% das reservas`
+  return t('metrics.peak', {
+    label: peak.label,
+    share: Math.round((peak.current / total) * 100),
+    noun,
+  })
 }
 
-/** Names whoever carries the most hours, including ties. */
-export function loadHeadline(bars: Bar[]): string {
+/** Names who leads, including ties. */
+export function rankingHeadline({ bars, unit }: Ranking, { t, short, locale }: Text): string {
   const top = Math.max(...bars.map(({ value }) => value))
   const names = bars.filter(({ value }) => value === top).map(({ label }) => label)
-  if (names.length === bars.length) return 'A carga está igual para todos'
-  const list = new Intl.ListFormat('pt-BR').format(names)
-  return `${list} ${names.length > 1 ? 'têm' : 'tem'} a maior carga: ${top}h`
+  if (names.length === bars.length) return t('metrics.tie')
+  return t('metrics.leads', {
+    n: names.length,
+    names: new Intl.ListFormat(locale).format(names),
+    value: short(top, unit),
+  })
 }
 
 /** Curve that passes through every point without inventing peaks between them. */

@@ -1,0 +1,10 @@
+{
+    "error.UNKNOWN": "Something went wrong. Try again.",
+    "error.API_UNAVAILABLE": "We could not reach the server. Try again.",
+    "error.NOT_FOUND": "We could not find what you asked for.",
+    "error.BAD_REQUEST": "We could not understand the request.",
+    "error.INTERNAL_ERROR": "Something went wrong on our side. Try again.",
+    "error.VALIDATION_FAILED": "Check the fields and try again.",
+    "error.APPOINTMENT_IN_THE_PAST": "That time has passed. Choose one in the future.",
+    "error.SLOT_ALREADY_TAKEN": "That time is already booked. Choose another."
+}

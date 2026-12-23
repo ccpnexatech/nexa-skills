@@ -1,6 +1,21 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useText } from '../text/text-provider'
+import { Button } from './button'
+
+interface Undoable {
+  notice: { id: number; message: string } | null
+  undo: () => void
+  closeNotice: () => void
+}
+
+/** The notice of a useUndoable state. */
+export function UndoNotice({ history }: { history: Undoable }) {
+  const { notice, undo, closeNotice } = history
+  if (!notice) return null
+  return <UndoToast key={notice.id} message={notice.message} onUndo={undo} onClose={closeNotice} />
+}
 
 interface Props {
   message: string
@@ -11,7 +26,8 @@ interface Props {
 const DURATION_MS = 8_000
 
 /** Closes by itself, but waits while the pointer or the focus is on it. */
-export function UndoToast({ message, onUndo, onClose }: Props) {
+function UndoToast({ message, onUndo, onClose }: Props) {
+  const { t } = useText()
   const [held, setHeld] = useState(false)
   const close = useRef(onClose)
 
@@ -32,16 +48,12 @@ export function UndoToast({ message, onUndo, onClose }: Props) {
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
-      className="fixed inset-x-4 bottom-6 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-4 rounded-full bg-ink py-2 pr-2 pl-6 text-page shadow-card transition-[translate,opacity] duration-200 starting:translate-y-4 starting:opacity-0"
+      className="fixed inset-x-4 bottom-6 z-40 mx-auto flex w-fit max-w-lg items-center gap-4 rounded-card bg-ink py-2 pr-2 pl-5 text-page [--focus:var(--page)] transition-[translate,opacity] duration-base starting:translate-y-4 starting:opacity-0"
     >
       <span role="status">{message}</span>
-      <button
-        type="button"
-        onClick={onUndo}
-        className="min-h-11 rounded-full bg-accent px-6 font-semibold text-on-accent transition-transform active:scale-95"
-      >
-        Desfazer
-      </button>
+      <Button look="accent" icon="undo" onClick={onUndo}>
+        {t('action.undo')}
+      </Button>
     </div>
   )
 }

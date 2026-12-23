@@ -4,11 +4,12 @@
 
 Skills for Claude Opus 5.6 and four project templates ready to build on: app, website and API.
 
-- **47 skills** for design, web, mobile and delivery. 40 are rewritten from [MengTo/Skills](https://github.com/MengTo/Skills) and 7 are new.
+- **48 skills** for design, web, mobile and delivery. 40 are rewritten from [MengTo/Skills](https://github.com/MengTo/Skills) and 8 are new.
 - **4 templates** with tool-enforced layers, strict types, tests and CI.
+- **One design base** for all: the same components, six colors, light and dark, three languages.
 - **One command** creates the project with the right skills inside.
 
-![Web template dashboard: KPIs and weekly planner in soft colors](docs/images/web-dashboard.png)
+![Dashboard of a sales system created with the web template](docs/images/web-dashboard.png)
 
 ## Start a project
 
@@ -17,8 +18,19 @@ You need Node 22 or newer. The Laravel template also needs PHP 8.3 and Composer.
 ```bash
 git clone https://github.com/ccpnexatech/nexa-skills.git
 cd nexa-skills
-node scripts/new-project.mjs web-nextjs ../my-site
+node scripts/new-project.mjs web-nextjs ../my-store --system store
 ```
+
+`--system` chooses the kind of system in the web template:
+
+| Kind | System | Screens |
+|---|---|---|
+| `sales` | Sales | dashboard, customers, deals, visits |
+| `clinic` | Clinic | dashboard, patients, appointments |
+| `store` | Store | dashboard, products, orders |
+| `finance` | Finance | dashboard, charges |
+| `school` | School | dashboard, students, enrollments, visits |
+| `projects` | Projects | dashboard, projects, tasks, week |
 
 | Template | For | Check |
 |---|---|---|
@@ -27,7 +39,7 @@ node scripts/new-project.mjs web-nextjs ../my-site
 | [`backend-laravel`](templates/backend-laravel) | API in PHP | `composer check` |
 | [`backend-nestjs`](templates/backend-nestjs) | API in TypeScript | `npm run check` |
 
-The site and the app calculate their palette from **one main color** with the golden ratio. All four templates share one sample, a booking agenda, with the same API contract. The app and the website work with either API. Sample interface text is in Brazilian Portuguese.
+The website and the app use the same [design system](design-system/README.en.md), with rules for each component and platform. All four templates share one booking sample and one API contract: the app and the website work with either API, and error messages come in the person's language.
 
 ## Use only the skills
 
@@ -47,7 +59,7 @@ Then ask as usual ("create a pricing page") or call a skill by name.
 | Topic | Skills |
 |---|---|
 | Start and build | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md) |
-| Design quality | [`professional-ui`](skills/professional-ui/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
+| Design quality | [`shared-components`](skills/shared-components/SKILL.md), [`professional-ui`](skills/professional-ui/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
 | Pages | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
 | Animation | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md) |
 | Style and CSS | [`tailwindcss`](skills/tailwindcss/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |
@@ -56,11 +68,14 @@ Then ask as usual ("create a pricing page") or call a skill by name.
 
 ## Documentation
 
+- [Design system](design-system/README.en.md): components, behavior, themes, languages and motion.
 - [Development standards](docs/en/standards.md): what the templates require and the mistakes they prevent.
 - [Writing for Opus 5.6](docs/en/opus-5-6.md): what changed in the skills, and why.
 
 ## Limits
 
+- Only the bookings screen is connected to the API. The others show sample data.
+- The app was tested in a browser and bundled for Android, but not on a device or emulator.
 - The sample APIs have no authentication. Do not publish them without it.
 - The NestJS template keeps data in memory. Switch to your database's implementation before real use.
 - Skills guide Claude but do not guarantee the result. Each template's check is what blocks mistakes.

@@ -4,13 +4,16 @@ Expo SDK 58, React Native, Expo Router, React Query, Zod, NativeWind, Jest, Biom
 
 ```
 src/app/                 thin routes
+src/design/              themes, icons, languages and Tailwind preset
 src/features/<name>/     model, api, queries, containers, screens, components
 src/shared/              what more than one feature uses
 ```
 
 ## Rules
 
-- Colors are calculated from one main color in `palette.js`. Use the tokens and never write a color elsewhere. Say good, bad and error in words.
+- Colors, icons, type, motion and sentences come from `src/design`. Tailwind has only those colors, and `src/palette.test.ts` refuses a loose color, a sentence inside a component or an animation that moves the layout.
+- Before creating a component, look in `src/shared/ui`. One filled button per section. State is an icon and a word, never color alone.
+- Every sentence exists in Portuguese, English and Spanish, and is used with `t('key')`.
 - Direction: welcoming, clear, reliable. Spacing in multiples of 4, targets of at least 44, and every state designed.
 - Forms: the problem goes beside its field and says how to fix it. Typed text survives a failure.
 - Soft and readable: space and tone before lines, one radius for cards and one for controls, and chart titles that state the reading.
@@ -20,7 +23,7 @@ src/shared/              what more than one feature uses
 - Server data lives in React Query. `useEffect` only syncs with something outside React.
 - Every touchable has a role, a label and at least 44 by 44 points.
 - `EXPO_PUBLIC_` values ship inside the app. No secrets there.
-- Code and identifiers in English. Interface text in the audience's language.
+- Code and identifiers in English.
 - Conventional Commits, one change per commit.
 
-For a new feature, follow the `mobile-expo-feature` skill in `.claude/skills` when it is installed. If a rule and a request conflict, say so before changing the rule.
+For a new feature, follow the `mobile-expo-feature` and `shared-components` skills in `.claude/skills` when they are installed. If a rule and a request conflict, say so before changing the rule.

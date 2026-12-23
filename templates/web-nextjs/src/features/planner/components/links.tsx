@@ -12,7 +12,7 @@ export function Links({ tasks }: { tasks: Task[] }) {
       aria-hidden="true"
       viewBox={`0 0 ${WEEK_HOURS} ${tasks.length}`}
       preserveAspectRatio="none"
-      className="absolute inset-0 size-full fill-none stroke-action/45"
+      className="absolute inset-0 size-full fill-none stroke-quiet"
     >
       {tasks.map((task, index) => {
         const previous = task.after ? row.get(task.after) : undefined

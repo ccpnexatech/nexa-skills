@@ -10,11 +10,11 @@ export async function scheduleAppointment(
 ): Promise<ScheduleState> {
   const fields = Object.fromEntries(form)
   const input = scheduleSchema.safeParse(fields)
-  if (!input.success) return { status: 'error', message: '', errors: checkFields(fields) }
+  if (!input.success) return { status: 'error', code: null, errors: checkFields(fields) }
 
   const result = await createAppointment(input.data)
   if (!result.ok) return refused(result.code)
 
   refresh()
-  return { status: 'success', message: 'Horário reservado. Ele já aparece na lista.', errors: {} }
+  return { status: 'success', code: null, errors: {} }
 }

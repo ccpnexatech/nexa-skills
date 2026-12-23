@@ -1,29 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-
-type Rgb = [number, number, number]
-
-function fromHsb(hue: number, saturation: number, brightness: number): Rgb {
-  const channel = (offset: number) => {
-    const k = (offset + (((hue % 360) + 360) % 360) / 60) % 6
-    return brightness * (1 - saturation * Math.max(0, Math.min(k, 4 - k, 1)))
-  }
-  return [channel(5), channel(3), channel(1)]
-}
-
-/** The same formula written in globals.css. */
-const palette = (h: number, s: number, b: number) => ({
-  primary: fromHsb(h, s, b),
-  accent: fromHsb(h - 137.5, s, 0.95),
-  light: fromHsb(h, 0.618, 0.81),
-  dark: fromHsb(h, s, b * 0.382),
-})
+import { goldenPalette, type Mode, type Rgb, THEMES, type Token, tokensOf } from '@/design/palette'
 
 function luminance(color: Rgb): number {
-  const [r, g, b] = color.map((value) =>
-    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
-  ) as Rgb
+  const [r, g, b] = color.map((value) => {
+    const channel = value / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  }) as Rgb
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
@@ -32,39 +16,77 @@ function contrast(one: Rgb, other: Rgb): number {
   return (bright + 0.05) / (dim + 0.05)
 }
 
-const css = readFileSync('src/app/globals.css', 'utf8').replaceAll(/\/\*[\s\S]*?\*\//g, '')
-const input = (name: string) => Number(new RegExp(`--${name}: ([\\d.]+);`).exec(css)?.[1])
+// Half a step of tolerance: 178.5 may be written as b2 or b3.
+it.each([
+  ['primary', [0, 59, 178]],
+  ['accent', [151, 242, 0]],
+  ['light', [79, 121, 207]],
+  ['dark', [0, 23, 68]],
+] as const)('matches the reference example for %s', (name, expected) => {
+  goldenPalette({ h: 220, s: 1, b: 0.7 })[name].forEach((value, channel) => {
+    expect(Math.abs(value - (expected[channel] ?? 0))).toBeLessThan(0.51)
+  })
+})
 
-describe('golden palette', () => {
-  // Half a step of tolerance: 178.5 may be written as b2 or b3.
-  it.each([
-    ['primary', [0, 59, 178]],
-    ['accent', [151, 242, 0]],
-    ['light', [79, 121, 207]],
-    ['dark', [0, 23, 68]],
-  ] as const)('matches the reference example for %s', (name, expected) => {
-    const color = palette(220, 1, 0.7)[name]
+const TEXT: [Token, Token][] = [
+  ['ink', 'page'],
+  ['ink', 'soft'],
+  ['ink', 'accent-soft'],
+  ['muted', 'page'],
+  ['muted', 'soft'],
+  ['on-action', 'action'],
+  ['action', 'surface'],
+  ['on-accent', 'accent'],
+  ['danger', 'surface'],
+  ['danger', 'danger-soft'],
+]
+const SHAPES: [Token, Token][] = [
+  ['quiet', 'page'],
+  ['edge', 'page'],
+  ['edge', 'surface'],
+  ['accent-line', 'page'],
+]
+const cases = Object.entries(THEMES).flatMap(([name, main]) =>
+  (['light', 'dark'] as Mode[]).map((mode) => [name, mode, tokensOf(main)[mode]] as const),
+)
 
-    color.forEach((value, channel) => {
-      expect(Math.abs(value * 255 - (expected[channel] ?? 0))).toBeLessThan(0.51)
-    })
+describe.each(cases)('%s %s', (_name, _mode, tokens) => {
+  it.each(TEXT)('keeps %s readable on %s', (text, background) => {
+    expect(contrast(tokens[text], tokens[background])).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('keeps text readable with the chosen main color', () => {
-    const { primary, accent, light, dark } = palette(input('h'), input('s'), input('b'))
+  it.each(SHAPES)('keeps %s visible on %s', (shape, background) => {
+    expect(contrast(tokens[shape], tokens[background])).toBeGreaterThanOrEqual(3)
+  })
+})
 
-    expect(contrast(primary, [1, 1, 1])).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(accent, dark)).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(light, dark)).toBeGreaterThanOrEqual(4.5)
+/** The rules of the design system that a person forgets first. */
+describe('design rules', () => {
+  const files = readdirSync('src', { recursive: true, encoding: 'utf8' })
+    .filter(
+      (file) =>
+        /\.(tsx?|css)$/.test(file) && !file.includes('.test.') && !file.startsWith('design'),
+    )
+    .map((file) => [file, readFileSync(join('src', file), 'utf8')] as const)
+  const find = (pattern: RegExp, only = /./) =>
+    files.flatMap(([file, code]) =>
+      only.test(file) ? (code.match(pattern) ?? []).map((found) => `${file}: ${found.trim()}`) : [],
+    )
+
+  it('takes every color from the tokens', () => {
+    expect(find(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|oklab|oklch)\((?!var)/gi)).toEqual([])
   })
 
-  it('is the only source of color', () => {
-    const literal = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi
-    const outside = readdirSync('src', { recursive: true, encoding: 'utf8' })
-      .filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
-      .flatMap((file) => readFileSync(join('src', file), 'utf8').match(literal) ?? [])
+  it('animates only what does not move the layout', () => {
+    expect(
+      find(
+        /transition-all|transition-\[[^\]]*\b(?:width|height|top|left|margin|padding)\b[^\]]*\]/g,
+      ),
+    ).toEqual([])
+  })
 
-    expect(outside).toEqual([])
-    expect(css.match(literal)).toEqual(['hwb(', 'hwb(', 'hwb(', 'hwb('])
+  it('keeps the sentences in the language files', () => {
+    expect(find(/^\s+[A-ZÀ-Ú][a-zà-ú]+(?: [a-zà-ú,.]+)*\s*$/gm, /\.tsx$/)).toEqual([])
+    expect(find(/(?:aria-label|title|placeholder|label)="[^"]+"/g, /\.tsx$/)).toEqual([])
   })
 })

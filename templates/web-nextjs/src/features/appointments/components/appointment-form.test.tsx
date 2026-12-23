@@ -1,16 +1,22 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import messages from '@/design/locales/pt-BR.json'
+import { TextProvider } from '@/shared/text/text-provider'
 import { refused, type ScheduleState } from '../model'
 import { AppointmentForm } from './appointment-form'
 
-const BOOKED: ScheduleState = { status: 'success', message: 'Horário reservado.', errors: {} }
+const BOOKED: ScheduleState = { status: 'success', code: null, errors: {} }
 const name = () => screen.getByLabelText<HTMLInputElement>('Nome')
 const time = () => screen.getByLabelText<HTMLInputElement>('Data e horário')
 const send = () => fireEvent.click(screen.getByRole('button', { name: 'Reservar horário' }))
 
 function show(result: ScheduleState) {
   const action = vi.fn(async (_previous: ScheduleState, _form: FormData) => result)
-  render(<AppointmentForm action={action} />)
+  render(
+    <TextProvider locale="pt-BR" messages={messages}>
+      <AppointmentForm action={action} />
+    </TextProvider>,
+  )
   return action
 }
 
@@ -25,10 +31,11 @@ describe('AppointmentForm', () => {
     fill()
     send()
 
-    expect(await screen.findByText('Horário reservado.')).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Horário reservado' })).toBeTruthy()
     expect(action.mock.calls[0]?.[1].get('startsAt')).toBe(
       new Date('2999-01-10T09:00').toISOString(),
     )
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer outra reserva' }))
     expect(name().value).toBe('')
   })
 
