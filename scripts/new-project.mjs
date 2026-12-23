@@ -77,7 +77,9 @@ const [template, folder] = args
 if (!templates.includes(template) || !folder) {
   fail(`Usage: node scripts/new-project.mjs <${templates.join('|')}> <folder> [--system ${systems.join('|')}]`)
 }
-if (system !== null && template !== 'web-nextjs') fail('--system is only for the web-nextjs template.')
+if (system !== null && !['web-nextjs', 'mobile-expo'].includes(template)) {
+  fail('--system is only for the web-nextjs and mobile-expo templates.')
+}
 if (system !== null && !systems.includes(system)) fail(`Choose a system: ${systems.join(', ')}.`)
 const target = resolve(folder)
 const name = basename(target)

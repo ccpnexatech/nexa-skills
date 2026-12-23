@@ -95,6 +95,9 @@ function tokensOf(main) {
       'accent-line': mix(accent, 48, dark),
       danger: DANGER,
       'danger-soft': mix(DANGER, 8, WHITE),
+      hero: mix(primary, 100, WHITE),
+      'on-hero': WHITE,
+      'hero-soft': mix(primary, 84, BLACK),
     },
     dark: {
       page: deep,
@@ -113,6 +116,9 @@ function tokensOf(main) {
       'accent-line': mix(accent, 100, WHITE),
       danger: mix(DANGER, 52, WHITE),
       'danger-soft': mix(DANGER, 30, deep),
+      hero: mix(primary, 52, deep),
+      'on-hero': WHITE,
+      'hero-soft': mix(primary, 30, deep),
     },
   }
 }

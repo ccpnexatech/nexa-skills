@@ -20,6 +20,22 @@ const different = ['web-nextjs', 'mobile-expo'].flatMap((template) => {
   return changed.map((file) => `${template}/src/design/${file}`)
 })
 
+// The app has the same kinds of system and the same rules as the web, with screens of its own.
+const web = join(root, 'templates', 'web-nextjs', 'src')
+const twins = [
+  'system/localize.ts',
+  ...readdirSync(join(web, 'system', 'presets')).map((file) => `system/presets/${file}`),
+  ...['attention', 'board', 'metrics', 'records'].map((name) => `features/${name}/model.ts`),
+]
+for (const file of twins) {
+  const copy = join(root, 'templates', 'mobile-expo', 'src', file)
+  if (existsSync(copy) && readFileSync(copy).equals(readFileSync(join(web, file)))) continue
+  different.push(`mobile-expo/src/${file}`)
+  if (checking) continue
+  mkdirSync(dirname(copy), { recursive: true })
+  cpSync(join(web, file), copy)
+}
+
 // The APIs answer with the same sentences the screens show. Only the "error." ones go to them.
 const LOCALES = { 'pt-BR': 'pt_BR', en: 'en', es: 'es' }
 const messages = Object.fromEntries(

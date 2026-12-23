@@ -29,7 +29,7 @@ A feature never imports another feature. What both need moves to `shared`. `npm 
 1. Search `shared` and the feature for something that already does the job.
 2. `model.ts`: zod schema for what the API returns, and pure rules with tests.
 3. `api.ts` and `queries.ts`. A mutation invalidates the keys it changed.
-4. Screen by props. Design loading, empty, error, refreshing and offline, not only the filled state.
+4. Screen by props, with the patterns of a phone and not of a web page: list from edge to edge, bottom sheet, swipe, action near the thumb. Design loading, empty, error, refreshing and offline, not only the filled state.
 5. Container, then a thin route.
 6. Test the container with a fake `fetch`: success, an API refusal, and invalid input.
 

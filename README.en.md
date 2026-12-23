@@ -11,6 +11,8 @@ Skills for Claude Opus 5.6 and four project templates ready to build on: app, we
 
 ![Dashboard of a sales system created with the web template](docs/images/web-dashboard.png)
 
+![App screens: what is waiting, deals, booking and agenda](docs/images/mobile-app.png)
+
 ## Start a project
 
 You need Node 22 or newer. The Laravel template also needs PHP 8.3 and Composer.
@@ -21,7 +23,7 @@ cd nexa-skills
 node scripts/new-project.mjs web-nextjs ../my-store --system store
 ```
 
-`--system` chooses the kind of system in the web template:
+`--system` chooses the kind of system, on the website and in the app:
 
 | Kind | System | Screens |
 |---|---|---|

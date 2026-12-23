@@ -40,7 +40,7 @@ export interface Records {
 const plain = (text: string) =>
   text
     .normalize('NFD')
-    .replaceAll(/\p{Diacritic}/gu, '')
+    .replaceAll(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
 /** Finds by name or detail, without caring about accents or capitals. */

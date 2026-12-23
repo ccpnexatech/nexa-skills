@@ -13,7 +13,7 @@ interface Props {
 }
 
 /** Rows in the shape of the list. One animation moves them all, and only the opacity changes. */
-export function Skeleton({ label, rows = 3 }: Props) {
+export function Skeleton({ label, rows = 5 }: Props) {
   const opacity = useSharedValue(1)
   const style = useAnimatedStyle(() => ({ opacity: opacity.value }))
 
@@ -25,7 +25,13 @@ export function Skeleton({ label, rows = 3 }: Props) {
     <View accessible accessibilityLabel={label}>
       <Animated.View style={style}>
         {Array.from({ length: rows }, (_, index) => `row-${index}`).map((row) => (
-          <View key={row} className="mb-3 h-20 rounded-control bg-soft" />
+          <View key={row} className="flex-row items-center gap-4 px-5 py-3">
+            <View className="size-12 rounded-full bg-soft" />
+            <View className="flex-1 gap-2">
+              <View className="h-4 w-1/2 rounded-chip bg-soft" />
+              <View className="h-3 w-3/4 rounded-chip bg-soft" />
+            </View>
+          </View>
         ))}
       </Animated.View>
     </View>

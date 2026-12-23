@@ -1,94 +1,85 @@
-import { FlatList, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Text, View } from 'react-native'
 import { useText } from '@/shared/preferences/preferences-provider'
 import { Button } from '@/shared/ui/button'
 import { EmptyState } from '@/shared/ui/card'
+import { Icon } from '@/shared/ui/icon'
+import { LargeTitleList } from '@/shared/ui/large-title-list'
+import { RowDivider } from '@/shared/ui/list-row'
 import { ProblemNotice } from '@/shared/ui/notice'
+import { PressScale } from '@/shared/ui/press-scale'
 import { Skeleton } from '@/shared/ui/skeleton'
-import { BookedCard } from '../components/booked-card'
-import { ScheduleForm } from '../components/schedule-form'
-import { type Appointment, formatWhen, type ScheduleInput } from '../model'
+import { type AgendaDay, type Appointment, formatDay, formatTime, groupByDay } from '../model'
 
 interface Props {
+  title: string
   appointments: Appointment[]
   loading: boolean
   refreshing: boolean
   loadError: string | null
   onRefresh: () => void
-  /** The booking just made. It takes the place of the form until the person goes on. */
-  booked: Appointment | null
-  onAgain: () => void
-  scheduling: boolean
-  scheduleError: string | null
-  onSchedule: (input: ScheduleInput) => void
+  onAdd: () => void
 }
 
 export function AgendaScreen(props: Props) {
   const { t } = useText()
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-page">
-      <FlatList
-        data={props.appointments}
-        keyExtractor={({ id }) => id}
-        renderItem={({ item }) => <AppointmentRow appointment={item} />}
-        ListHeaderComponent={
-          <View className="gap-8 pb-4">
-            <Text accessibilityRole="header" className="font-display text-2xl text-ink">
-              {t('booking.new')}
-            </Text>
-            {props.booked ? (
-              <BookedCard appointment={props.booked} onAgain={props.onAgain} />
-            ) : (
-              <ScheduleForm
-                busy={props.scheduling}
-                error={props.scheduleError}
-                onSubmit={props.onSchedule}
-              />
-            )}
-            <Text accessibilityRole="header" className="font-display text-ink text-lg">
-              {t('booking.list')}
-            </Text>
-          </View>
-        }
-        ListEmptyComponent={
-          <EmptyAgenda loading={props.loading} error={props.loadError} onRetry={props.onRefresh} />
-        }
+    <View className="flex-1">
+      <LargeTitleList
+        title={props.title}
+        data={groupByDay(props.appointments)}
+        keyOf={({ key }) => key}
+        renderItem={({ item }) => <Day group={item} />}
+        empty={<Empty {...props} />}
         refreshing={props.refreshing}
         onRefresh={props.onRefresh}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        automaticallyAdjustKeyboardInsets
-        contentContainerStyle={{ padding: 24 }}
+        bottomSpace={104}
       />
-    </SafeAreaView>
-  )
-}
-
-function AppointmentRow({ appointment }: { appointment: Appointment }) {
-  const text = useText()
-  return (
-    <View className="mb-3 gap-1 rounded-control border border-line bg-surface px-5 py-4">
-      <Text className="font-semibold text-base text-ink">{appointment.customerName}</Text>
-      <Text className="text-base text-muted">{formatWhen(appointment.startsAt, text)}</Text>
+      <View className="absolute right-5 bottom-5">
+        <PressScale accessibilityLabel={t('booking.add')} onPress={props.onAdd}>
+          <View className="h-16 flex-row items-center gap-2 rounded-full bg-action pr-6 pl-5 shadow-lg">
+            <Icon name="plus" size={24} className="text-on-action" />
+            <Text className="font-semibold text-base text-on-action">{t('booking.add')}</Text>
+          </View>
+        </PressScale>
+      </View>
     </View>
   )
 }
 
-interface EmptyProps {
-  loading: boolean
-  error: string | null
-  onRetry: () => void
+function Day({ group }: { group: AgendaDay }) {
+  const text = useText()
+  return (
+    <View className="pt-4">
+      <Text accessibilityRole="header" className="px-5 pb-1 font-semibold text-action text-base">
+        {formatDay(group.day, new Date(), text)}
+      </Text>
+      {group.appointments.map(({ id, customerName, startsAt }) => (
+        <View key={id} accessible>
+          <View className="min-h-16 flex-row items-center gap-4 px-5">
+            <Text className="w-20 text-base text-muted">{formatTime(startsAt, text)}</Text>
+            <View className="h-9 w-1 rounded-full bg-action" />
+            <Text numberOfLines={1} className="flex-1 font-semibold text-base text-ink">
+              {customerName}
+            </Text>
+          </View>
+          <RowDivider inset={120} />
+        </View>
+      ))}
+    </View>
+  )
 }
 
-function EmptyAgenda({ loading, error, onRetry }: EmptyProps) {
+function Empty({ loading, loadError, onRefresh }: Props) {
   const { t } = useText()
   if (loading) return <Skeleton label={t('booking.loading')} />
-  if (error) {
+  if (loadError) {
     return (
-      <ProblemNotice message={error}>
-        <Button label={t('action.retry')} look="quiet" onPress={onRetry} />
-      </ProblemNotice>
+      <View className="p-5">
+        <ProblemNotice message={loadError}>
+          <Button label={t('action.retry')} look="quiet" onPress={onRefresh} />
+        </ProblemNotice>
+      </View>
     )
   }
-  return <EmptyState title={t('booking.empty')} hint={t('booking.emptyHint')} />
+  return <EmptyState icon="calendar" title={t('booking.empty')} hint={t('booking.emptyApp')} />
 }

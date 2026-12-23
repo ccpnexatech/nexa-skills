@@ -77,6 +77,11 @@ export function createText(locale: Locale, messages: Messages, currency = 'BRL')
       unit === 'money' ? number(value / 100, money) : plain(value, unit),
     date: (value: Date | string, options?: Intl.DateTimeFormatOptions) =>
       new Intl.DateTimeFormat(locale, options).format(new Date(value)),
+    /** Ana, Bia and Caio. Written here because phones do not have Intl.ListFormat. */
+    list: (items: string[]) =>
+      items.length < 2
+        ? items.join('')
+        : `${items.slice(0, -1).join(', ')} ${all['list.and']} ${items.at(-1)}`,
     /** The API answers with a code. A code we do not know never reaches the person. */
     error: (code: string) => all[`error.${code}`] ?? messages['error.UNKNOWN'],
   }

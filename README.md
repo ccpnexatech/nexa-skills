@@ -11,6 +11,8 @@ Skills para o Claude Opus 5.6 e quatro modelos de projeto prontos para começar:
 
 ![Painel de um sistema de vendas criado com o modelo web](docs/images/web-dashboard.png)
 
+![Telas do aplicativo: pendências, negociações, agendamento e agenda](docs/images/mobile-app.png)
+
 ## Começar um projeto
 
 Precisa do Node 22 ou mais novo. O modelo Laravel precisa também do PHP 8.3 e do Composer.
@@ -21,7 +23,7 @@ cd nexa-skills
 node scripts/new-project.mjs web-nextjs ../minha-loja --system store
 ```
 
-`--system` escolhe o tipo de sistema do modelo web:
+`--system` escolhe o tipo de sistema, no site e no app:
 
 | Tipo | Sistema | Telas |
 |---|---|---|

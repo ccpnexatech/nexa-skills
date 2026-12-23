@@ -23,7 +23,7 @@ O nome e o papel são os mesmos no site e no app.
 |---|---|---|
 | `Button` | uma ação. Um `look="action"` por seção; o resto é `quiet` | navegar entre páginas (use link) |
 | `Field` | pedir um dado, com rótulo visível e o erro embaixo | esconder a instrução dentro do campo |
-| `CARD`, `EmptyState` | agrupar um assunto; ensinar o primeiro passo quando não há nada | cartão dentro de cartão |
+| `EmptyState` | ensinar o primeiro passo quando não há nada | dizer só "vazio" |
 | `ProblemNotice` | algo falhou e há uma saída ao lado | avisar que deu certo |
 | `Icon` | reforçar uma palavra | substituir a palavra |
 
@@ -37,7 +37,17 @@ Só no site:
 | `Tooltip` | um detalhe extra. Nunca a única forma de ler o dado |
 | `AvatarStack` | quem participa |
 
-Só no app: `PressScale` (resposta ao toque), `Skeleton` (carregamento) e `ChoiceGroup` (poucas opções, todas visíveis).
+Só no app:
+
+| Componente | Use para |
+|---|---|
+| `LargeTitleList` | toda tela de lista: o título grande encolhe para a barra ao rolar |
+| `BottomSheet` | detalhes, escolhas e formulários curtos. Fecha arrastando |
+| `SwipeRow` | a ação mais comum de uma linha. O toque na linha oferece a mesma ação |
+| `SwipeDeck` | pendências, uma de cada vez |
+| `FilterBar` | filtrar uma lista, deslizando para o lado |
+| `ListGroup`, `ChoiceRow`, `InfoRow` | preferências e detalhes, em linhas |
+| `UndoSnackbar` | desfazer, perto do polegar |
 
 Precisa de um componente novo? Só crie quando a segunda tela pedir a mesma coisa. Ele nasce com todos os estados: normal, foco, pressionado, ocupado, vazio e erro.
 
@@ -50,8 +60,12 @@ Precisa de um componente novo? Só crie quando a segunda tela pedir a mesma cois
 - O formulário mantém o que foi digitado quando algo falha, e o foco vai para o primeiro erro.
 
 **App**
+- Não é o site em tela pequena. A lista vai de ponta a ponta, sem cartões com borda, e a ação principal fica embaixo.
+- Ninguém digita data: dia e hora são botões. Uma pergunta por vez.
+- Todo gesto tem um toque equivalente e uma ação para o leitor de tela.
+- O aparelho vibra de leve quando soltar o dedo vai fazer algo.
 - As escolhas ficam salvas no aparelho. Na primeira vez, seguem o idioma e o tema do telefone.
-- O toque responde na hora, e a vibração leve é só para o fim de algo importante.
+- O toque responde na hora.
 - Puxar a lista atualiza. O teclado não cobre o campo e some ao rolar.
 - A navegação fica na barra de baixo, perto do polegar.
 

@@ -18,6 +18,9 @@ export type Token =
   | 'accent-line'
   | 'danger'
   | 'danger-soft'
+  | 'hero'
+  | 'on-hero'
+  | 'hero-soft'
 
 interface MainColor {
   h: number

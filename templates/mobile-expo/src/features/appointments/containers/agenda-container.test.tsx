@@ -7,75 +7,84 @@ const respond = (status: number, payload: unknown) =>
   ({ status, json: async () => payload }) as Response
 
 const fetchMock = jest.fn<Promise<Response>, [string, RequestInit]>()
+const nine = new Date(2031, 0, 11, 9).toISOString()
 let queryClient: QueryClient
 
 beforeEach(async () => {
+  jest.useFakeTimers({ now: new Date(2031, 0, 10, 20), advanceTimers: true })
   process.env.EXPO_PUBLIC_API_URL = 'http://api.test'
   globalThis.fetch = fetchMock as unknown as typeof fetch
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
   fetchMock.mockReset().mockResolvedValue(respond(200, { data: [] }))
   await render(
     <QueryClientProvider client={queryClient}>
-      <PreferencesProvider>
-        <AgendaContainer />
+      <PreferencesProvider defaultTheme="blue">
+        <AgendaContainer title="Visitas" />
       </PreferencesProvider>
     </QueryClientProvider>,
   )
-  await screen.findByText(/A lista começa aqui/)
+  await screen.findByText('A lista começa aqui')
 })
 
-afterEach(() => queryClient.clear())
+afterEach(() => {
+  queryClient.clear()
+  jest.useRealTimers()
+})
 
-async function book(date: string) {
+const press = async (name: string | RegExp) =>
+  fireEvent.press(await screen.findByRole('button', { name }))
+
+/** Today is over at 20:00, so the sheet opens on tomorrow. */
+async function book() {
+  await press('Agendar')
+  await press('09:00')
+  await press(/^Continuar/)
   await fireEvent.changeText(screen.getByLabelText('Nome'), 'Ana')
-  await fireEvent.changeText(screen.getByLabelText('Data (DD/MM/AAAA)'), date)
-  await fireEvent.changeText(screen.getByLabelText('Hora (HH:MM)'), '09:00')
-  await fireEvent.press(screen.getByRole('button', { name: 'Reservar horário' }))
+  await press('Reservar horário')
 }
 
-it('sends the appointment, reloads the list and confirms the booking', async () => {
-  const startsAt = new Date(2031, 0, 10, 9).toISOString()
-  const appointment = { id: '1', customerName: 'Ana', startsAt }
+it('books by touching the day and the time, and confirms', async () => {
+  const appointment = { id: '1', customerName: 'Ana', startsAt: nine }
   fetchMock
     .mockResolvedValueOnce(respond(201, { data: appointment }))
     .mockResolvedValueOnce(respond(200, { data: [appointment] }))
 
-  await book('10/01/2031')
+  await book()
 
   expect(await screen.findByText('Horário reservado')).toBeTruthy()
-  expect(await screen.findByText(/^sex.*10.*jan.*2031.*09:00$/)).toBeTruthy()
   expect(JSON.parse(String(fetchMock.mock.calls[1]?.[1].body))).toEqual({
     customerName: 'Ana',
-    startsAt,
+    startsAt: nine,
   })
+  expect(await screen.findByText('Amanhã')).toBeTruthy()
+})
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Fazer outra reserva' }))
-  expect(screen.getByLabelText('Nome').props.value).toBe('')
+it('explains a refused time and keeps the name', async () => {
+  fetchMock.mockResolvedValueOnce(
+    respond(409, { error: { code: 'SLOT_ALREADY_TAKEN', message: '' } }),
+  )
+
+  await book()
+
+  expect(await screen.findByText(/já foi reservado/)).toBeTruthy()
+  expect(screen.getByLabelText('Nome').props.value).toBe('Ana')
+})
+
+it('asks for the name before calling the API', async () => {
+  await press('Agendar')
+  await press('09:00')
+  await press(/^Continuar/)
+  await press('Reservar horário')
+
+  expect(await screen.findByText('Escreva o nome de quem vem.')).toBeTruthy()
+  expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 
 it('offers a way out when the list does not load', async () => {
   fetchMock.mockResolvedValueOnce(respond(500, { error: { code: 'X', message: '' } }))
   await queryClient.resetQueries()
 
-  await fireEvent.press(await screen.findByRole('button', { name: 'Tentar de novo' }))
+  await press('Tentar de novo')
 
-  expect(await screen.findByText(/A lista começa aqui/)).toBeTruthy()
-})
-
-it('explains a refused slot and keeps what was typed', async () => {
-  fetchMock.mockResolvedValueOnce(
-    respond(409, { error: { code: 'SLOT_ALREADY_TAKEN', message: '' } }),
-  )
-
-  await book('10/01/2031')
-
-  expect(await screen.findByText(/já foi reservado/)).toBeTruthy()
-  expect(screen.getByLabelText('Nome').props.value).toBe('Ana')
-})
-
-it('does not call the API with a date that does not exist', async () => {
-  await book('31/02/2031')
-
-  expect(await screen.findByText(/Use uma data válida, como 10\/01\/2031/)).toBeTruthy()
-  expect(fetchMock).toHaveBeenCalledTimes(1)
+  expect(await screen.findByText('A lista começa aqui')).toBeTruthy()
 })

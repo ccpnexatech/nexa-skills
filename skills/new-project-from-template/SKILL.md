@@ -23,7 +23,7 @@ From a copy of the `nexa-skills` repository:
 node scripts/new-project.mjs mobile-expo ../my-app
 ```
 
-For the web template, `--system` chooses the kind: `sales`, `clinic`, `store`, `finance`, `school` or `projects`. If none fits, start from the closest one and rewrite `src/system/presets/<kind>.ts`: name, color, metrics and only the screens the project has.
+For the web and app templates, `--system` chooses the kind: `sales`, `clinic`, `store`, `finance`, `school` or `projects`. If none fits, start from the closest one and rewrite `src/system/presets/<kind>.ts`: name, color, metrics and only the screens the project has.
 
 ```bash
 node scripts/new-project.mjs web-nextjs ../my-store --system store

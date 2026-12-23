@@ -1,13 +1,15 @@
 import { Text, View } from 'react-native'
+import { Icon, type IconName } from './icon'
 
-/** The base of every block of content. One level only: a card never goes inside another. */
-export const CARD = 'rounded-card border border-line bg-surface p-6'
-
-export function EmptyState({ title, hint }: { title: string; hint: string }) {
+/** What the list says before it has rows: what goes here and how to start. */
+export function EmptyState({ icon, title, hint }: { icon: IconName; title: string; hint: string }) {
   return (
-    <View className={`gap-1 ${CARD}`}>
-      <Text className="font-semibold text-base text-ink">{title}</Text>
-      <Text className="text-base text-muted">{hint}</Text>
+    <View className="flex-1 items-center justify-center px-10 py-16">
+      <View className="mb-5 size-20 items-center justify-center rounded-full bg-soft">
+        <Icon name={icon} size={36} className="text-action" />
+      </View>
+      <Text className="text-center font-display text-ink text-lg">{title}</Text>
+      <Text className="mt-2 text-center text-base text-muted">{hint}</Text>
     </View>
   )
 }

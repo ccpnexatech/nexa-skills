@@ -15,7 +15,7 @@ import { useColorScheme, View } from 'react-native'
 import english from '@/design/locales/en.json'
 import spanish from '@/design/locales/es.json'
 import portuguese from '@/design/locales/pt-BR.json'
-import { type Mode, variables } from '@/design/palette'
+import { type Mode, type Theme, variables } from '@/design/palette'
 import { createText, type Locale, type Messages, pickLocale, type Text } from '@/design/text'
 import { type Preferences, parsePreferences } from './options'
 
@@ -31,30 +31,40 @@ interface Value extends Preferences {
 
 const PreferencesContext = createContext<Value | null>(null)
 
-const fromPhone = (): Preferences => ({
+const fromPhone = (theme: Theme): Preferences => ({
   locale: pickLocale(getLocales().map(({ languageTag }) => languageTag)),
-  theme: 'blue',
+  theme,
   mode: 'system',
 })
 
+interface ProviderProps {
+  /** The color of this system, until the person chooses another. */
+  defaultTheme: Theme
+  children: ReactNode
+}
+
 /** Language, color and appearance for the whole app. Every color class reads the variables here. */
-export function PreferencesProvider({ children }: { children: ReactNode }) {
+export function PreferencesProvider({ defaultTheme, children }: ProviderProps) {
   const [preferences, setPreferences] = useState<Preferences | null>(null)
   const phone = useColorScheme()
 
   useEffect(() => {
-    const start = (saved: string | null) => setPreferences(parsePreferences(saved, fromPhone()))
+    const start = (saved: string | null) =>
+      setPreferences(parsePreferences(saved, fromPhone(defaultTheme)))
     AsyncStorage.getItem(KEY).then(start, () => start(null))
-  }, [])
+  }, [defaultTheme])
 
-  const choose = useCallback((change: Partial<Preferences>) => {
-    setPreferences((current) => {
-      const next = { ...(current ?? fromPhone()), ...change }
-      // The choice already works on screen. If saving fails, it is only asked again next time.
-      AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => undefined)
-      return next
-    })
-  }, [])
+  const choose = useCallback(
+    (change: Partial<Preferences>) => {
+      setPreferences((current) => {
+        const next = { ...(current ?? fromPhone(defaultTheme)), ...change }
+        // The choice already works on screen. If saving fails, it is only asked again next time.
+        AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => undefined)
+        return next
+      })
+    },
+    [defaultTheme],
+  )
 
   const value = useMemo<Value | null>(() => {
     if (!preferences) return null
@@ -68,11 +78,17 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   return (
     <PreferencesContext value={value}>
       <StatusBar style={value.shown === 'dark' ? 'light' : 'dark'} />
-      <View style={vars(variables(value.theme, value.shown))} className="flex-1 bg-page">
-        {children}
-      </View>
+      <ThemeScope>
+        <View className="flex-1 bg-page">{children}</View>
+      </ThemeScope>
     </PreferencesContext>
   )
+}
+
+/** Gives the color variables to what is inside. A modal opens outside the app, so it needs its own. */
+export function ThemeScope({ children }: { children: ReactNode }) {
+  const { theme, shown } = usePreferences()
+  return <View style={[{ flex: 1 }, vars(variables(theme, shown))]}>{children}</View>
 }
 
 export function usePreferences(): Value {

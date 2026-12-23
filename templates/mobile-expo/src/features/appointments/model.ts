@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { MessageKey, Text } from '@/design/text'
+import type { Text } from '@/design/text'
 
 export const appointmentSchema = z.object({
   id: z.string(),
@@ -14,44 +14,62 @@ export interface ScheduleInput {
   startsAt: string
 }
 
-/** Keys of the sentences, so the person reads them in the chosen language. */
-export interface FieldErrors {
-  customerName?: MessageKey
-  date?: MessageKey
-  time?: MessageKey
+const FIRST_HOUR = 8
+const LAST_HOUR = 18
+const SLOT_MINUTES = 30
+
+/** The days the person can choose, starting today, in the device timezone. */
+export function nextDays(now: Date, count: number): Date[] {
+  return Array.from(
+    { length: count },
+    (_, index) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + index),
+  )
 }
 
-/** Says beside each field what is missing. Empty when the form can be sent. */
-export function checkFields(customerName: string, date: string, time: string): FieldErrors {
-  return {
-    ...(customerName.trim() ? {} : { customerName: 'booking.nameMissing' as const }),
-    ...(parseLocalDateTime(date, '00:00') ? {} : { date: 'booking.dateInvalid' as const }),
-    ...(parseLocalDateTime('01/01/2031', time) ? {} : { time: 'booking.timeInvalid' as const }),
+/** Free times of a day: from 8:00 to 18:00, without the past and without what is already booked. */
+export function freeSlots(day: Date, now: Date, booked: Appointment[]): Date[] {
+  const taken = new Set(booked.map(({ startsAt }) => new Date(startsAt).getTime()))
+  const count = ((LAST_HOUR - FIRST_HOUR) * 60) / SLOT_MINUTES
+  return Array.from({ length: count }, (_, index) => {
+    const minutes = FIRST_HOUR * 60 + index * SLOT_MINUTES
+    return new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, minutes)
+  }).filter((slot) => slot > now && !taken.has(slot.getTime()))
+}
+
+export const isMorning = (slot: Date) => slot.getHours() < 12
+
+const dayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+
+export interface AgendaDay {
+  key: string
+  day: Date
+  appointments: Appointment[]
+}
+
+/** The list in the order of time, one group for each day. */
+export function groupByDay(appointments: Appointment[]): AgendaDay[] {
+  const groups = new Map<string, AgendaDay>()
+  const ordered = [...appointments].sort(
+    (one, other) => Date.parse(one.startsAt) - Date.parse(other.startsAt),
+  )
+  for (const appointment of ordered) {
+    const day = new Date(appointment.startsAt)
+    const key = dayKey(day)
+    const group = groups.get(key) ?? { key, day, appointments: [] }
+    group.appointments.push(appointment)
+    groups.set(key, group)
   }
+  return [...groups.values()]
 }
 
-/** Reads "10/01/2031" and "09:00" in the device timezone. Null when the date does not exist. */
-export function parseLocalDateTime(date: string, time: string): Date | null {
-  const dateParts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date.trim())
-  const timeParts = /^(\d{2}):(\d{2})$/.exec(time.trim())
-  if (!dateParts || !timeParts) return null
-
-  const [day, month, year] = dateParts.slice(1).map(Number) as [number, number, number]
-  const [hour, minute] = timeParts.slice(1).map(Number) as [number, number]
-  const parsed = new Date(year, month - 1, day, hour, minute)
-  const rolledOver =
-    parsed.getMonth() !== month - 1 || parsed.getDate() !== day || hour > 23 || minute > 59
-  return rolledOver ? null : parsed
+/** "Hoje", "Amanhã" or "sexta-feira, 10 de janeiro". */
+export function formatDay(day: Date, now: Date, { t, date }: Text): string {
+  const [today, tomorrow] = nextDays(now, 2) as [Date, Date]
+  if (dayKey(day) === dayKey(today)) return t('day.today')
+  if (dayKey(day) === dayKey(tomorrow)) return t('day.tomorrow')
+  const name = date(day, { weekday: 'long', day: 'numeric', month: 'long' })
+  return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
-/** An instant in the device timezone and in the language of the person. */
-export function formatWhen(value: string, { date }: Text): string {
-  return date(value, {
-    weekday: 'short',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
+export const formatTime = (value: Date | string, { date }: Text) =>
+  date(value, { hour: '2-digit', minute: '2-digit' })

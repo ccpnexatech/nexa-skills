@@ -1,27 +1,41 @@
-import { checkFields, parseLocalDateTime } from './model'
+import messages from '@/design/locales/pt-BR.json'
+import { createText } from '@/design/text'
+import { type Appointment, formatDay, freeSlots, groupByDay, nextDays } from './model'
 
-describe('parseLocalDateTime', () => {
-  it('reads the date in the device timezone', () => {
-    expect(parseLocalDateTime('10/01/2031', '09:05')).toEqual(new Date(2031, 0, 10, 9, 5))
-  })
-
-  it.each([
-    ['31/02/2031', '09:00'],
-    ['10/13/2031', '09:00'],
-    ['10/01/2031', '24:00'],
-    ['10/01/2031', '09:60'],
-    ['2031-01-10', '09:00'],
-    ['10/01/2031', ''],
-  ])('refuses %s %s', (date, time) => {
-    expect(parseLocalDateTime(date, time)).toBeNull()
-  })
+const now = new Date(2031, 0, 31, 16, 40)
+const text = createText('pt-BR', messages)
+const booked = (id: string, startsAt: Date): Appointment => ({
+  id,
+  customerName: id,
+  startsAt: startsAt.toISOString(),
 })
 
-it('names the problem of each field', () => {
-  expect(checkFields(' ', '31/02/2031', '9h')).toEqual({
-    customerName: 'booking.nameMissing',
-    date: 'booking.dateInvalid',
-    time: 'booking.timeInvalid',
-  })
-  expect(checkFields('Ana', '10/01/2031', '09:00')).toEqual({})
+it('offers the next days, also across a month', () => {
+  expect(nextDays(now, 2)).toEqual([new Date(2031, 0, 31), new Date(2031, 1, 1)])
+})
+
+it('offers only times that are free and in the future', () => {
+  const taken = [booked('a', new Date(2031, 0, 31, 17, 0))]
+
+  expect(freeSlots(new Date(2031, 0, 31), now, taken)).toEqual([new Date(2031, 0, 31, 17, 30)])
+  expect(freeSlots(new Date(2031, 1, 1), now, taken)).toHaveLength(20)
+})
+
+it('groups by day, in order', () => {
+  const groups = groupByDay([
+    booked('late', new Date(2031, 1, 2, 9)),
+    booked('second', new Date(2031, 1, 1, 15)),
+    booked('first', new Date(2031, 1, 1, 9)),
+  ])
+
+  expect(groups.map(({ appointments }) => appointments.map(({ id }) => id))).toEqual([
+    ['first', 'second'],
+    ['late'],
+  ])
+})
+
+it('names the closest days', () => {
+  expect(formatDay(new Date(2031, 0, 31, 9), now, text)).toBe('Hoje')
+  expect(formatDay(new Date(2031, 1, 1, 9), now, text)).toBe('Amanhã')
+  expect(formatDay(new Date(2031, 1, 2, 9), now, text)).toBe('Domingo, 2 de fevereiro')
 })

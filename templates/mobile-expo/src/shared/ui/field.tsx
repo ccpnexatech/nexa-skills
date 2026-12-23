@@ -14,7 +14,7 @@ export function Field({ label, error, ...input }: Props) {
       <TextInput
         accessibilityLabel={label}
         accessibilityHint={error}
-        className={`min-h-14 rounded-control border px-4 text-base text-ink ${
+        className={`min-h-14 rounded-2xl border px-5 text-lg text-ink ${
           error ? 'border-danger bg-danger-soft' : 'border-edge bg-page focus:border-action'
         }`}
         {...input}

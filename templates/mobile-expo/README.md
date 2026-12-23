@@ -24,12 +24,33 @@ Roda formatação, tipos, fronteiras entre camadas e testes. É o mesmo comando 
 
 ```
 src/app/                 rotas finas
+src/system/              o que é este sistema: nome, cor, telas e dados
 src/design/              temas, ícones, idiomas e preset do Tailwind
 src/features/<nome>/     model, api, queries, containers, screens, components
 src/shared/              o que mais de uma feature usa
 ```
 
-O módulo de agenda é um exemplo. Use como modelo e apague quando a sua primeira funcionalidade estiver pronta.
+## Tipos de sistema
+
+| Tipo       | Sistema    | Abas                                   |
+| ---------- | ---------- | -------------------------------------- |
+| `sales`    | Vendas     | início, clientes, negociações, visitas |
+| `clinic`   | Clínica    | início, pacientes, consultas           |
+| `store`    | Loja       | início, produtos, pedidos              |
+| `finance`  | Financeiro | início, cobranças                      |
+| `school`   | Escola     | início, alunos, matrículas, visitas    |
+| `projects` | Projetos   | início, projetos, tarefas              |
+
+Os mesmos dados do site, com telas próprias de celular. O projeto começa como `sales`; troque o arquivo importado em `src/system/index.ts`, ou crie com `--system`. A barra de baixo mostra só as telas que o sistema tem.
+
+Só a agenda está ligada à API. As outras telas usam dados de exemplo, e as mudanças feitas nelas somem ao fechar o app.
+
+## Gestos
+
+- No início, a pendência sai arrastando: para a direita conclui, para a esquerda deixa por último.
+- No quadro, deslizar a linha muda de etapa. Tocar nela mostra todas as etapas.
+- Os painéis de baixo fecham arrastando.
+- Toda mudança pode ser desfeita, e cada gesto tem um botão ou toque equivalente.
 
 ## Antes de usar
 
@@ -39,7 +60,7 @@ Antes de publicar: troque os ícones de `assets/`, os identificadores `com.examp
 
 ## Temas e idiomas
 
-A aba Preferências troca o idioma (português, inglês ou espanhol), a cor (seis) e a aparência. Na primeira vez, o app segue o telefone. Tudo vem de `src/design`, igual ao do site.
+O botão de preferências, no início, troca o idioma (português, inglês ou espanhol), a cor (seis) e a aparência. Na primeira vez, o app segue o telefone. Tudo vem de `src/design`, igual ao do site.
 
 Depois de mudar algo em `src/design`, rode `npx expo start --clear`.
 

@@ -10,7 +10,7 @@ The website and the app share one design base in `src/design`: themes, icons, se
 
 ## Before creating anything
 
-1. Look in `src/shared/ui`. `Button`, `Field`, `CARD`, `EmptyState`, `ProblemNotice` and `Icon` exist on both sides with the same names.
+1. Look in `src/shared/ui`. `Button`, `Field`, `EmptyState`, `ProblemNotice` and `Icon` exist on both sides with the same names.
 2. If two of them together solve it, use them.
 3. A new shared component needs a second screen that asks for it. Until then it lives in the feature.
 
@@ -46,7 +46,7 @@ Design all of them before calling it done: normal, focus, pressed, busy, empty, 
 ## Where the platforms differ
 
 - **Web:** preferences live in cookies and are read on the server; dragging always has a keyboard way; wide tables become cards.
-- **App:** preferences live on the device; touch is answered by `PressScale`; vibration only at the end of something important; navigation at the bottom.
+- **App:** never the website made narrow. Use `LargeTitleList` for lists, `BottomSheet` for details and short forms, `SwipeRow` or `SwipeDeck` for the most common action, `ListGroup` for settings. Rows go from edge to edge with a thin divider, without bordered cards. The main action stays at the bottom, dates and times are touched and not typed, and there is one question at a time. Every gesture also has a touch and an accessibility action.
 - **API:** stable `code`, `message` in the language of `Accept-Language`, instants in UTC.
 
 ## Check

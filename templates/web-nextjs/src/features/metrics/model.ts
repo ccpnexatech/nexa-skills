@@ -74,13 +74,13 @@ export function peakHeadline({ points, noun }: Trend, { t }: Text): string {
 }
 
 /** Names who leads, including ties. */
-export function rankingHeadline({ bars, unit }: Ranking, { t, short, locale }: Text): string {
+export function rankingHeadline({ bars, unit }: Ranking, { t, short, list }: Text): string {
   const top = Math.max(...bars.map(({ value }) => value))
   const names = bars.filter(({ value }) => value === top).map(({ label }) => label)
   if (names.length === bars.length) return t('metrics.tie')
   return t('metrics.leads', {
     n: names.length,
-    names: new Intl.ListFormat(locale).format(names),
+    names: list(names),
     value: short(top, unit),
   })
 }

@@ -23,7 +23,7 @@ The name and the role are the same on the website and in the app.
 |---|---|---|
 | `Button` | do something. One `look="action"` per section; the rest is `quiet` | move between pages (use a link) |
 | `Field` | ask for one thing, with a visible label and the problem below | hide the instruction inside the field |
-| `CARD`, `EmptyState` | group one subject; teach the first step when there is nothing | put a card inside a card |
+| `EmptyState` | teach the first step when there is nothing | only say "empty" |
 | `ProblemNotice` | say something failed, with the way out beside it | say that something worked |
 | `Icon` | support a word | replace the word |
 
@@ -37,7 +37,17 @@ Website only:
 | `Tooltip` | an extra detail. Never the only way to read the data |
 | `AvatarStack` | who takes part |
 
-App only: `PressScale` (answer to touch), `Skeleton` (loading) and `ChoiceGroup` (a few options, all visible).
+App only:
+
+| Component | Use it for |
+|---|---|
+| `LargeTitleList` | every list screen: the large title shrinks into the bar on scroll |
+| `BottomSheet` | details, choices and short forms. Closes by dragging |
+| `SwipeRow` | the most common action of a row. Touching the row offers the same action |
+| `SwipeDeck` | what is waiting, one at a time |
+| `FilterBar` | filtering a list, sliding sideways |
+| `ListGroup`, `ChoiceRow`, `InfoRow` | preferences and details, in rows |
+| `UndoSnackbar` | undoing, near the thumb |
 
 Need a new component? Create it only when a second screen asks for the same thing. It is born with every state: normal, focus, pressed, busy, empty and error.
 
@@ -50,8 +60,12 @@ Need a new component? Create it only when a second screen asks for the same thin
 - The form keeps what was typed when something fails, and the focus goes to the first problem.
 
 **App**
+- It is not the website on a small screen. Lists go from edge to edge, without bordered cards, and the main action is at the bottom.
+- Nobody types a date: day and time are buttons. One question at a time.
+- Every gesture has an equivalent touch and an action for screen readers.
+- The phone vibrates lightly when letting go will do something.
 - Choices are saved on the device. The first time, they follow the phone's language and theme.
-- A touch is answered at once, and the light vibration is only for the end of something important.
+- A touch is answered at once.
 - Pulling the list refreshes it. The keyboard does not cover the field and leaves on scroll.
 - Navigation is in the bottom bar, near the thumb.
 

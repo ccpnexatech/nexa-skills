@@ -39,6 +39,8 @@ const TEXT: [Token, Token][] = [
   ['on-accent', 'accent'],
   ['danger', 'surface'],
   ['danger', 'danger-soft'],
+  ['on-hero', 'hero'],
+  ['on-hero', 'hero-soft'],
 ]
 const SHAPES: [Token, Token][] = [
   ['quiet', 'page'],
