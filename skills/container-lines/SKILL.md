@@ -4,6 +4,8 @@ description: "Draw thin vertical guide lines on the content container's edges, w
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/container-lines
+  category: polish
+  templates: web-nextjs
 ---
 
 # Container lines
@@ -58,7 +60,3 @@ Avoid placing lines with `100vw`: it includes the scrollbar, so they land a few 
 ## Check
 
 At 360, 768 and 1440 px: lines meet the content edge exactly, squares sit on real intersections, and there is no horizontal scroll.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

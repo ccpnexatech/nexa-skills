@@ -4,6 +4,8 @@ description: "Design and build a scroll-driven product story: pinned stage, scen
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/gsap-scrolltrigger-storytelling
+  category: motion
+  templates: web-nextjs
 ---
 
 # Scroll storytelling
@@ -22,6 +24,15 @@ Write the scenes as a table and build from it:
 Three to five scenes is usually enough. The real interface is the stage, not decoration around it.
 
 ## Build
+
+`section` is the `.story` element. The scenes share one stage only where the pin runs; elsewhere they stay stacked:
+
+```css
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .story { position: relative; height: 100vh; }
+  .story [data-scene] { position: absolute; inset: 0; }
+}
+```
 
 ```js
 function story(section) {
@@ -48,7 +59,7 @@ function story(section) {
 }
 ```
 
-Set it up inside `gsap.matchMedia()` for wide screens without reduced motion. Elsewhere, the same scenes are ordinary stacked sections with an image each. Write that version first: it is also what search engines and people without JavaScript get.
+Set it up inside `gsap.matchMedia()` with the same query as the CSS. Elsewhere, the same scenes are ordinary stacked sections with an image each. Write that version first: it is also what search engines and people without JavaScript get.
 
 ## Rules
 
@@ -60,7 +71,3 @@ Set it up inside `gsap.matchMedia()` for wide screens without reduced motion. El
 ## Check
 
 Scroll slowly, fast, backwards, and by keyboard. Reload in the middle. Resize across the breakpoint. Look at a frame halfway through each transition: that is where overlaps show.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

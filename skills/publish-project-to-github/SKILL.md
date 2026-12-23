@@ -1,9 +1,11 @@
 ---
 name: publish-project-to-github
-description: "Prepare a local project and publish it as a clean GitHub repository, with an audit for secrets, README, license, CI and verification. Use for \"sobe no GitHub\", \"open source\" and turning a folder into a public repo."
+description: "Prepare a local project and publish it as a new, clean GitHub repository, with an audit for secrets, README, license, CI and verification. Use for \"sobe no GitHub\", \"open source\" and making a repository public."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/publish-project-to-github
+  category: deliver
+  templates: web-nextjs mobile-expo backend-nestjs backend-laravel
 ---
 
 # Publish to GitHub
@@ -39,7 +41,9 @@ Clone into a new folder, install, and run the checks there. This catches files t
 ```bash
 gh auth status
 gh repo view OWNER/NAME   # must not exist yet
-git diff --cached --stat  # read what will be published
+git status --short        # must be empty
+git ls-files              # every file that will be published
+git log --oneline         # and every commit
 gh repo create OWNER/NAME --private --source=. --remote=origin --push
 ```
 
@@ -50,3 +54,13 @@ Use `--public` when public was authorized. Otherwise create it private, review i
 Open the repository as a visitor: visibility, default branch, README images and links, license detected, CI result. For GitHub Pages, wait for the build, open the final address and check that assets load under `/NAME/`.
 
 Report the link, the commit, the CI state, and what was not verified. "Pushed", "CI passed" and "site live" are three different facts.
+
+## Example
+
+An audit that blocks, and what unblocks it:
+
+| Found | Where | Decision |
+|---|---|---|
+| `API_KEY=...` | commit `a1b2c3d`, removed later | Block. Revoke the key, then publish from a fresh repository |
+| `clients.csv` | `data/` | Block. Replace it with invented rows |
+| `/home/ana/projects` | `scripts/build.sh` | Fix, use a relative path |

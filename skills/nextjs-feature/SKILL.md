@@ -2,6 +2,9 @@
 name: nextjs-feature
 description: "Add or change a page, form or data view in a Next.js App Router project that follows the web-nextjs template. Use for \"nova página\", server actions, forms and data loading in Next.js."
 license: MIT
+metadata:
+  category: build
+  templates: web-nextjs
 ---
 
 # Feature in Next.js
@@ -45,6 +48,44 @@ Features do not import each other, and components do not call the API. `npm run 
 Use the shared components, tokens and sentences as `shared-components` says. Separate with space and tone before lines, and title each chart with its reading.
 
 For visual work use `professional-ui` and `no-ai-design-slop`, and `landing-page` for marketing pages.
+
+## Example
+
+Request: "a page with the details of one appointment".
+
+```ts
+// src/features/appointments/api.ts
+export const fetchAppointment = (id: string) =>
+  request(`/appointments/${encodeURIComponent(id)}`, z.object({ data: appointmentSchema }))
+```
+
+```tsx
+// src/app/agendamentos/[id]/page.tsx
+import { notFound } from 'next/navigation'
+import { fetchAppointment } from '@/features/appointments/api'
+import { readText } from '@/shared/text/server'
+import { LocalTime } from '@/shared/ui/local-time'
+import { ProblemNotice } from '@/shared/ui/notice'
+import { PageTitle } from '@/shared/ui/page-title'
+
+export default async function AppointmentPage({ params }: { params: Promise<{ id: string }> }) {
+  const [{ id }, { t, error }] = await Promise.all([params, readText()])
+  const appointment = await fetchAppointment(id)
+  if (appointment.ok) {
+    const { customerName, startsAt } = appointment.data.data
+    return (
+      <>
+        <PageTitle title={customerName} hint={t('booking.list')} />
+        <LocalTime value={startsAt} />
+      </>
+    )
+  }
+  if (appointment.code === 'NOT_FOUND') notFound()
+  return <ProblemNotice>{error(appointment.code)}</ProblemNotice>
+}
+```
+
+The endpoint must exist in the API first. The refusal is a value, so "not found" and "no connection" get different screens. `LocalTime` writes the date in the timezone of the visitor, which the server does not know.
 
 ## Done
 

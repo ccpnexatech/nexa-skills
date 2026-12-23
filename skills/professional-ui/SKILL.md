@@ -1,7 +1,10 @@
 ---
 name: professional-ui
-description: "Raise a generic or AI-looking interface to product quality: direction, type, color, spacing, states, forms, motion, feedback and copy, with a review checklist. Use when creating or polishing any screen (\"deixa mais profissional\", \"mais amigável\", \"cara de produto\")."
+description: "Raise a plain or unfinished screen to product quality: direction, type, color, spacing, states, forms, feedback and copy, with a review checklist. Use when creating or polishing a screen (\"deixa mais profissional\", \"mais amigável\", \"sem graça\", \"estados de erro e vazio\"). When the complaint is excess decoration or an AI look, use no-ai-design-slop."
 license: MIT
+metadata:
+  category: polish
+  templates: web-nextjs mobile-expo
 ---
 
 # Professional UI
@@ -37,7 +40,7 @@ Before any screen, write:
 - **Loading:** show what is ready and use a skeleton with the final shape for the rest. A spinner only for short actions.
 - **Feedback:** every action answers. Prefer undo to a confirmation dialog when the action can be reversed.
 - **The end is remembered:** finishing something important gets its own screen with what was done, not a notice that vanishes.
-- **Micro-interactions** do not appear unless asked for by name: a check that draws itself, a menu born from its button, a tab that slides, a number that rolls.
+- **Micro-interactions:** when the user wants them, name each one in the plan: a check that draws itself, a menu born from its button, a tab that slides, a number that rolls. Do not add them otherwise.
 - **Motion:** 150 to 250 ms, ease-out, from the element that caused it, with `transform` and `opacity` only. The more often an action is used, the less it moves; keyboard actions are immediate.
 
 ## 4. Words
@@ -51,6 +54,18 @@ Before any screen, write:
 - Follow the system theme until the person chooses, remember the choice, and paint the right theme the first time.
 - Dark theme: a tinted near-black, surfaces that get lighter as they rise, and calmer accents.
 - Text contrast of 4.5:1, controls and large text 3:1. Meaning never by color alone. Everything works by keyboard and with 200% zoom.
+
+## Example
+
+A settings screen that "looks generic":
+
+| Before | After | Reason |
+|---|---|---|
+| Six cards with border and shadow | Two groups on tone, no border | Space already separates them |
+| "Settings" / "Manage your preferences" | "Notifications go to your phone" | The title gives the reading |
+| Three filled buttons | One filled "Save", the rest quiet | One main action |
+| "Are you sure?" before turning off | Turns off and offers "Undo" | The action can be reversed |
+| "Invalid input" at the top | "Use 11 digits, with area code" beside the phone | It says how to fix |
 
 ## Review
 

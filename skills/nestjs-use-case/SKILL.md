@@ -1,7 +1,10 @@
 ---
 name: nestjs-use-case
-description: "Add or change an API endpoint or business rule in a NestJS project that follows the backend-nestjs template: domain, use case, port, module wiring and tests. Use for \"novo endpoint\" or \"nova regra\" in TypeScript."
+description: "Add or change an API endpoint or business rule in a NestJS project that follows the backend-nestjs template: domain, use case, port, module wiring and tests. Use for \"novo endpoint\" or \"nova regra\" when the project has nest-cli.json or @nestjs in package.json."
 license: MIT
+metadata:
+  category: build
+  templates: backend-nestjs
 ---
 
 # Use case in NestJS
@@ -38,6 +41,36 @@ The template keeps data in memory, so it is lost on restart. Before real use, wr
 - Every returned promise is awaited or returned.
 - Money in integer cents. Dates as instants, ISO 8601 with offset at the API.
 - No `any`, no assertion to silence the compiler, no empty `catch`.
+
+## Example
+
+Request: "appointments start only on the hour or half hour". The rule is always true, so it belongs to the entity and not to the controller.
+
+```ts
+// domain/exception/not-on-the-half-hour.ts
+export class NotOnTheHalfHour extends DomainError {
+  override readonly code = 'NOT_ON_THE_HALF_HOUR'
+
+  constructor() {
+    super('Appointments start on the hour or half hour.')
+  }
+}
+```
+
+```ts
+// domain/entity/appointment.ts, inside schedule()
+const HALF_HOUR_MS = 30 * 60 * 1000
+if (startsAt.getTime() % HALF_HOUR_MS !== 0) throw new NotOnTheHalfHour()
+```
+
+```ts
+// domain/use-case/schedule-appointment.spec.ts, written first
+it('rejects a start outside the half hour', async () => {
+  await expect(schedule('2030-01-11T12:10:00Z')).rejects.toBeInstanceOf(NotOnTheHalfHour)
+})
+```
+
+The sample test that schedules at 12:00:01 now fails for a good reason: the rule changed, so its time becomes 12:30. Then the sentence for `NOT_ON_THE_HALF_HOUR` goes in the three languages of `messages.ts`, and an end-to-end test checks the 422.
 
 ## Done
 

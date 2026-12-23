@@ -4,6 +4,8 @@ description: "Design or rewrite a pricing page: plans, limits, comparison, FAQ, 
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/pricing-page
+  category: page
+  templates: web-nextjs
 ---
 
 # Pricing page
@@ -36,6 +38,15 @@ The comparison table groups features by the question they answer and marks what 
 ## FAQ
 
 Cover cancellation, refund, changing plans, limits, what counts as a seat or unit, invoices and data. Link ambiguous terms in the table to their answer.
+
+## Example
+
+| | Text on the plan |
+|---|---|
+| Weak | "Pro. For growing teams. R$ 49. Most popular" |
+| Better | "Pro. For clinics with 2 to 5 professionals. R$ 49 per month per clinic, or R$ 490 per year (R$ 98 less). Up to 500 bookings a month; above that, new bookings still enter and we warn you to change plan" |
+
+Prices here are only an example. The better one answers for whom, per what, how much a year and what happens at the limit.
 
 ## Check
 

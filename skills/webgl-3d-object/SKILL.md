@@ -1,9 +1,11 @@
 ---
 name: webgl-3d-object
-description: "Create one lit 3D object for a hero or feature block, with real geometry, physical material, key and rim light, soft shadow and slow motion. Use for \"objeto 3D no hero\". Needs the scene base from the threejs skill."
+description: "Create one lit decorative 3D object for a hero or feature block, with real geometry, physical material, key and rim light, soft shadow and slow motion. Use for \"objeto 3D no hero\". It builds on the scene base of the threejs skill, so read that one too."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/webgl-3d-object
+  category: three-d
+  templates: web-nextjs
 ---
 
 # 3D hero object
@@ -74,7 +76,3 @@ Metal is mostly reflection: without an environment map it renders nearly black.
 - One strong key light, a weak fill, and a rim that separates the edge from the background.
 - Slow motion: one turn in about 20 seconds. The object never competes with the headline.
 - Compose the still frame first. It is what people with reduced motion see.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

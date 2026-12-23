@@ -2,6 +2,9 @@
 name: mobile-expo-feature
 description: "Add or change a feature in an Expo and React Native app that follows the mobile-expo template: route, container, screen, queries, model and tests. Use for a new screen, form or list (\"nova tela no app\")."
 license: MIT
+metadata:
+  category: build
+  templates: mobile-expo
 ---
 
 # Feature in the Expo app
@@ -42,6 +45,32 @@ A feature never imports another feature. What both need moves to `shared`. `npm 
 - Every touchable has a role, a label and at least 44 by 44 points. Color is never the only signal.
 - Tokens belong in `expo-secure-store`. `EXPO_PUBLIC_` values are visible to anyone with the app.
 - Errors appear beside the field, or in the list, and say how to fix them. No empty `catch`.
+
+## Example
+
+Request: "open one appointment". The query lives beside the others, with its own key under the same prefix, so scheduling refreshes both:
+
+```ts
+// src/features/appointments/queries.ts
+export function useAppointment(id: string) {
+  const { locale } = useText()
+  return useQuery({
+    queryKey: [...appointmentsKey, id],
+    queryFn: () => fetchAppointment(id, locale),
+  })
+}
+```
+
+```tsx
+// src/app/agendamento/[id].tsx: the route only reads the parameter
+import { useLocalSearchParams } from 'expo-router'
+import { AppointmentContainer } from '@/features/appointments/containers/appointment-container'
+
+export default function AppointmentRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>()
+  return <AppointmentContainer id={id} />
+}
+```
 
 ## Done
 

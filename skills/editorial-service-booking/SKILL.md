@@ -4,6 +4,8 @@ description: "Design a site for an appointment-based service such as a salon, ba
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/editorial-service-booking
+  category: page
+  templates: web-nextjs
 ---
 
 # Service booking
@@ -37,6 +39,14 @@ Service, professional (with "no preference"), time, details, confirmation. The c
 Design these states: loading, no times available, slot taken, invalid field, payment failed, offline, success, rescheduled, cancelled. Move focus to the first error and announce it.
 
 For clinics, collect health details only when needed, over a secure channel, and never put them in URLs or analytics.
+
+## Example
+
+When the time is taken between choosing and confirming, the visitor reads:
+
+> Someone booked 14:30 a moment ago. Your details are saved. The closest free times are 14:00 and 15:30.
+
+The two times are buttons, name and phone stay filled in, and focus moves to the message. "Error 409, try again" loses the client.
 
 ## Check
 

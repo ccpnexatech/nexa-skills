@@ -4,6 +4,8 @@ description: "Compare a site or design with its references and report where it i
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/audit-reference-originality
+  category: review
+  templates: web-nextjs mobile-expo
 ---
 
 # Audit originality
@@ -47,3 +49,12 @@ Break the overlap at its source: new copy from this product's facts, a new or li
 ## 5. Report
 
 One verdict: clear in the checked scope, change before release, block release, or not enough evidence. Then the findings by severity, the categories checked, and what could not be checked.
+
+## Example
+
+| Rate | In the site | In the reference | Match and difference |
+|---|---|---|---|
+| Change | `/`, hero | `ref-02.png` | Same split, same tilted phone cut at the bottom and the same three floating labels in the same order. Colors and copy differ |
+| Note | `/pricing` | `ref-02.png` | Three columns with the middle one raised. Common pattern |
+
+Verdict: change before release. Fix for the first: show the real screen flat and complete, with the labels as a list.

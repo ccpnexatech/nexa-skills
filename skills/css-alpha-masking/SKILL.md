@@ -4,6 +4,8 @@ description: "Fade the edges of an element with CSS mask gradients, horizontally
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/css-alpha-masking
+  category: polish
+  templates: web-nextjs
 ---
 
 # CSS alpha masking

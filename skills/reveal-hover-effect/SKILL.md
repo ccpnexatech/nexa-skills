@@ -4,6 +4,8 @@ description: "Reveal a second aligned image through a soft spotlight that follow
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/reveal-hover-effect
+  category: motion
+  templates: web-nextjs
 ---
 
 # Spotlight reveal
@@ -45,7 +47,7 @@ export function startReveal(figure, radius = 240) {
   let last = 0
 
   const tick = (time) => {
-    const delta = Math.min((time - last) / 1000, 1 / 30)
+    const delta = Math.max(0, Math.min((time - last) / 1000, 1 / 30))
     last = time
     const ease = still.matches ? 1 : 1 - Math.exp(-7 * delta)
     let moving = false
@@ -94,7 +96,3 @@ The first move places the light under the cursor instead of sliding it in from t
 ## Check
 
 Enter quickly, leave quickly, scroll while hovering, resize, and load the page with the cursor already over the image.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

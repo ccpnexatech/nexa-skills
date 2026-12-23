@@ -4,6 +4,8 @@ description: "Art-direct and build an ambitious marketing, portfolio or editoria
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-awwwards-quality-sites
+  category: page
+  templates: web-nextjs
 ---
 
 # Ambitious sites
@@ -44,6 +46,15 @@ The hero message and action are readable and usable before any intro ends.
 - Type has a clear largest and smallest role, and headings break well at every width.
 - Each section has its own composition, yet clearly belongs to the same site.
 - Apply `no-ai-design-slop` before calling it done.
+
+## Example
+
+For a small coffee roaster:
+
+- **Fits anyone:** "a dark, cinematic site with smooth scroll and grain".
+- **Fits only them:** "the page is one roast. Scrolling is time: the background goes from green bean to dark brown across 11 minutes, and each section opens at the minute it belongs to. The first crack is the peak; the shop is quiet."
+
+The second decides palette, order, motion and where to stay still. Without motion, the same page is a list of minutes with photos.
 
 ## 5. Validate
 

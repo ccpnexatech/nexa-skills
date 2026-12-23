@@ -4,6 +4,8 @@ description: "Check whether a change, fix or claim is true, with direct evidence
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/audit-verify-explain-grade-5
+  category: review
+  templates: web-nextjs mobile-expo backend-nestjs backend-laravel
 ---
 
 # Audit, verify, explain
@@ -39,3 +41,9 @@ Write for a smart person who has never seen this subject.
 | Deploy | Putting the new version where people use it |
 
 A small question gets a short paragraph, without headings. Add the command, file or number that proves the point only where the reader could use it.
+
+## Example
+
+Question: "the developer says login is fixed. Is it?"
+
+> **Partly.** With the right password, login works again: I tried it three times. With a wrong password the screen still freezes, which was the other half of the complaint. I tested in Chrome on a computer, not on a phone. Next step: ask for the wrong password case to be fixed before telling customers.

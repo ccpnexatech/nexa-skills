@@ -1,9 +1,11 @@
 ---
 name: workflow-ship-change
-description: "Take a finished change through verification, commit, pull request and deploy, confirming each step. Use when the user says \"commita\", \"abre o PR\", \"sobe\", \"publica\" or \"ship it\"."
+description: "Take a finished change in an existing repository through verification, commit, pull request and deploy, confirming each step. Use when the user says \"commita\", \"abre o PR\", \"publica essa mudança\" or \"ship it\". To create a new GitHub repository, use publish-project-to-github."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/workflow/workflow-ship-change
+  category: deliver
+  templates: web-nextjs mobile-expo backend-nestjs backend-laravel
 ---
 
 # Ship a change
@@ -38,6 +40,12 @@ If production breaks, say so immediately, with the evidence and the way back.
 ## Stop and ask
 
 Force push, rewriting shared history, deleting branches or data, changing visibility, access, domains or billing, running migrations that lose data, or skipping a failing check. If a permission or protection blocks you, report it. Do not look for a way around it.
+
+## Example
+
+Request: "commit and open the PR". The answer ends like this:
+
+> Committed and pushed `fix/slot-taken` (2 commits). PR open, not merged. `npm run check` passed here; the pipeline is still running. I opened the booking screen and forced the taken slot: the form kept the data. Not tested on a phone. Nothing was deployed.
 
 ## Report
 

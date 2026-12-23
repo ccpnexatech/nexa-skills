@@ -4,6 +4,8 @@ description: "Turn a vague UI idea into a tight visual spec for generating a scr
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/ui/design-first-ui-prompting
+  category: start
+  templates: web-nextjs mobile-expo
 ---
 
 # Design-first UI prompting
@@ -38,3 +40,18 @@ KEEP OUT    what must not appear
 ## When the idea is vague
 
 Ask at most the questions that change the layout: the single message, the primary action, and anything that must stay. Choose the rest, state it, and continue.
+
+## Example
+
+Request: "a login screen, clean and modern". "Clean and modern" decides nothing. The spec does:
+
+```text
+GOAL      staff of a clinic sign in at the start of the shift
+FORMAT    phone 390 x 844, desktop 1440 x 900
+LAYOUT    one column of 360 px, left aligned, logo above the title
+TYPE      title 25 px semibold, text 16 px, labels 14 px
+COLOR     page #f4f6fb, text #14203b, action #2f5fc4 (assumption: brand blue)
+COPY      "Entrar" / "E-mail" / "Senha" / "Esqueci a senha"
+STATES    wrong password beside the field, sending, no connection
+KEEP OUT  illustration, gradient, sign-up offer
+```

@@ -1,9 +1,11 @@
 ---
 name: gsap
-description: "Build or debug a web animation with GSAP: tweens, timelines, stagger, ScrollTrigger, React cleanup. Use for sequences, scrubbed or pinned sections and \"o ScrollTrigger não funciona\". For a whole-site motion language, use cinematic-gsap-lenis-motion-system."
+description: "Build or debug a web animation with GSAP: tweens, timelines, stagger, ScrollTrigger, React cleanup. Use for entrance sequences, one scrubbed or pinned section and \"o ScrollTrigger não funciona\". For a product story told in scenes, use gsap-scrolltrigger-storytelling; for a whole-site motion language, use cinematic-gsap-lenis-motion-system."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/gsap
+  category: motion
+  templates: web-nextjs
 ---
 
 # GSAP
@@ -69,7 +71,3 @@ function Hero() {
 | Stutters | Animating size or position, or large blurs. Use transforms and opacity |
 
 Turn on `markers: true` while debugging and remove it before finishing. Several triggers on one page should be created in the order they appear.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

@@ -4,6 +4,8 @@ description: "Reveal elements when they enter the viewport, with IntersectionObs
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/animation-on-scroll
+  category: motion
+  templates: web-nextjs
 ---
 
 # Animation on scroll
@@ -22,6 +24,10 @@ metadata:
   opacity: 1;
   transform: none;
 }
+
+@media print {
+  .has-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
 ```
 
 ```js
@@ -37,7 +43,7 @@ export function startReveals(root = document) {
         observer.unobserve(entry.target)
       }
     },
-    { rootMargin: '0px 0px -12% 0px' },
+    { rootMargin: '0px' },
   )
   root.querySelectorAll('[data-reveal]').forEach((element) => {
     observer.observe(element)
@@ -55,7 +61,8 @@ The hidden state exists only after the script adds `has-reveal`, so the page sta
 
 ## Avoid these
 
-- A percentage `threshold` on tall elements: an element taller than the viewport may never reach it. The bottom `rootMargin` handles every size.
+- A percentage `threshold` on tall elements: an element taller than the viewport may never reach it. With no threshold, any size works.
+- A negative bottom `rootMargin`: what sits in the last strip of the page never crosses it and stays hidden.
 - Revealing the hero this way. It delays the largest paint; show it at once or use a load animation.
 - A `transform` transition on the same element that has its own hover transform. Wrap it.
 - Replaying on every pass. Reveal once unless repetition carries meaning.
@@ -63,7 +70,3 @@ The hidden state exists only after the script adds `has-reveal`, so the page sta
 ## Check
 
 Jump to the page's end with the End key, open an anchor link in the middle, print, and turn on reduced motion. Nothing should stay invisible.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

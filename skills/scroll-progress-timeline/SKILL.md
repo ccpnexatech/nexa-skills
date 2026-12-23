@@ -4,6 +4,8 @@ description: "Turn an ordered process, history or roadmap into a timeline whose 
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-progress-timeline
+  category: motion
+  templates: web-nextjs
 ---
 
 # Scroll progress timeline
@@ -22,6 +24,7 @@ An ordered list first. The line and the active state are extras.
 .timeline li { position: relative; padding-bottom: 4rem; }
 .timeline li::before {
   content: '';
+  box-sizing: border-box;
   position: absolute;
   z-index: 1;
   left: -2.5rem;
@@ -37,7 +40,7 @@ An ordered list first. The line and the active state are extras.
 .timeline::after {
   content: '';
   position: absolute;
-  left: 0.4375rem;
+  left: 0.3125rem;
   top: var(--start, 0);
   height: var(--length, 100%);
   width: 2px;
@@ -96,7 +99,3 @@ The line runs between the first and last dots, not between the section edges, so
 ## Check
 
 Two steps and ten, uneven lengths, late images, 200% zoom, a jump to an anchor, fast reverse scroll.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

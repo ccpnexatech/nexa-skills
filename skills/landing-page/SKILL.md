@@ -1,9 +1,11 @@
 ---
 name: landing-page
-description: "Plan, write or redesign a landing page built around one offer and one action, including structure, copy, objections, SEO and layout. Use for SaaS, apps, services and campaigns (\"landing page\", \"página de vendas\")."
+description: "Plan, write or redesign a landing page built around one offer and one action, including structure, copy, objections, SEO and layout. Use for SaaS, apps, courses, services and campaigns (\"landing page\", \"página de vendas\"). When a working demo is the main argument, use product-proof-saas; when the visual concept is, use build-awwwards-quality-sites."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/landing-page
+  category: page
+  templates: web-nextjs
 ---
 
 # Landing page
@@ -40,6 +42,17 @@ Never invent testimonials, customers, metrics, scarcity or guarantees. Leave a l
 ## Search
 
 Index evergreen offers: unique title and description, one `h1`, internal links, plain question-and-answer FAQ. Use `noindex` for short campaigns and ad-only variants.
+
+## Example
+
+For an app that sends invoices for freelancers:
+
+| | Text |
+|---|---|
+| Weak | "Revolutionize your financial workflow" / "Get started" |
+| Better | "Send the invoice before you close the laptop" / "Create my first invoice" |
+
+The second says who does what and when, and the button names what happens after the click. The order that follows the reader's doubts: how it works in three real screens, what it costs, "is it valid for tax?", and the same button.
 
 ## Check
 

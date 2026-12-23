@@ -4,6 +4,8 @@ description: "Design a SaaS or AI product page where a real workflow or working 
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/product-proof-saas
+  category: page
+  templates: web-nextjs
 ---
 
 # Product as proof
@@ -38,6 +40,16 @@ Start from the product's own visual language. The product panel can be denser th
 ## Pricing and FAQ
 
 Limits and usage units in plain words, comparable across plans, with unclear terms linked to their answer.
+
+## Example
+
+For a tool that turns meeting audio into tasks, the hero shows one complete outcome:
+
+1. A 40-second clip of a meeting, with a play button and its transcript.
+2. Three tasks appear, each linked to the sentence it came from.
+3. One has the wrong owner. The person corrects it and approves.
+
+Labeled "Sample meeting". The correction in step 3 convinces more than a perfect result, because it shows what happens when the product is wrong.
 
 ## Check
 

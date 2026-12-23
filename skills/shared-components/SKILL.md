@@ -1,7 +1,10 @@
 ---
 name: shared-components
-description: "Build or change a screen with the shared components, themes, languages and motion of the web-nextjs and mobile-expo templates. Use for any new interface in those projects (\"nova tela\", \"novo componente\", \"traduzir\", \"novo tema\", \"animação\")."
+description: "Use the shared components, themes, languages and motion of the web-nextjs and mobile-expo templates. Use to pick or create a component, translate a screen, add a theme or animate in those projects (\"qual componente eu uso\", \"traduzir\", \"novo tema\"). For a new screen with its route and data, start with nextjs-feature or mobile-expo-feature."
 license: MIT
+metadata:
+  category: build
+  templates: web-nextjs mobile-expo
 ---
 
 # Shared components
@@ -20,7 +23,8 @@ The website and the app share one design base in `src/design`: themes, icons, se
 |---|---|
 | Color only through tokens: `bg-action`, `text-muted`, `border-line` | Tailwind has no other color, and `palette.test.ts` finds literals |
 | Every sentence through `t('key')`, in the three files of `locales/` | `palette.test.ts` and the test of the keys |
-| Only `transform` and `opacity` move, with `duration-fast`, `base` or `slow` | `palette.test.ts` |
+| Layout is never animated: no `transition-all`, size or position | `palette.test.ts` |
+| Durations are `duration-fast`, `base` or `slow` | review |
 | One filled button per section, and targets of 44 or more | review |
 | Good, bad and waiting shown with an icon and a word | review |
 
@@ -46,8 +50,24 @@ Design all of them before calling it done: normal, focus, pressed, busy, empty, 
 ## Where the platforms differ
 
 - **Web:** preferences live in cookies and are read on the server; dragging always has a keyboard way; wide tables become cards.
-- **App:** never the website made narrow. Use `LargeTitleList` for lists, `BottomSheet` for details and short forms, `SwipeRow` or `SwipeDeck` for the most common action, `ListGroup` for settings. Rows go from edge to edge with a thin divider, without bordered cards. The main action stays at the bottom, dates and times are touched and not typed, and there is one question at a time. Every gesture also has a touch and an accessibility action.
+- **App:** never the website made narrow. Use `LargeTitleList` for lists, `BottomSheet` for details and short forms, `SwipeRow` for the most common action, `ListGroup` for settings. Rows go from edge to edge with a thin divider, without bordered cards. The card deck of the first screen lives in the attention feature; move it to `shared/ui` when a second feature needs it. The main action stays at the bottom, dates and times are touched and not typed, and there is one question at a time. Every gesture also has a touch and an accessibility action.
 - **API:** stable `code`, `message` in the language of `Accept-Language`, instants in UTC.
+
+## Example
+
+Request: "say when the customer list is empty". On the website:
+
+```tsx
+import { readText } from '@/shared/text/server'
+import { EmptyState } from '@/shared/ui/card'
+
+export async function NoCustomers() {
+  const { t } = await readText()
+  return <EmptyState title={t('customers.empty')}>{t('customers.emptyHint')}</EmptyState>
+}
+```
+
+The two keys go in `pt-BR.json`, `en.json` and `es.json` of `src/design/locales` in the same change. No color, no literal sentence and no new component were needed.
 
 ## Check
 

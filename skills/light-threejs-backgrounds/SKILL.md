@@ -4,6 +4,8 @@ description: "Build a Three.js scene behind a landing page's text, with depth, d
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/light-threejs-backgrounds
+  category: three-d
+  templates: web-nextjs
 ---
 
 # Readable Three.js backgrounds
@@ -61,7 +63,3 @@ The exponential form gives the same motion at 60 and 120 Hz. Listen on the hero,
 Move the camera to both extremes and measure contrast over the whole text box: at least 4.5:1 for body and 3:1 for large text. Strengthen the gradient, not a text shadow, when it fails. Then check phones, the still fallback with WebGL disabled, and scrolling smoothness.
 
 Use `createScene` from the `threejs` skill for lifecycle and cleanup.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

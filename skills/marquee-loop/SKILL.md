@@ -4,6 +4,8 @@ description: "Create a seamless infinite marquee for logos, tags, screenshots or
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/marquee-loop
+  category: motion
+  templates: web-nextjs
 ---
 
 # Marquee loop
@@ -52,12 +54,13 @@ Two identical groups sit side by side and the track moves by exactly one group.
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; width: auto; }
-  .marquee-group { flex-wrap: wrap; }
+  .marquee { mask-image: none; }
+  .marquee-group { flex-shrink: 1; flex-wrap: wrap; }
   .marquee-group[aria-hidden] { display: none; }
 }
 ```
 
-The trailing padding equals the gap. Without it, the loop jumps by half a gap each cycle.
+The trailing padding equals the gap. Without it, the last item touches the first. With `gap` on the track instead, the loop would jump by half a gap.
 
 ## Rules
 
@@ -66,7 +69,3 @@ The trailing padding equals the gap. Without it, the loop jumps by half a gap ea
 - Movement longer than five seconds needs a way to stop it. Hover does not exist on touch, so add a pause button when the content matters.
 - Do not put text people must read, or the only copy of a link, in a marquee.
 - Speed is distance over time: 40 to 80 px per second reads calmly.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

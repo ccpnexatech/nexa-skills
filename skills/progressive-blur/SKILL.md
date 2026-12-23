@@ -4,6 +4,8 @@ description: "Create a blur that grows gradually toward the top or bottom edge o
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/progressive-blur
+  category: polish
+  templates: web-nextjs
 ---
 
 # Progressive blur
@@ -51,7 +53,3 @@ One `backdrop-filter` with a mask looks like a blurred box fading out. Stacked l
 - Blur does not guarantee contrast. Put a faint page-colored gradient under header text.
 - Every layer costs GPU time. Keep the area short, use three layers on weak devices, and measure scrolling on a real phone.
 - Place it above content and below menus and dialogs.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

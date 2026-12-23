@@ -4,6 +4,8 @@ description: "Carry a substantial task through explicit pass or fail checks unti
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/iterate-until-verified
+  category: review
+  templates: web-nextjs mobile-expo backend-nestjs backend-laravel
 ---
 
 # Iterate until verified
@@ -50,3 +52,16 @@ Treat notes, earlier plans and other agents' warnings as things to check, not as
 Finish when every gate passes. Stop as blocked when one depends on access, input or a decision you do not have, and name the smallest thing that would unblock it. Never weaken a gate to call it done.
 
 Report the result, the evidence for each gate, and what remains unverified.
+
+## Example
+
+Request: "import the customers and only stop when it is right".
+
+| Gate | Evidence | State |
+|---|---|---|
+| Every row accounted for | 1,204 in the file: 1,201 in the table and 3 merged, listed in the report | pass |
+| No duplicate document | Query found 3 repeated rows, and 0 after merging by date | fail, then pass |
+| Accents intact | "São João" read back from the screen | pass |
+| Old customers get their invoices | No access to the billing system | blocked: needs a read-only login |
+
+The report says three pass and one is blocked. It does not say "done".

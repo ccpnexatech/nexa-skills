@@ -2,6 +2,9 @@
 name: golden-palette
 description: "Calculate a complete interface palette from one main color with the golden ratio, then check its contrast and turn it into soft surfaces for light and dark themes. Use when choosing or changing project colors (\"paleta\", \"proporção áurea\", \"troca as cores\")."
 license: MIT
+metadata:
+  category: start
+  templates: web-nextjs mobile-expo
 ---
 
 # Golden palette
@@ -39,3 +42,17 @@ HSB is not HSL. With an HSL or hex color, convert it first.
 - Say good, bad and error with an icon and a word. Add one red outside the palette, only for what went wrong.
 - Mix in OKLab: the steps look even and never muddy.
 - Keep the calculation in one file, and add a test that fails when a color appears anywhere else.
+
+## Example
+
+Request: "a calm blue for a clinic".
+
+```bash
+node scripts/palette.mjs 218 62 74
+```
+
+| Primary | Accent | Light | Dark | White on primary |
+|---|---|---|---|---|
+| `#4873bd` | `#bff25c` | `#4f7ecf` | `#1b2c48` | 4.7:1, passes |
+
+If the accent feels loud, lower the saturation, not the accent alone: the accent repeats the saturation of the primary, and changing only one breaks the set.

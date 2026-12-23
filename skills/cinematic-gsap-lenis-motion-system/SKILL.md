@@ -4,6 +4,8 @@ description: "Set up a site-wide motion system with GSAP, ScrollTrigger and Leni
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/cinematic-gsap-lenis-motion-system
+  category: motion
+  templates: web-nextjs
 ---
 
 # Cinematic motion system
@@ -15,7 +17,7 @@ Smooth, slightly delayed and quiet. Motion guides reading order; it never compet
 | Use | Value |
 |---|---|
 | Ease | `power3.out`, `power4.out`, `expo.out` |
-| Reveal | 0.75 to 1.1 s, start `top 82%`, once |
+| Reveal | 0.75 to 1.1 s, start `top bottom`, once |
 | Hover | 0.35 to 0.6 s |
 | Scrub | 0.8 to 1.4 |
 | Stagger | words 0.035 to 0.07 s, lines 0.08 to 0.14 s, cards 0.06 to 0.1 s |
@@ -49,10 +51,10 @@ export function startMotion(root = document) {
     root.querySelectorAll('[data-reveal]').forEach((element) => {
       gsap.from(element, {
         y: 32,
-        autoAlpha: 0,
+        opacity: 0, // not autoAlpha: links inside must stay reachable with Tab
         duration: 0.9,
         ease: 'power4.out',
-        scrollTrigger: { trigger: element, start: 'top 82%', once: true },
+        scrollTrigger: { trigger: element, start: 'top bottom', once: true },
       })
     })
 
@@ -70,6 +72,8 @@ Call it after the DOM exists, and call the returned function on route change or 
 
 Content must be visible in plain HTML. Because `gsap.from` sets the hidden state itself, visitors without JavaScript or with reduced motion see the finished page.
 
+`top bottom` starts when the element enters the screen. A later line, such as `top 82%`, is never reached by what sits at the very end of the page, and `clamp()` holds what is already visible at the top.
+
 Recipes for split text, image reveals, parallax, pinned scenes, magnetic hover, cursor and pointer depth: [references/recipes.md](references/recipes.md). Read only the ones the page uses.
 
 ## Choreography
@@ -85,7 +89,3 @@ Recipes for split text, image reveals, parallax, pinned scenes, magnetic hover, 
 - Only one smooth-scroll engine is running.
 - No pinned scene overlaps the next section, at phone width too.
 - After leaving and returning to the route, triggers are not duplicated: `ScrollTrigger.getAll().length` is stable.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

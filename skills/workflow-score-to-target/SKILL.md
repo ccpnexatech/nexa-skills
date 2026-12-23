@@ -4,6 +4,8 @@ description: "Score work against a clear rubric and improve it in rounds until e
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/workflow/workflow-score-to-target
+  category: review
+  templates: web-nextjs mobile-expo
 ---
 
 # Score to a target
@@ -16,7 +18,7 @@ State the target, the items being scored, and whether each item or the average m
 
 ## 2. Write the rubric first
 
-Three to five criteria worth 0 to 2 points each, or the user's own scale. For every criterion, write what earns 0, 1 and 2. Use a measurement where one exists: contrast ratio, load time, error rate, passing tests.
+Five criteria worth 0 to 2 points each, or the user's own scale. With another number of criteria, convert: points divided by the maximum, times 10. For every criterion, write what earns 0, 1 and 2. Use a measurement where one exists: contrast ratio, load time, error rate, passing tests.
 
 | Total | Meaning |
 |---|---|
@@ -43,3 +45,13 @@ Stop when every item meets the bar, or when something outside the task blocks it
 ## 5. Report
 
 The result first, then a table with item, before, after and what changed. Say who scored, from what evidence, which criteria were measured and which are judgment, and anything still below the bar.
+
+## Example
+
+A row of the rubric that two people would score the same way:
+
+| Criterion | 0 | 1 | 2 |
+|---|---|---|---|
+| Main action | Cannot be found in 5 seconds | Found, but another element is stronger | First or second thing seen |
+
+"Looks modern: 0 to 2" is not a criterion, because nobody can disagree with it using evidence.

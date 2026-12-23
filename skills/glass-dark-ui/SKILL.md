@@ -4,6 +4,8 @@ description: "Build dark translucent panels with blur, thin gradient edges and r
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/glass-dark-ui
+  category: polish
+  templates: web-nextjs
 ---
 
 # Dark glass UI
@@ -69,7 +71,3 @@ Glass works for a few floating surfaces above rich content. On a flat background
 ## Check
 
 Scroll bright and dark content behind each panel, turn on reduced transparency, and test scrolling on a mid-range phone.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

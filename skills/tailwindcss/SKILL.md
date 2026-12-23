@@ -4,6 +4,8 @@ description: "Write or review UI with Tailwind CSS 4, including theme tokens, re
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/tailwindcss
+  category: build
+  templates: web-nextjs
 ---
 
 # Tailwind CSS
@@ -17,7 +19,7 @@ Check the installed version first. Version 4 is configured in CSS; version 3 use
 
 @theme {
   --color-ink: #1c1b19;
-  --color-accent: #1f5c4a;
+  --color-accent: #2f5fc4;
   --font-display: "Fraunces", serif;
   --radius-card: 0.75rem;
 }

@@ -9,49 +9,18 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { basename, join, resolve } from 'node:path'
+import { readSkills, root, skillsDir } from './skill-metadata.mjs'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const templatesDir = join(root, 'templates')
-const skillsDir = join(root, 'skills')
 const templates = readdirSync(templatesDir)
 const SKIPPED = new Set(['node_modules', 'vendor', 'dist', '.next', '.expo', '.git', '.env', '.env.local'])
 
-const EVERY_PROJECT = [
-  'audit-verify-explain',
-  'create-project-history',
-  'iterate-until-verified',
-  'publish-project-to-github',
-  'workflow-ship-change',
-]
-const STACK_SKILL = {
-  'mobile-expo': 'mobile-expo-feature',
-  'web-nextjs': 'nextjs-feature',
-  'backend-laravel': 'laravel-use-case',
-  'backend-nestjs': 'nestjs-use-case',
-}
-const MOBILE_DESIGN = [
-  'animation-systems',
-  'audit-ai-design-slop',
-  'audit-reference-originality',
-  'design-first-ui-prompting',
-  'shared-components',
-  'golden-palette',
-  'no-ai-design-slop',
-  'professional-ui',
-  'workflow-progress-screenshots',
-  'workflow-score-to-target',
-]
-
-function skillsFor(template) {
-  const stack = STACK_SKILL[template]
-  if (template === 'mobile-expo') return [stack, ...EVERY_PROJECT, ...MOBILE_DESIGN]
-  if (template !== 'web-nextjs') return [stack, ...EVERY_PROJECT]
-
-  const notForWeb = new Set([...Object.values(STACK_SKILL), 'new-project-from-template'])
-  return [stack, ...readdirSync(skillsDir).filter((name) => !notForWeb.has(name))]
-}
+/** Each skill says in its own metadata which templates use it. */
+const skillsFor = (template) =>
+  readSkills()
+    .filter(({ templates: used }) => used.includes(template))
+    .map(({ name }) => name)
 
 function fail(message) {
   process.stderr.write(`${message}\n`)

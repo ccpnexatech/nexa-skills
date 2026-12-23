@@ -4,6 +4,8 @@ description: "Show real screenshots while doing visual work: before, key moment 
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/workflow/workflow-progress-screenshots
+  category: deliver
+  templates: web-nextjs mobile-expo
 ---
 
 # Progress screenshots

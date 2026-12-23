@@ -4,6 +4,8 @@ description: "Reveal a heading word by word from behind an overflow mask with GS
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/masked-reveal
+  category: motion
+  templates: web-nextjs
 ---
 
 # Masked reveal
@@ -33,7 +35,7 @@ export function startMaskedReveals(root = document) {
             duration: 0.8,
             ease: 'power3.out',
             stagger: 0.035,
-            scrollTrigger: { trigger: heading, start: 'top 82%', once: true },
+            scrollTrigger: { trigger: heading, start: 'top bottom', once: true },
           }),
       })
     })
@@ -42,7 +44,9 @@ export function startMaskedReveals(root = document) {
 }
 ```
 
-`autoSplit` splits again when fonts load or the width changes; returning the animation from `onSplit` lets GSAP keep its progress.
+`top bottom` starts when the element enters the screen. A later line, such as `top 82%`, is never reached by what sits at the very end of the page, and `clamp()` holds what is already visible at the top.
+
+Returning the animation from `onSplit` lets GSAP keep its progress when it splits again, which `autoSplit` does only when splitting by lines.
 
 ## Tune
 
@@ -53,7 +57,3 @@ export function startMaskedReveals(root = document) {
 ## Check
 
 The heading is readable without JavaScript and with reduced motion, a screen reader reads one sentence, line breaks match the unsplit heading, and it plays once.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

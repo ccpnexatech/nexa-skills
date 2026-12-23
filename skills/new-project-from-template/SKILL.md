@@ -2,6 +2,9 @@
 name: new-project-from-template
 description: "Start a new mobile, web or API project from the templates in this repository, rename it, connect the parts and remove the sample. Use for \"cria um projeto novo\", \"novo app\" or \"nova API\"."
 license: MIT
+metadata:
+  category: start
+  templates: none
 ---
 
 # New project from a template
@@ -42,3 +45,15 @@ It copies the template, sets the project name and installs the matching skills i
 ## Decide early
 
 The templates leave these open because the answer depends on the project: authentication, database hosting, error monitoring and license. The sample API has no authentication. Do not publish it as is.
+
+## Example
+
+Request: "a system for a pet shop, website and app, API in TypeScript".
+
+```bash
+node scripts/new-project.mjs web-nextjs ../petshop-web --system store
+node scripts/new-project.mjs mobile-expo ../petshop-app --system store
+node scripts/new-project.mjs backend-nestjs ../petshop-api
+```
+
+`store` is the closest kind. Then the name, the color and the sample records change in `src/system/presets/store.ts` of both, and the first real feature is written in the API.

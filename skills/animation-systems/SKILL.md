@@ -4,6 +4,8 @@ description: "Define a product's motion language: durations, easing, choreograph
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/animation-systems
+  category: motion
+  templates: web-nextjs mobile-expo
 ---
 
 # Animation system
@@ -49,9 +51,31 @@ Exits run shorter than entrances. Stagger 40 to 90 ms per item, and cap the tota
 - Animate `transform` and `opacity`. Animating size or position forces layout.
 - Interruptible: reversing a hover or closing a half-open menu continues from the current state.
 - Never delay input or move a target the person is about to press.
-- Reduced motion shows the final state. It never hides content. Parallax, scrubbing and pinning turn off.
+- Reduced motion shows the final state. It never hides content. Parallax, scrubbed scenes and pinning turn off. A progress indicator that only follows the scroll may stay.
 - CSS for simple states; one library for sequences.
 
 ## Deliver
 
 The tokens, which primitive each component uses, one page's sequence described in order, and the code for the project's stack. Check it with the CPU slowed down and with reduced motion on.
+
+## Example
+
+```css
+.menu {
+  transform-origin: top right; /* the corner of its button */
+  transition:
+    opacity var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+.menu[data-state='closed'] {
+  opacity: 0;
+  transform: scale(0.98);
+  visibility: hidden;
+  transition:
+    opacity var(--motion-instant) var(--ease-in),
+    transform var(--motion-instant) var(--ease-in),
+    visibility 0s var(--motion-instant);
+}
+```
+
+It opens in 200 ms from the button, closes in 120 ms, and can be reversed halfway because it is a transition and not a keyframe.

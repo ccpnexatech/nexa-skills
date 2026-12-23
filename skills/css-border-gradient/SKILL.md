@@ -4,6 +4,8 @@ description: "Add a thin gradient border to a card, panel, button or nav, over s
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/css-border-gradient
+  category: polish
+  templates: web-nextjs
 ---
 
 # Gradient border
@@ -59,7 +61,3 @@ The surface must be opaque here, or the gradient shows through the whole card.
 ## Check
 
 No second border underneath, corners match the surface, and focus and selection are still visible without relying on the gradient.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

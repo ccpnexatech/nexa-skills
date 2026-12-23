@@ -4,6 +4,8 @@ description: "Fade and lift short text word by word when it enters the viewport,
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/staggered-word-reveal
+  category: motion
+  templates: web-nextjs
 ---
 
 # Staggered word reveal
@@ -22,6 +24,10 @@ metadata:
 .is-visible .word {
   opacity: 1;
   transform: none;
+}
+
+@media print {
+  .word { opacity: 1; transform: none; transition: none; }
 }
 
 .sr-only {
@@ -63,7 +69,7 @@ export function startWordReveals(root = document) {
         observer.unobserve(entry.target)
       }
     },
-    { rootMargin: '0px 0px -10% 0px' },
+    { rootMargin: '0px' },
   )
   root.querySelectorAll('[data-word-reveal]').forEach((element) => {
     split(element)
@@ -85,7 +91,3 @@ The hidden copy gives screen readers the whole sentence. An `aria-label` on a pa
 ## Check
 
 Readable without JavaScript and with reduced motion; spaces and line breaks intact; plays once.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

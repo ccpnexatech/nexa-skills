@@ -2,6 +2,8 @@
 
 Each function belongs inside the `media.add` callback of `startMotion`, so reduced motion and cleanup are already handled. Functions that add listeners return a cleanup function; call it from that same callback.
 
+Reveals created before a pinned scene ignore the space it adds and fire too early. After creating the pinned scenes, call `ScrollTrigger.sort()` and then `ScrollTrigger.refresh()`.
+
 ## Words
 
 Use on short headings without links. The full sentence stays available to screen readers.
@@ -30,7 +32,7 @@ function revealWords(heading) {
     duration: 0.9,
     ease: 'power4.out',
     stagger: 0.05,
-    scrollTrigger: { trigger: heading, start: 'top 82%', once: true },
+    scrollTrigger: { trigger: heading, start: 'top bottom', once: true },
   })
 }
 ```
@@ -42,7 +44,7 @@ function revealWords(heading) {
 ```js
 function revealImage(figure) {
   gsap
-    .timeline({ scrollTrigger: { trigger: figure, start: 'top 82%', once: true } })
+    .timeline({ scrollTrigger: { trigger: figure, start: 'top bottom', once: true } })
     .from(figure, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power4.out' })
     .from(figure.querySelector('img'), { scale: 1.08, duration: 1.2, ease: 'power4.out' }, 0)
 }

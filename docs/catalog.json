@@ -1,0 +1,566 @@
+{
+  "categories": {
+    "start": {
+      "pt-BR": {
+        "title": "Começar",
+        "when": "Você tem uma ideia e ainda não tem projeto, ou não tem as cores."
+      },
+      "en": {
+        "title": "Start",
+        "when": "You have an idea, but no project or no colors yet."
+      }
+    },
+    "build": {
+      "pt-BR": {
+        "title": "Construir",
+        "when": "Você quer uma tela, um componente ou uma regra nova."
+      },
+      "en": {
+        "title": "Build",
+        "when": "You want a new screen, component or rule."
+      }
+    },
+    "page": {
+      "pt-BR": {
+        "title": "Criar uma página de divulgação",
+        "when": "Você quer apresentar ou vender algo."
+      },
+      "en": {
+        "title": "Marketing pages",
+        "when": "You want to present or sell something."
+      }
+    },
+    "polish": {
+      "pt-BR": {
+        "title": "Melhorar o visual",
+        "when": "A tela existe e pode ficar melhor."
+      },
+      "en": {
+        "title": "Polish",
+        "when": "The screen exists and could look better."
+      }
+    },
+    "motion": {
+      "pt-BR": {
+        "title": "Animar",
+        "when": "Algo precisa se mover com motivo."
+      },
+      "en": {
+        "title": "Motion",
+        "when": "Something should move for a reason."
+      }
+    },
+    "three-d": {
+      "pt-BR": {
+        "title": "Usar 3D",
+        "when": "Profundidade de verdade, no navegador."
+      },
+      "en": {
+        "title": "3D",
+        "when": "Real depth in the browser."
+      }
+    },
+    "review": {
+      "pt-BR": {
+        "title": "Revisar e corrigir",
+        "when": "Você quer saber se está bom, com prova."
+      },
+      "en": {
+        "title": "Review and fix",
+        "when": "You want to know if it is good, with proof."
+      }
+    },
+    "deliver": {
+      "pt-BR": {
+        "title": "Entregar",
+        "when": "Está pronto para mostrar ou publicar."
+      },
+      "en": {
+        "title": "Deliver",
+        "when": "It is ready to show or publish."
+      }
+    }
+  },
+  "skills": {
+    "new-project-from-template": {
+      "pt-BR": {
+        "ask": "cria um projeto novo de app para uma clínica",
+        "get": "pasta pronta, com testes e as skills certas dentro"
+      },
+      "en": {
+        "ask": "start a new app for a clinic",
+        "get": "a ready folder, with tests and the right skills inside"
+      }
+    },
+    "design-first-ui-prompting": {
+      "pt-BR": {
+        "ask": "me ajuda a escrever o prompt da tela de login",
+        "get": "uma ficha com medidas, cores, textos e estados"
+      },
+      "en": {
+        "ask": "help me write the prompt for a login screen",
+        "get": "a spec with sizes, colors, copy and states"
+      }
+    },
+    "golden-palette": {
+      "pt-BR": {
+        "ask": "gera uma paleta a partir desse azul",
+        "get": "as cores calculadas, com o contraste conferido"
+      },
+      "en": {
+        "ask": "make a palette from this blue",
+        "get": "calculated colors with their contrast checked"
+      }
+    },
+    "shared-components": {
+      "pt-BR": {
+        "ask": "cria um tema novo que valha no site e no app",
+        "get": "mudança em um lugar só, nos três idiomas"
+      },
+      "en": {
+        "ask": "add a theme for the website and the app",
+        "get": "one change in one place, in three languages"
+      }
+    },
+    "nextjs-feature": {
+      "pt-BR": {
+        "ask": "cria a página de cadastro de fornecedor",
+        "get": "rota, regras, formulário e testes"
+      },
+      "en": {
+        "ask": "create the supplier form page",
+        "get": "route, rules, form and tests"
+      }
+    },
+    "mobile-expo-feature": {
+      "pt-BR": {
+        "ask": "cria a tela de detalhes do pedido no app",
+        "get": "tela com cara de aplicativo, dados e testes"
+      },
+      "en": {
+        "ask": "create the order details screen in the app",
+        "get": "a native-looking screen, data and tests"
+      }
+    },
+    "nestjs-use-case": {
+      "pt-BR": {
+        "ask": "novo endpoint para remarcar consulta",
+        "get": "regra testada, rota e erro com código"
+      },
+      "en": {
+        "ask": "new endpoint to reschedule a visit",
+        "get": "a tested rule, a route and an error with a code"
+      }
+    },
+    "laravel-use-case": {
+      "pt-BR": {
+        "ask": "cliente inadimplente não pode agendar",
+        "get": "regra testada, rota e erro com código"
+      },
+      "en": {
+        "ask": "customers in debt cannot book",
+        "get": "a tested rule, a route and an error with a code"
+      }
+    },
+    "tailwindcss": {
+      "pt-BR": {
+        "ask": "minha classe do Tailwind não aparece no build",
+        "get": "causa e correção na sua versão"
+      },
+      "en": {
+        "ask": "my Tailwind class is missing from the build",
+        "get": "the cause and the fix for your version"
+      }
+    },
+    "image-to-code": {
+      "pt-BR": {
+        "ask": "transforma esse print em página",
+        "get": "página responsiva e a lista do que foi estimado"
+      },
+      "en": {
+        "ask": "turn this screenshot into a page",
+        "get": "a responsive page and a list of what was estimated"
+      }
+    },
+    "landing-page": {
+      "pt-BR": {
+        "ask": "cria uma página de vendas para meu app",
+        "get": "uma oferta, uma ação e o texto completo"
+      },
+      "en": {
+        "ask": "create a landing page for my app",
+        "get": "one offer, one action and all the copy"
+      }
+    },
+    "pricing-page": {
+      "pt-BR": {
+        "ask": "monta a página de planos com mensal e anual",
+        "get": "planos comparáveis e o que acontece no limite"
+      },
+      "en": {
+        "ask": "build the plans page, monthly and yearly",
+        "get": "plans you can compare and what happens at the limit"
+      }
+    },
+    "product-proof-saas": {
+      "pt-BR": {
+        "ask": "mostra o produto funcionando na página inicial",
+        "get": "demonstração em etapas, com pausa e texto"
+      },
+      "en": {
+        "ask": "show the product working on the home page",
+        "get": "a step-by-step demo with pause and text"
+      }
+    },
+    "editorial-service-booking": {
+      "pt-BR": {
+        "ask": "site para barbearia com agendamento",
+        "get": "páginas calmas e reserva que não perde dados"
+      },
+      "en": {
+        "ask": "website for a barber shop with booking",
+        "get": "calm pages and a booking that never loses data"
+      }
+    },
+    "build-awwwards-quality-sites": {
+      "pt-BR": {
+        "ask": "quero um portfólio nível Awwwards",
+        "get": "direção de arte primeiro, depois o site"
+      },
+      "en": {
+        "ask": "I want an Awwwards-level portfolio",
+        "get": "art direction first, then the site"
+      }
+    },
+    "professional-ui": {
+      "pt-BR": {
+        "ask": "essa tela está sem graça, deixa mais profissional",
+        "get": "hierarquia, estados, formulário e textos melhores"
+      },
+      "en": {
+        "ask": "this screen looks plain, make it more professional",
+        "get": "better hierarchy, states, forms and copy"
+      }
+    },
+    "no-ai-design-slop": {
+      "pt-BR": {
+        "ask": "tira a cara de IA dessa página",
+        "get": "enfeites sem função removidos, com o motivo"
+      },
+      "en": {
+        "ask": "make this page look less AI-made",
+        "get": "decoration without a job removed, with reasons"
+      }
+    },
+    "beautiful-shadows": {
+      "pt-BR": {
+        "ask": "a sombra desses cards está pesada",
+        "get": "sombras em camadas, como variáveis"
+      },
+      "en": {
+        "ask": "these card shadows look heavy",
+        "get": "layered shadows as variables"
+      }
+    },
+    "css-border-gradient": {
+      "pt-BR": {
+        "ask": "borda gradiente fina no plano escolhido",
+        "get": "borda que funciona em fundo sólido ou translúcido"
+      },
+      "en": {
+        "ask": "thin gradient border on the chosen plan",
+        "get": "a border for solid or translucent surfaces"
+      }
+    },
+    "css-alpha-masking": {
+      "pt-BR": {
+        "ask": "faz a lista sumir suavemente nas laterais",
+        "get": "máscara que funciona sobre qualquer fundo"
+      },
+      "en": {
+        "ask": "fade the list at both sides",
+        "get": "a mask that works over any background"
+      }
+    },
+    "progressive-blur": {
+      "pt-BR": {
+        "ask": "desfoque que aumenta embaixo do cabeçalho",
+        "get": "camadas de desfoque, sem bloquear cliques"
+      },
+      "en": {
+        "ask": "blur that grows under the header",
+        "get": "stacked blur that does not block clicks"
+      }
+    },
+    "glass-dark-ui": {
+      "pt-BR": {
+        "ask": "menu escuro de vidro fosco",
+        "get": "painel legível, com alternativa sem transparência"
+      },
+      "en": {
+        "ask": "dark frosted glass menu",
+        "get": "a readable panel with a solid fallback"
+      }
+    },
+    "container-lines": {
+      "pt-BR": {
+        "ask": "linhas finas marcando a largura do conteúdo",
+        "get": "linhas presas ao conteúdo, em qualquer tela"
+      },
+      "en": {
+        "ask": "thin lines on the content edges",
+        "get": "lines tied to the content at any width"
+      }
+    },
+    "segmented-field-menu": {
+      "pt-BR": {
+        "ask": "menu flutuante com ícone e texto",
+        "get": "menu com seção atual marcada"
+      },
+      "en": {
+        "ask": "floating menu with icons and labels",
+        "get": "a menu that marks the current section"
+      }
+    },
+    "company-logos": {
+      "pt-BR": {
+        "ask": "mostra os logos das integrações",
+        "get": "logos de fonte confiável, com peso igual"
+      },
+      "en": {
+        "ask": "show the logos of our integrations",
+        "get": "logos from a trusted source, evenly weighted"
+      }
+    },
+    "animation-systems": {
+      "pt-BR": {
+        "ask": "cada tela anima de um jeito, padroniza",
+        "get": "durações, curvas e regras em variáveis"
+      },
+      "en": {
+        "ask": "every screen moves differently, make a standard",
+        "get": "durations, easing and rules as variables"
+      }
+    },
+    "animation-on-scroll": {
+      "pt-BR": {
+        "ask": "os cards devem aparecer ao rolar",
+        "get": "código curto, sem biblioteca"
+      },
+      "en": {
+        "ask": "reveal the cards on scroll",
+        "get": "short code, no library"
+      }
+    },
+    "staggered-word-reveal": {
+      "pt-BR": {
+        "ask": "título palavra por palavra, sem GSAP",
+        "get": "efeito que o leitor de tela entende"
+      },
+      "en": {
+        "ask": "title word by word, without GSAP",
+        "get": "an effect screen readers understand"
+      }
+    },
+    "masked-reveal": {
+      "pt-BR": {
+        "ask": "título subindo por trás de uma máscara, com GSAP",
+        "get": "efeito com SplitText"
+      },
+      "en": {
+        "ask": "title rising from behind a mask, with GSAP",
+        "get": "an effect with SplitText"
+      }
+    },
+    "marquee-loop": {
+      "pt-BR": {
+        "ask": "faixa infinita com os logos dos clientes",
+        "get": "faixa sem salto, que pausa"
+      },
+      "en": {
+        "ask": "endless strip with customer logos",
+        "get": "a seamless strip that pauses"
+      }
+    },
+    "reveal-hover-effect": {
+      "pt-BR": {
+        "ask": "antes e depois aparecendo onde passa o mouse",
+        "get": "luz suave que revela a segunda imagem"
+      },
+      "en": {
+        "ask": "before and after where the mouse passes",
+        "get": "a soft light that reveals the second image"
+      }
+    },
+    "scroll-progress-timeline": {
+      "pt-BR": {
+        "ask": "linha do tempo que preenche ao rolar",
+        "get": "lista em ordem, com linha e etapa atual"
+      },
+      "en": {
+        "ask": "timeline that fills on scroll",
+        "get": "an ordered list with a line and the current step"
+      }
+    },
+    "gsap": {
+      "pt-BR": {
+        "ask": "meu ScrollTrigger dispara no lugar errado",
+        "get": "causa, correção e limpeza"
+      },
+      "en": {
+        "ask": "my ScrollTrigger fires in the wrong place",
+        "get": "cause, fix and cleanup"
+      }
+    },
+    "gsap-scrolltrigger-storytelling": {
+      "pt-BR": {
+        "ask": "explica o produto em 4 cenas conforme rola",
+        "get": "roteiro de cenas e versão sem animação"
+      },
+      "en": {
+        "ask": "explain the product in 4 scenes on scroll",
+        "get": "a scene plan and a version without motion"
+      }
+    },
+    "cinematic-gsap-lenis-motion-system": {
+      "pt-BR": {
+        "ask": "scroll suave e parallax no site inteiro",
+        "get": "um só sistema de movimento, com limpeza"
+      },
+      "en": {
+        "ask": "smooth scroll and parallax across the site",
+        "get": "one motion system, with cleanup"
+      }
+    },
+    "threejs": {
+      "pt-BR": {
+        "ask": "a cena 3D está toda preta",
+        "get": "causa provável e base de cena que não vaza"
+      },
+      "en": {
+        "ask": "the 3D scene is all black",
+        "get": "the likely cause and a scene base that does not leak"
+      }
+    },
+    "webgl-3d-object": {
+      "pt-BR": {
+        "ask": "objeto 3D metálico girando no topo",
+        "get": "objeto com luz, sombra e movimento lento"
+      },
+      "en": {
+        "ask": "a metallic 3D object turning in the hero",
+        "get": "an object with light, shadow and slow motion"
+      }
+    },
+    "light-threejs-backgrounds": {
+      "pt-BR": {
+        "ask": "paisagem 3D atrás do texto, legível",
+        "get": "cena que protege a leitura"
+      },
+      "en": {
+        "ask": "3D landscape behind readable text",
+        "get": "a scene that protects the reading"
+      }
+    },
+    "audit-ai-design-slop": {
+      "pt-BR": {
+        "ask": "o que está ruim nesse design? só analisa",
+        "get": "lista por prioridade, sem mexer em nada"
+      },
+      "en": {
+        "ask": "what is wrong with this design? only review",
+        "get": "a list by priority, nothing changed"
+      }
+    },
+    "audit-reference-originality": {
+      "pt-BR": {
+        "ask": "meu site ficou parecido demais com a referência?",
+        "get": "comparação com evidência e o que mudar"
+      },
+      "en": {
+        "ask": "is my site too close to the reference?",
+        "get": "a comparison with evidence and what to change"
+      }
+    },
+    "audit-verify-explain": {
+      "pt-BR": {
+        "ask": "o login foi corrigido mesmo? explica simples",
+        "get": "sim, não ou em parte, com a prova"
+      },
+      "en": {
+        "ask": "is the login really fixed? explain simply",
+        "get": "yes, no or partly, with proof"
+      }
+    },
+    "iterate-until-verified": {
+      "pt-BR": {
+        "ask": "só para quando todos os testes passarem",
+        "get": "lista do que passou e do que travou"
+      },
+      "en": {
+        "ask": "do not stop until every test passes",
+        "get": "a list of what passed and what is blocked"
+      }
+    },
+    "workflow-score-to-target": {
+      "pt-BR": {
+        "ask": "dá nota para cada tela e leva para 8",
+        "get": "critérios, nota antes e nota depois"
+      },
+      "en": {
+        "ask": "score each screen and take it to 8",
+        "get": "criteria, score before and after"
+      }
+    },
+    "optimize-web-animations": {
+      "pt-BR": {
+        "ask": "a página está travando ao rolar",
+        "get": "medição antes, correção e medição depois"
+      },
+      "en": {
+        "ask": "the page stutters when scrolling",
+        "get": "measured before, fixed, measured after"
+      }
+    },
+    "workflow-progress-screenshots": {
+      "pt-BR": {
+        "ask": "me manda prints de antes e depois",
+        "get": "imagens conferidas, na mesma medida"
+      },
+      "en": {
+        "ask": "send me before and after screenshots",
+        "get": "checked images at the same size"
+      }
+    },
+    "workflow-ship-change": {
+      "pt-BR": {
+        "ask": "commita e abre o PR",
+        "get": "commit, PR e o que ainda falta"
+      },
+      "en": {
+        "ask": "commit and open the PR",
+        "get": "commit, PR and what is still missing"
+      }
+    },
+    "publish-project-to-github": {
+      "pt-BR": {
+        "ask": "sobe essa pasta como open source",
+        "get": "busca por segredos, README, licença e repositório"
+      },
+      "en": {
+        "ask": "publish this folder as open source",
+        "get": "a search for secrets, README, license and repository"
+      }
+    },
+    "create-project-history": {
+      "pt-BR": {
+        "ask": "documenta como esse projeto foi feito",
+        "get": "HISTORY.md com decisões, provas e créditos"
+      },
+      "en": {
+        "ask": "document how this project was made",
+        "get": "HISTORY.md with decisions, evidence and credits"
+      }
+    }
+  }
+}

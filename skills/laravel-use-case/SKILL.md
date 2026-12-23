@@ -1,7 +1,10 @@
 ---
 name: laravel-use-case
-description: "Add or change an API endpoint or business rule in a Laravel project that follows the backend-laravel template: domain, use case, repository, route and tests. Use for \"novo endpoint\" or \"nova regra\" in PHP."
+description: "Add or change an API endpoint or business rule in a Laravel project that follows the backend-laravel template: domain, use case, repository, route and tests. Use for \"novo endpoint\" or \"nova regra\" when the project has composer.json and a Domain folder per module."
 license: MIT
+metadata:
+  category: build
+  templates: backend-laravel
 ---
 
 # Use case in Laravel
@@ -36,6 +39,45 @@ app/<Module>/Infrastructure/Models    Eloquent models
 - Money in integer cents. Dates in UTC, and ISO 8601 with offset at the API.
 - Validate authorization on the server for every endpoint.
 - Never edit a migration that already ran elsewhere.
+
+## Example
+
+Request: "appointments start only on the hour or half hour". The rule is always true, so it belongs to the entity and not to the form request.
+
+```php
+// Domain/Exception/NotOnTheHalfHour.php
+final class NotOnTheHalfHour extends DomainException
+{
+    public function __construct()
+    {
+        parent::__construct('Appointments start on the hour or half hour.');
+    }
+
+    public function errorCode(): string
+    {
+        return 'NOT_ON_THE_HALF_HOUR';
+    }
+}
+```
+
+```php
+// Domain/Entity/Appointment.php, inside schedule()
+if ($startsAt->getTimestamp() % 1800 !== 0) {
+    throw new NotOnTheHalfHour;
+}
+```
+
+```php
+// tests/Unit/Appointment/ScheduleAppointmentTest.php, written first
+public function test_it_rejects_a_start_outside_the_half_hour(): void
+{
+    $this->expectException(NotOnTheHalfHour::class);
+
+    $this->schedule('2030-01-11T12:10:00Z');
+}
+```
+
+The sample test that schedules at 12:00:01 now fails for a good reason: the rule changed, so its time becomes 12:30. Then `error.NOT_ON_THE_HALF_HOUR` goes in the three files of `lang/`, and an E2E test checks the 422.
 
 ## Done
 

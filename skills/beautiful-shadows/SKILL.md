@@ -4,6 +4,8 @@ description: "Apply layered neutral shadows as reusable tokens for cards, popove
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/beautiful-shadows
+  category: polish
+  templates: web-nextjs
 ---
 
 # Layered shadows
@@ -49,7 +51,3 @@ With Tailwind 4, define them inside `@theme` and use `shadow-sm`, `shadow-md`, `
 - Dark themes: shadows almost disappear, so show elevation with a lighter surface and a 1 px light inner edge.
 - Do not animate `box-shadow` on long lists. Fade the opacity of a pseudo-element that already has the larger shadow.
 - In forced-colors mode shadows are removed. Controls still need a visible boundary there.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

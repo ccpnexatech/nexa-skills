@@ -4,6 +4,8 @@ description: "Review a website, app, screenshot, mockup or UI code for generic g
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/ui/audit-ai-design-slop
+  category: review
+  templates: web-nextjs mobile-expo
 ---
 
 # Audit AI design slop
@@ -39,6 +41,16 @@ For each candidate, name the job it does (information, state, action, hierarchy 
 - **P3:** minor polish.
 
 Group repeats under one root cause and lead with the findings that matter most. If you leave lower-priority findings out, say how many and of what kind.
+
+## Example
+
+One line of the findings table, with the detail a developer needs to act:
+
+| Priority | Evidence and location | Harm | Fix |
+|---|---|---|---|
+| P1 | `/reports`, 390 px: "Export" and "New report" are both filled blue and the same size | Two main actions compete, and the rarer one comes first | Make "Export" quiet and move it after |
+
+Not a finding: "the page uses too many cards". It has no place, no harm and no fix.
 
 ## Report
 

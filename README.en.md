@@ -54,22 +54,29 @@ In Claude Code, as a plugin:
 
 Or copy the folders you want from `skills/` to your project's `.claude/skills/`. Take `LICENSE` with them.
 
-Then ask as usual ("create a pricing page") or call a skill by name.
+Then ask as usual ("create a pricing page") or call a skill by name. The [usage guide](docs/en/how-to-use.md) has complete paths, from request to delivery.
 
 ## Skills
 
-| Topic | Skills |
-|---|---|
-| Start and build | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md) |
-| Design quality | [`shared-components`](skills/shared-components/SKILL.md), [`professional-ui`](skills/professional-ui/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md) |
-| Pages | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
-| Animation | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md) |
-| Style and CSS | [`tailwindcss`](skills/tailwindcss/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |
-| 3D | [`threejs`](skills/threejs/SKILL.md), [`webgl-3d-object`](skills/webgl-3d-object/SKILL.md), [`light-threejs-backgrounds`](skills/light-threejs-backgrounds/SKILL.md) |
-| Delivery and checks | [`workflow-ship-change`](skills/workflow-ship-change/SKILL.md), [`publish-project-to-github`](skills/publish-project-to-github/SKILL.md), [`iterate-until-verified`](skills/iterate-until-verified/SKILL.md), [`workflow-score-to-target`](skills/workflow-score-to-target/SKILL.md), [`workflow-progress-screenshots`](skills/workflow-progress-screenshots/SKILL.md), [`audit-verify-explain`](skills/audit-verify-explain/SKILL.md), [`optimize-web-animations`](skills/optimize-web-animations/SKILL.md), [`create-project-history`](skills/create-project-history/SKILL.md) |
+Four are enough to start: `professional-ui` to improve a screen, `landing-page` to sell, `audit-ai-design-slop` for an opinion and `workflow-ship-change` to deliver. The [catalog](docs/en/skills.md) shows what to ask each one.
+
+<!-- catalog -->
+| When | Skills |
+| --- | --- |
+| **Start** | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md) |
+| **Build** | [`shared-components`](skills/shared-components/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`tailwindcss`](skills/tailwindcss/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
+| **Marketing pages** | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md) |
+| **Polish** | [`professional-ui`](skills/professional-ui/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |
+| **Motion** | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md) |
+| **3D** | [`threejs`](skills/threejs/SKILL.md), [`webgl-3d-object`](skills/webgl-3d-object/SKILL.md), [`light-threejs-backgrounds`](skills/light-threejs-backgrounds/SKILL.md) |
+| **Review and fix** | [`audit-ai-design-slop`](skills/audit-ai-design-slop/SKILL.md), [`audit-reference-originality`](skills/audit-reference-originality/SKILL.md), [`audit-verify-explain`](skills/audit-verify-explain/SKILL.md), [`iterate-until-verified`](skills/iterate-until-verified/SKILL.md), [`workflow-score-to-target`](skills/workflow-score-to-target/SKILL.md), [`optimize-web-animations`](skills/optimize-web-animations/SKILL.md) |
+| **Deliver** | [`workflow-progress-screenshots`](skills/workflow-progress-screenshots/SKILL.md), [`workflow-ship-change`](skills/workflow-ship-change/SKILL.md), [`publish-project-to-github`](skills/publish-project-to-github/SKILL.md), [`create-project-history`](skills/create-project-history/SKILL.md) |
+<!-- /catalog -->
 
 ## Documentation
 
+- [How to use](docs/en/how-to-use.md): installing, asking well, complete paths and what to do when it goes wrong.
+- [Catalog](docs/en/skills.md): each skill with a sample request.
 - [Design system](design-system/README.en.md): components, behavior, themes, languages and motion.
 - [Development standards](docs/en/standards.md): what the templates require and the mistakes they prevent.
 - [Writing for Opus 5.6](docs/en/opus-5-6.md): what changed in the skills, and why.
@@ -84,7 +91,7 @@ Then ask as usual ("create a pricing page") or call a skill by name.
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) and run `node scripts/validate-skills.mjs` before opening a pull request.
+Read [AGENTS.md](AGENTS.md) and run `node scripts/validate-skills.mjs` and `node scripts/build-catalog.mjs --check` before opening a pull request.
 
 ## License
 

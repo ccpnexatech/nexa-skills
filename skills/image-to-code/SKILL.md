@@ -4,6 +4,8 @@ description: "Turn a design image, screenshot, mockup or generated reference int
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/image-to-code
+  category: build
+  templates: web-nextjs
 ---
 
 # Image to code
@@ -45,6 +47,18 @@ Screenshot the page at the reference's size and put the two side by side. Fix in
 
 Report those differences, anything you estimated, and any image or font that needs a license.
 
+## Example
+
+What reading an image produces, before any code:
+
+| Part | Reading | Certainty |
+|---|---|---|
+| Frame | 1440 wide, content 1120, 12 columns | measured |
+| Title | about 56 px, tight, breaks after "every" | measured |
+| Typeface | geometric sans, close to Manrope | estimated |
+| Primary button | 48 px high, radius 12, `#2f5fc4` | measured |
+| Menu on a phone | not shown | unknown: a simple sheet, listed in the report |
+
 ## Finish
 
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.
+Compare with the reference once more and fix the differences. Use your own judgment only for what the image does not show: states and other widths.

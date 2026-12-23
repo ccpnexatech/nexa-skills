@@ -1,9 +1,11 @@
 ---
 name: threejs
-description: "Set up, build or debug a Three.js scene on the web: renderer, camera, lights, models, resize, performance and cleanup. Use for product viewers, 3D heroes and \"a cena 3D está preta ou travando\"."
+description: "Set up, build or debug a Three.js scene on the web: renderer, camera, lights, models, controls, resize, performance and cleanup. Use for product viewers, interactive 3D and \"a cena 3D está preta ou travando\". For one decorative object in a hero use webgl-3d-object, and for a scene behind text use light-threejs-backgrounds."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/threejs
+  category: three-d
+  templates: web-nextjs
 ---
 
 # Three.js
@@ -70,13 +72,15 @@ export function createScene(canvas) {
         material.dispose()
       }
     })
+    scene.environment?.dispose()
     renderer.dispose()
   }
-  return { scene, camera, renderer, update, dispose }
+  const render = () => renderer.render(scene, camera)
+  return { scene, camera, renderer, update, render, dispose }
 }
 ```
 
-Size the canvas with CSS. The loop runs only while the canvas is visible, and reduced motion gets a still frame.
+Size the canvas with CSS. The loop runs only while the canvas is visible, and reduced motion gets a still frame. With the loop off, call `render()` after a model loads and on the `change` event of the controls: reduced motion stops what moves by itself, not what the person moves.
 
 ## When it looks wrong
 
@@ -96,7 +100,3 @@ Look at `renderer.info` before optimizing. Then: fewer draw calls (`InstancedMes
 ## Around the canvas
 
 Give a decorative canvas `aria-hidden="true"`. Give a meaningful one a text alternative and real buttons for its controls. Handle `webglcontextlost`, and show a static image when WebGL is unavailable.
-
-## Finish
-
-Make visuals look better. Once it works, open the rendered result and do one more pass on type, spacing, color, composition and states. Skip this pass for small edits, or when the user wants something quick.

@@ -4,6 +4,8 @@ description: "Write or update a project's HISTORY.md from its real prompts, deci
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/workflow/create-project-history
+  category: deliver
+  templates: web-nextjs mobile-expo backend-nestjs backend-laravel
 ---
 
 # Project history
@@ -31,6 +33,16 @@ Separate used, tried, and only consulted. A file being present does not prove it
 ## Privacy
 
 Leave out secrets, personal contacts, private paths, client data and internal costs. Keep the file out of any commit or publication unless the user asked for it. A public version is a separate edit that the user reviews.
+
+## Example
+
+```markdown
+### 2026-11-04: bookings stop overlapping
+- **Asked** (verbatim): "two people got the same time, that can't happen"
+- **Changed:** unique index on the start time, and a message with the nearest free times
+- **Why not a lock in the code:** two servers would not see each other's lock
+- **Evidence:** commit `9f2c1ab`, PR #31, test `rejects the same slot`
+```
 
 ## Check
 

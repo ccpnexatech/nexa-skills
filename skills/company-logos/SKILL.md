@@ -1,9 +1,11 @@
 ---
 name: company-logos
-description: "Add real company or tool logos consistently to integration grids, customer rows and badges, from a maintained icon source. Use when a design needs brand marks (\"logos de empresas\", \"integrações\")."
+description: "Choose and place real company or tool logos consistently in integration grids, customer rows and badges, from a maintained source. Use when a design needs brand marks (\"logos de empresas\", \"integrações\"). For a strip that keeps moving, use marquee-loop."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/company-logos
+  category: polish
+  templates: web-nextjs
 ---
 
 # Company logos
@@ -31,3 +33,16 @@ Store the files with the project. A row that depends on a remote icon service br
 - Give the name once: `alt="Stripe"`, or `aria-hidden="true"` when the name is written beside it.
 - For inline SVG, use `role="img"` and `aria-label`.
 - Check contrast in dark mode: black marks vanish on dark backgrounds.
+
+## Example
+
+```js
+import { siNotion, siStripe } from 'simple-icons'
+
+const logo = ({ title, path }) =>
+  `<svg role="img" aria-label="${title}" viewBox="0 0 24 24" fill="currentColor"><path d="${path}"/></svg>`
+
+const row = [siStripe, siNotion].map(logo).join('')
+```
+
+Brands leave the package when they ask. If an import does not exist, use the company's own press kit or its name in text.

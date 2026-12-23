@@ -1,9 +1,11 @@
 ---
 name: no-ai-design-slop
-description: "Quality gate to apply while creating or changing any website, app screen, component or design code, so the result fits the product instead of generic generated defaults. Use during UI work or for an anti-slop cleanup (\"tira a cara de IA\"). For a report without edits, use audit-ai-design-slop."
+description: "Remove what makes an interface look generated: decoration without a job, card grids, generic copy, fake proof, cluttered dashboards. Use for \"tira a cara de IA\", \"está genérico\", \"cheio de enfeite\", and as a last pass before finishing a page. It removes; to improve hierarchy, states, forms and copy, use professional-ui. For a report without edits, use audit-ai-design-slop."
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/ui/no-ai-design-slop
+  category: polish
+  templates: web-nextjs mobile-expo
 ---
 
 # No AI design slop
@@ -31,6 +33,18 @@ For dashboards and metrics screens, read [references/dashboards.md](references/d
 ## Removal test
 
 For each suspect element, name its job and imagine it gone. If nothing is lost, delete it. If something is lost, make the smallest correction with the existing system. Do not fill the gap with a new effect, and do not flatten a distinctive choice into a neutral template: density, humor and asymmetry can be the point.
+
+## Example
+
+The removal test on a dashboard header:
+
+| Element | Job | Decision |
+|---|---|---|
+| "Good morning, Ana 👋" | none | remove; the period filter takes the place |
+| Colored icon on each number | none, the label already says it | remove |
+| "+12%" in a pill | says the change, not whether it is good | keep, as "12% more than last month, goal 120" |
+| Purple gradient behind the title | none | remove |
+| Uneven column widths | the first chart is the one people use | keep, it is hierarchy |
 
 ## Before finishing
 

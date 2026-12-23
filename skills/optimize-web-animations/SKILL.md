@@ -4,6 +4,8 @@ description: "Profile and fix slow or leaking web animation: CSS animations, can
 license: MIT
 metadata:
   adapted-from: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/optimize-web-animations
+  category: review
+  templates: web-nextjs
 ---
 
 # Optimize web animations
@@ -54,3 +56,15 @@ On unmount: cancel frames and timers, disconnect observers, remove listeners wit
 Repeat the same measurements under the same conditions. Confirm visible animations still run, resume after scrolling back, and respect reduced motion.
 
 Report before and after with the device and settings. Say "should be lighter" when you did not measure, and "faster" only when you did.
+
+## Example
+
+A report that proves the gain:
+
+| `/`, production build, CPU 4x slower | Before | After |
+|---|---|---|
+| Long tasks while scrolling | 14 | 1 |
+| Running animations off screen | 23 | 0 |
+| DOM nodes after 10 visits | 1,900 to 11,400 | 1,900 to 1,950 |
+
+Cause: each visit created the scroll triggers again. Fix: revert them on unmount. These numbers only show the format; yours come from the trace.
