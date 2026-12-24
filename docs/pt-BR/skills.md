@@ -25,6 +25,7 @@ Você quer uma tela, um componente ou uma regra nova.
 | [`shared-components`](../../skills/shared-components/SKILL.md) | "cria um tema novo que valha no site e no app" | mudança em um lugar só, nos três idiomas |
 | [`nextjs-feature`](../../skills/nextjs-feature/SKILL.md) | "cria a página de cadastro de fornecedor" | rota, regras, formulário e testes |
 | [`mobile-expo-feature`](../../skills/mobile-expo-feature/SKILL.md) | "cria a tela de detalhes do pedido no app" | tela com cara de aplicativo, dados e testes |
+| [`guided-tour`](../../skills/guided-tour/SKILL.md) | "cria um passo a passo para quem abre o sistema pela primeira vez" | a tela explicada por cima dela mesma, por perfil e nos três idiomas |
 | [`nestjs-use-case`](../../skills/nestjs-use-case/SKILL.md) | "novo endpoint para remarcar consulta" | regra testada, rota e erro com código |
 | [`laravel-use-case`](../../skills/laravel-use-case/SKILL.md) | "cliente inadimplente não pode agendar" | regra testada, rota e erro com código |
 | [`tailwindcss`](../../skills/tailwindcss/SKILL.md) | "minha classe do Tailwind não aparece no build" | causa e correção na sua versão |

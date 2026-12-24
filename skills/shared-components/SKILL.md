@@ -39,7 +39,7 @@ The website and the app share one design base in `src/design`: themes, icons, se
 
 ## States
 
-Design all of them before calling it done: normal, focus, pressed, busy, empty, error and success. Success of something important gets its own moment, with the next step. A change that can be undone offers Undo instead of asking first.
+Design all of them before calling it done: normal, focus, pressed, busy, empty, error and success. To teach a screen on the first visit, use `guided-tour`. Success of something important gets its own moment, with the next step. A change that can be undone offers Undo instead of asking first.
 
 ## Text
 

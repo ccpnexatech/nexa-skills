@@ -102,5 +102,9 @@
   ["configura o eslint nesse repositório", null],
   ["escreve um teste para essa função de somar datas", null],
   ["renomeia a variável x para total nesse arquivo", null],
-  ["cria uma apresentação de slides sobre o trimestre", null]
+  ["cria uma apresentação de slides sobre o trimestre", null],
+  ["quero um passo a passo mostrando como usar cada tela da ferramenta", "guided-tour"],
+  ["no primeiro acesso, destaca os botões e explica o que cada um faz", "guided-tour"],
+  ["add a product tour to the orders screen, only for attendants", "guided-tour"],
+  ["o cadastro está comprido, divide em três etapas", "nextjs-feature"]
 ]

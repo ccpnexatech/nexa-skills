@@ -25,6 +25,7 @@ You want a new screen, component or rule.
 | [`shared-components`](../../skills/shared-components/SKILL.md) | "add a theme for the website and the app" | one change in one place, in three languages |
 | [`nextjs-feature`](../../skills/nextjs-feature/SKILL.md) | "create the supplier form page" | route, rules, form and tests |
 | [`mobile-expo-feature`](../../skills/mobile-expo-feature/SKILL.md) | "create the order details screen in the app" | a native-looking screen, data and tests |
+| [`guided-tour`](../../skills/guided-tour/SKILL.md) | "create a step by step for who opens the system for the first time" | the screen explained over itself, by role and in three languages |
 | [`nestjs-use-case`](../../skills/nestjs-use-case/SKILL.md) | "new endpoint to reschedule a visit" | a tested rule, a route and an error with a code |
 | [`laravel-use-case`](../../skills/laravel-use-case/SKILL.md) | "customers in debt cannot book" | a tested rule, a route and an error with a code |
 | [`tailwindcss`](../../skills/tailwindcss/SKILL.md) | "my Tailwind class is missing from the build" | the cause and the fix for your version |

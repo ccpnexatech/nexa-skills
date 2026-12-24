@@ -83,6 +83,7 @@ Then, in each folder, open Claude and ask:
 | better hierarchy, forms and states | `professional-ui` | `no-ai-design-slop` |
 | a new screen with route and data | `nextjs-feature` or `mobile-expo-feature` | `shared-components` |
 | a component, a theme or a translation | `shared-components` | `professional-ui` |
+| people to learn a screen on the first visit | `guided-tour` | `shared-components` |
 | one offer and one button | `landing-page` | `build-awwwards-quality-sites` |
 | the product working on the page | `product-proof-saas` | `landing-page` |
 | to impress with art direction | `build-awwwards-quality-sites` | `landing-page` |

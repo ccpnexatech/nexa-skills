@@ -142,6 +142,16 @@
         "get": "a native-looking screen, data and tests"
       }
     },
+    "guided-tour": {
+      "pt-BR": {
+        "ask": "cria um passo a passo para quem abre o sistema pela primeira vez",
+        "get": "a tela explicada por cima dela mesma, por perfil e nos três idiomas"
+      },
+      "en": {
+        "ask": "create a step by step for who opens the system for the first time",
+        "get": "the screen explained over itself, by role and in three languages"
+      }
+    },
     "nestjs-use-case": {
       "pt-BR": {
         "ask": "novo endpoint para remarcar consulta",

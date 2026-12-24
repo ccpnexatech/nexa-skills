@@ -4,7 +4,7 @@
 
 Skills para o Claude Opus 5.6 e quatro modelos de projeto prontos para começar: aplicativo, site e API.
 
-- **48 skills** de design, web, mobile e entrega. 40 foram reescritas a partir do [MengTo/Skills](https://github.com/MengTo/Skills) e 8 são novas.
+- **49 skills** de design, web, mobile e entrega. 40 foram reescritas a partir do [MengTo/Skills](https://github.com/MengTo/Skills) e 9 são novas.
 - **4 modelos** com camadas travadas por ferramenta, tipos estritos, testes e CI.
 - **Uma base de design** para todos: os mesmos componentes, seis cores, claro e escuro, três idiomas.
 - **Um comando** cria o projeto já com as skills certas.
@@ -64,7 +64,7 @@ Para começar, bastam quatro: `professional-ui` para melhorar uma tela, `landing
 | Quando | Skills |
 | --- | --- |
 | **Começar** | [`new-project-from-template`](skills/new-project-from-template/SKILL.md), [`design-first-ui-prompting`](skills/design-first-ui-prompting/SKILL.md), [`golden-palette`](skills/golden-palette/SKILL.md) |
-| **Construir** | [`shared-components`](skills/shared-components/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`tailwindcss`](skills/tailwindcss/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
+| **Construir** | [`shared-components`](skills/shared-components/SKILL.md), [`nextjs-feature`](skills/nextjs-feature/SKILL.md), [`mobile-expo-feature`](skills/mobile-expo-feature/SKILL.md), [`guided-tour`](skills/guided-tour/SKILL.md), [`nestjs-use-case`](skills/nestjs-use-case/SKILL.md), [`laravel-use-case`](skills/laravel-use-case/SKILL.md), [`tailwindcss`](skills/tailwindcss/SKILL.md), [`image-to-code`](skills/image-to-code/SKILL.md) |
 | **Criar uma página de divulgação** | [`landing-page`](skills/landing-page/SKILL.md), [`pricing-page`](skills/pricing-page/SKILL.md), [`product-proof-saas`](skills/product-proof-saas/SKILL.md), [`editorial-service-booking`](skills/editorial-service-booking/SKILL.md), [`build-awwwards-quality-sites`](skills/build-awwwards-quality-sites/SKILL.md) |
 | **Melhorar o visual** | [`professional-ui`](skills/professional-ui/SKILL.md), [`no-ai-design-slop`](skills/no-ai-design-slop/SKILL.md), [`beautiful-shadows`](skills/beautiful-shadows/SKILL.md), [`css-border-gradient`](skills/css-border-gradient/SKILL.md), [`css-alpha-masking`](skills/css-alpha-masking/SKILL.md), [`progressive-blur`](skills/progressive-blur/SKILL.md), [`glass-dark-ui`](skills/glass-dark-ui/SKILL.md), [`container-lines`](skills/container-lines/SKILL.md), [`segmented-field-menu`](skills/segmented-field-menu/SKILL.md), [`company-logos`](skills/company-logos/SKILL.md) |
 | **Animar** | [`animation-systems`](skills/animation-systems/SKILL.md), [`animation-on-scroll`](skills/animation-on-scroll/SKILL.md), [`staggered-word-reveal`](skills/staggered-word-reveal/SKILL.md), [`masked-reveal`](skills/masked-reveal/SKILL.md), [`marquee-loop`](skills/marquee-loop/SKILL.md), [`reveal-hover-effect`](skills/reveal-hover-effect/SKILL.md), [`scroll-progress-timeline`](skills/scroll-progress-timeline/SKILL.md), [`gsap`](skills/gsap/SKILL.md), [`gsap-scrolltrigger-storytelling`](skills/gsap-scrolltrigger-storytelling/SKILL.md), [`cinematic-gsap-lenis-motion-system`](skills/cinematic-gsap-lenis-motion-system/SKILL.md) |

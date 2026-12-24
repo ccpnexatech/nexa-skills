@@ -83,6 +83,7 @@ Depois, em cada pasta, abra o Claude e peça:
 | melhorar hierarquia, formulário e estados | `professional-ui` | `no-ai-design-slop` |
 | uma tela nova, com rota e dados | `nextjs-feature` ou `mobile-expo-feature` | `shared-components` |
 | componente, tema ou tradução | `shared-components` | `professional-ui` |
+| ensinar a usar uma tela, no primeiro acesso | `guided-tour` | `shared-components` |
 | uma oferta e um botão | `landing-page` | `build-awwwards-quality-sites` |
 | o produto funcionando na página | `product-proof-saas` | `landing-page` |
 | impressionar pela direção de arte | `build-awwwards-quality-sites` | `landing-page` |
