@@ -46,7 +46,7 @@ export function LineChart({ trend }: { trend: Trend }) {
   }
 
   return (
-    <figure className={CARD}>
+    <figure data-tour="trend" className={CARD}>
       <figcaption>
         <h2 className="font-semibold text-lg">{peakHeadline(trend, text)}</h2>
         <p className="mt-1 text-muted">{subject}</p>

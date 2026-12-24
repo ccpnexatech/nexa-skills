@@ -10,6 +10,8 @@
 
 :root {
   color-scheme: light dark;
+  /* Behind dialogs and tours. Dark in both modes, because it hides instead of lighting. */
+  --shade: 10 12 24;
 }
 
 :root[data-mode="light"] {

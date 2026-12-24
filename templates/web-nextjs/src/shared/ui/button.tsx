@@ -6,6 +6,7 @@ const LOOKS = {
   action: 'bg-action text-on-action hover:opacity-90',
   accent: 'bg-accent text-on-accent hover:opacity-90',
   quiet: 'bg-soft text-ink hover:bg-line',
+  plain: 'text-muted hover:bg-soft hover:text-ink',
 } as const
 
 interface Props extends ComponentProps<'button'> {

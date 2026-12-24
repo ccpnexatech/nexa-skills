@@ -12,7 +12,7 @@ export function AttentionCard({ attention }: { attention: Attention }) {
   const [next, ...others] = history.state
 
   return (
-    <section className="rounded-card border border-line bg-soft p-6 sm:p-8">
+    <section data-tour="attention" className="rounded-card border border-line bg-soft p-6 sm:p-8">
       <h1 className="font-semibold text-2xl">
         {attentionHeadline(attention, history.state.length)}
       </h1>

@@ -27,7 +27,7 @@ export function RecordDetails({ records, row, onClose }: Props) {
       onClose={onClose}
       // The panel fills the dialog, so a click on the dialog itself is a click outside.
       onPointerDown={(event) => event.target === event.currentTarget && dialog.current?.close()}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-surface text-ink transition-[translate,opacity] duration-base backdrop:bg-ink/30 starting:translate-x-8 starting:opacity-0"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-surface text-ink transition-[translate,opacity] duration-base backdrop:bg-[rgb(var(--shade)/0.5)] starting:translate-x-8 starting:opacity-0"
     >
       <div className="min-h-full p-6 sm:p-8">
         <button

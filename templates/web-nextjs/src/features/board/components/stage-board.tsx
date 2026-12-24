@@ -36,7 +36,10 @@ export function StageBoard({ board }: { board: Board }) {
   return (
     <>
       <PageTitle title={boardHeadline(board, cards, text)} hint={t('board.hint')} />
-      <div className="-mx-5 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:px-0">
+      <div
+        data-tour="stages"
+        className="-mx-5 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:px-0"
+      >
         {board.stages.map((stage, index) => {
           const inStage = cards.filter((card) => card.stage === stage.id)
           return (

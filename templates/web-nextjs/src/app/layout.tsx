@@ -4,9 +4,13 @@ import type { Metadata } from 'next'
 import { readPreferences } from '@/shared/preferences/read'
 import { messagesFor, readText } from '@/shared/text/server'
 import { TextProvider } from '@/shared/text/text-provider'
+import { rememberTour } from '@/shared/tour/actions'
+import { GuidedTour } from '@/shared/tour/guided-tour'
+import { readSeenTours } from '@/shared/tour/seen'
 import { PreferencesMenu } from '@/shared/ui/preferences'
 import { Topbar } from '@/shared/ui/topbar'
 import { pagesOf, readSystem } from '@/system'
+import { toursOf } from '@/system/tours'
 import './globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,10 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const [{ locale, theme, mode }, system, { t }] = await Promise.all([
+  const [{ locale, theme, mode }, system, { t }, seen] = await Promise.all([
     readPreferences(),
     readSystem(),
     readText(),
+    readSeenTours(),
   ])
 
   return (
@@ -40,7 +45,10 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             label={t('nav.main')}
             pages={pagesOf(system, t('nav.dashboard'))}
           >
-            <PreferencesMenu systemTheme={system.theme} />
+            <div className="ml-auto flex items-center gap-1">
+              <GuidedTour tours={toursOf({ t })} seen={seen} onSeen={rememberTour} />
+              <PreferencesMenu systemTheme={system.theme} />
+            </div>
           </Topbar>
           <main id="content" className="mx-auto w-full max-w-7xl px-5 pt-6 pb-12 lg:px-10">
             {children}

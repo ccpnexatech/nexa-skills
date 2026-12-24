@@ -51,6 +51,10 @@ O botão de preferências troca o idioma (português, inglês ou espanhol), a co
 
 Tudo vem de `src/design`, igual ao do app. Os testes recusam cor solta, frase dentro de componente, animação que mexe no layout e contraste baixo.
 
+## Passo a passo
+
+Cada tela se explica na primeira visita, e o botão "?" abre a explicação de novo. Para criar ou mudar: marque o elemento com `data-tour`, liste o passo em `src/system/tours.ts` e escreva as duas frases nos três idiomas. Um teste avisa quando falta alguma parte. O que já foi visto fica em um cookie, até o seu sistema ter contas.
+
 ## Antes de usar
 
 O site espera uma API em `API_URL`. Use o modelo `backend-nestjs` ou `backend-laravel`. Sem ela, a página de agendamentos mostra um aviso.

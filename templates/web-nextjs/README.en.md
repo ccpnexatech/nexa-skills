@@ -51,6 +51,10 @@ The preferences button changes the language (Portuguese, English or Spanish), th
 
 Everything comes from `src/design`, the same as in the app. The tests refuse a loose color, a sentence inside a component, an animation that moves the layout and low contrast.
 
+## Step by step
+
+Each screen explains itself on the first visit, and the "?" button opens the explanation again. To create or change one: mark the element with `data-tour`, list the step in `src/system/tours.ts` and write the two sentences in the three languages. A test warns when a part is missing. What was seen is kept in a cookie, until your system has accounts.
+
 ## Before using
 
 The site expects an API at `API_URL`. Use the `backend-nestjs` or `backend-laravel` template. Without it, the bookings page shows a notice.

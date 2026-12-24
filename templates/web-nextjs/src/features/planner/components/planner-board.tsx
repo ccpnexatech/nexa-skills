@@ -51,6 +51,7 @@ export function PlannerBoard({ plan }: { plan: Plan }) {
       <PageTitle title={pendingHeadline(planner.tasks, text)} hint={t('plan.hint')} />
       <section
         aria-label={t('plan.section')}
+        data-tour="week"
         className="rounded-card border border-line bg-surface"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">

@@ -12,7 +12,11 @@ export default async function DashboardPage() {
   return (
     <div className="grid gap-4">
       <AttentionCard attention={attention} />
-      <section aria-label={t('metrics.section')} className="grid gap-4 md:grid-cols-3">
+      <section
+        data-tour="kpis"
+        aria-label={t('metrics.section')}
+        className="grid gap-4 md:grid-cols-3"
+      >
         {kpis.map((kpi) => (
           <KpiCard key={kpi.label} kpi={kpi} />
         ))}

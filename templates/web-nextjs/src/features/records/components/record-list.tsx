@@ -19,7 +19,7 @@ export function RecordList({ records }: { records: Records }) {
 
   return (
     <>
-      <label className="relative mb-4 block max-w-md">
+      <label data-tour="search" className="relative mb-4 block max-w-md">
         <span className="sr-only">{records.searchLabel}</span>
         <Icon
           name="search"
@@ -65,7 +65,7 @@ function Table({ records, rows, onOpen }: TableProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-card border border-line bg-surface">
+    <div data-tour="list" className="overflow-hidden rounded-card border border-line bg-surface">
       <table className="w-full text-left">
         <thead className="hidden text-muted text-sm md:table-header-group">
           <tr className="border-line border-b">

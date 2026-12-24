@@ -28,10 +28,10 @@ export default async function BookingsPage() {
     <>
       <PageTitle title={bookings.title} hint={bookings.hint} />
       <div className="grid items-start gap-4 md:grid-cols-12">
-        <section aria-label={t('booking.new')} className={`${CARD} md:col-span-5`}>
+        <section data-tour="form" aria-label={t('booking.new')} className={`${CARD} md:col-span-5`}>
           <AppointmentForm action={scheduleAppointment} />
         </section>
-        <section aria-labelledby="agenda" className={`${CARD} md:col-span-7`}>
+        <section data-tour="list" aria-labelledby="agenda" className={`${CARD} md:col-span-7`}>
           <h2 id="agenda" className="mb-6 font-semibold text-lg">
             {t('booking.list')}
           </h2>

@@ -13,7 +13,7 @@ export async function PreferencesMenu({ systemTheme }: { systemTheme: string }) 
   const color = theme ?? systemTheme
 
   return (
-    <div className="ml-auto">
+    <div>
       <button
         type="button"
         popoverTarget="preferences"
