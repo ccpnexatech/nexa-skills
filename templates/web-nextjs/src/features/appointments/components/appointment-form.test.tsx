@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import messages from '@/design/locales/pt-BR.json'
 import { TextProvider } from '@/shared/text/text-provider'
@@ -46,7 +46,7 @@ describe('AppointmentForm', () => {
 
     const problem = await screen.findByText(/já foi reservado/)
     expect(time().getAttribute('aria-describedby')).toBe(problem.id)
-    expect(document.activeElement).toBe(time())
+    await waitFor(() => expect(document.activeElement).toBe(time()))
     expect(name().value).toBe('Ana')
   })
 
@@ -56,7 +56,7 @@ describe('AppointmentForm', () => {
 
     expect(await screen.findByText('Escreva o nome de quem vem.')).toBeTruthy()
     expect(screen.getByText('Escolha o dia e a hora.')).toBeTruthy()
-    expect(document.activeElement).toBe(name())
+    await waitFor(() => expect(document.activeElement).toBe(name()))
     expect(action).not.toHaveBeenCalled()
   })
 })
