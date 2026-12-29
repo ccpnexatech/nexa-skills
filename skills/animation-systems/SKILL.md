@@ -45,10 +45,15 @@ Exits run shorter than entrances. Stagger 40 to 90 ms per item, and cap the tota
 | Scale and fade | popover, menu | 0.98 to 1, from the trigger's side |
 | Slide | drawer, step | `translate` from the edge it belongs to |
 | Shared element | tab indicator, card to detail | FLIP or View Transitions |
+| Glide | the selected item of a menu or tab bar | one highlight moves, instead of one going out and another lighting up |
+| Pop | a small thing just chosen or finished | 0.86 to 1 with a slight overshoot, in place |
 
 ## Rules
 
 - Animate `transform` and `opacity`. Animating size or position forces layout.
+- Overshoot only on a small object that stays where it is. What crosses the screen arrives without bouncing.
+- One eye-catching movement per component.
+- Never make a result depend on the end of an animation. With reduced motion it ends at once.
 - Interruptible: reversing a hover or closing a half-open menu continues from the current state.
 - Never delay input or move a target the person is about to press.
 - Reduced motion shows the final state. It never hides content. Parallax, scrubbed scenes and pinning turn off. A progress indicator that only follows the scroll may stay.

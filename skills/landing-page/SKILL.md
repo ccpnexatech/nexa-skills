@@ -29,9 +29,15 @@ Above the fold: outcome headline, one or two sentences on what it is and for who
 
 Below, pick what this audience needs, in the order they would ask: the problem, how it works, outcomes, proof beside the claim it supports, price or terms, objections, and the same action again. Do not include a section because landing pages usually have it.
 
+Repeat one visual idea taken from the product, instead of a new effect in each section. Light, glass and particles do not replace the product.
+
+The footer is for who read everything and did not decide: the same action, the contact of a person, and the links that inspire trust (terms, privacy, company). Links of 14 px or more. A giant name only if the rest is already there.
+
 ## Copy
 
 - Concrete beats broad: "Close the month in 15 minutes" says more than "Streamline your finance". Use a number only if it is true.
+- Put a competitor's name in the headline. If it still fits, rewrite it. "The platform for the era of" fits everyone.
+- Best of all is a headline that can be obeyed right there, with the product working below it: "Move a wall. See what changes."
 - Say what the person gets, then the feature that gives it.
 - Buttons name the result: "Book a demo", "Get the checklist". Not "Submit".
 - If traffic comes from an ad, repeat the ad's promise in the hero.
