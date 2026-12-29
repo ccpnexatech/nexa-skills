@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react'
 import { Pressable, Text, useWindowDimensions, View } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import { touch } from '../feedback/touch'
 import { Icon } from './icon'
@@ -72,6 +77,10 @@ export function SwipeRow({ label, forward, back, onPress, children }: Props) {
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }))
   const forwardStyle = useAnimatedStyle(() => ({ opacity: x.get() > 0 ? 1 : 0 }))
   const backStyle = useAnimatedStyle(() => ({ opacity: x.get() < 0 ? 1 : 0 }))
+  // The icon grows with the distance and is whole when letting go will do something.
+  const icon = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(Math.abs(x.get()), [0, THRESHOLD], [0.6, 1], 'clamp') }],
+  }))
   const actions = [
     ...(forward ? [{ name: 'forward', label: forward.label }] : []),
     ...(back ? [{ name: 'back', label: back.label }] : []),
@@ -81,14 +90,18 @@ export function SwipeRow({ label, forward, back, onPress, children }: Props) {
     <View className="overflow-hidden">
       <Animated.View style={[{ position: 'absolute', inset: 0 }, forwardStyle]}>
         <View className="flex-1 flex-row items-center gap-2 bg-action px-5">
-          <Icon name="later" className="text-on-action" />
+          <Animated.View style={icon}>
+            <Icon name="later" className="text-on-action" />
+          </Animated.View>
           <Text className="font-semibold text-base text-on-action">{forward?.label}</Text>
         </View>
       </Animated.View>
       <Animated.View style={[{ position: 'absolute', inset: 0 }, backStyle]}>
         <View className="flex-1 flex-row items-center justify-end gap-2 bg-soft px-5">
           <Text className="font-semibold text-base text-ink">{back?.label}</Text>
-          <Icon name="earlier" className="text-ink" />
+          <Animated.View style={icon}>
+            <Icon name="earlier" className="text-ink" />
+          </Animated.View>
         </View>
       </Animated.View>
       <GestureDetector gesture={pan}>
