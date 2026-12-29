@@ -82,6 +82,8 @@ Depois, em cada pasta, abra o Claude e peça:
 | tirar enfeite e cara de IA | `no-ai-design-slop` | `professional-ui` |
 | melhorar hierarquia, formulário e estados | `professional-ui` | `no-ai-design-slop` |
 | uma tela nova, com rota e dados | `nextjs-feature` ou `mobile-expo-feature` | `shared-components` |
+| gesto, folha, confirmação e cara de aplicativo | `mobile-app-ui` | `mobile-expo-feature` |
+| escolher o que aproveitar de referências | `judge-references` | `audit-reference-originality` |
 | componente, tema ou tradução | `shared-components` | `professional-ui` |
 | ensinar a usar uma tela, no primeiro acesso | `guided-tour` | `shared-components` |
 | uma oferta e um botão | `landing-page` | `build-awwwards-quality-sites` |

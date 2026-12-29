@@ -102,6 +102,16 @@
         "get": "a spec with sizes, colors, copy and states"
       }
     },
+    "judge-references": {
+      "pt-BR": {
+        "ask": "olha esses sites e me diz o que dá pra aproveitar",
+        "get": "o bom e o ruim separados, com o motivo, e o que muda no projeto"
+      },
+      "en": {
+        "ask": "look at these sites and tell me what is worth using",
+        "get": "good and bad apart, with the reason, and what changes in the project"
+      }
+    },
     "golden-palette": {
       "pt-BR": {
         "ask": "gera uma paleta a partir desse azul",
@@ -250,6 +260,16 @@
       "en": {
         "ask": "this screen looks plain, make it more professional",
         "get": "better hierarchy, states, forms and copy"
+      }
+    },
+    "mobile-app-ui": {
+      "pt-BR": {
+        "ask": "essa tela do app parece site, deixa com cara de aplicativo",
+        "get": "uma resposta por tela, gestos certos e tudo perto do polegar"
+      },
+      "en": {
+        "ask": "this app screen feels like a website, make it feel like an app",
+        "get": "one answer per screen, the right gestures, all near the thumb"
       }
     },
     "no-ai-design-slop": {

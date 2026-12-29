@@ -82,6 +82,8 @@ Then, in each folder, open Claude and ask:
 | to remove decoration and the AI look | `no-ai-design-slop` | `professional-ui` |
 | better hierarchy, forms and states | `professional-ui` | `no-ai-design-slop` |
 | a new screen with route and data | `nextjs-feature` or `mobile-expo-feature` | `shared-components` |
+| gestures, sheets, confirmation and the feel of an app | `mobile-app-ui` | `mobile-expo-feature` |
+| to choose what to use from references | `judge-references` | `audit-reference-originality` |
 | a component, a theme or a translation | `shared-components` | `professional-ui` |
 | people to learn a screen on the first visit | `guided-tour` | `shared-components` |
 | one offer and one button | `landing-page` | `build-awwwards-quality-sites` |

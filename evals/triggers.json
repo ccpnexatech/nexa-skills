@@ -106,5 +106,11 @@
   ["quero um passo a passo mostrando como usar cada tela da ferramenta", "guided-tour"],
   ["no primeiro acesso, destaca os botões e explica o que cada um faz", "guided-tour"],
   ["add a product tour to the orders screen, only for attendants", "guided-tour"],
-  ["o cadastro está comprido, divide em três etapas", "nextjs-feature"]
+  ["o cadastro está comprido, divide em três etapas", "nextjs-feature"],
+  ["a tela do app parece um site apertado, deixa com cara de aplicativo", "mobile-app-ui"],
+  ["no aplicativo, excluir a conta tem que ser difícil de fazer sem querer. qual gesto eu uso?", "mobile-app-ui"],
+  ["which gesture fits rescheduling a visit in our phone app, drag or tap?", "mobile-app-ui"],
+  ["olha essas nove galerias e separa referência boa de ruim", "judge-references"],
+  ["trouxe uns sites de inspiração, o que dá pra aproveitar no nosso produto?", "judge-references"],
+  ["o site ficou pronto. está parecido demais com a referência?", "audit-reference-originality"]
 ]
