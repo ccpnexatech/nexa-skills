@@ -55,4 +55,12 @@ Open the rendered result at a phone width and a desktop width and check:
 - the states this flow needs exist: hover, focus, loading, empty, error, disabled, success;
 - every remaining decorative layer has a reason you can say in one sentence.
 
+Run the check from this skill's folder on what you changed. It names the file and line of the habits that code can show, such as small text, purple gradients and emoji. It does not judge composition: an empty list is not a good design.
+
+```bash
+node scripts/check-screen.mjs <file or folder>
+```
+
+To keep one on purpose, write `design-ok: reason` beside it.
+
 Report what you removed or corrected and why. No authorship guess and no taste score.
