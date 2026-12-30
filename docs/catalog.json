@@ -105,11 +105,11 @@
     "golden-palette": {
       "pt-BR": {
         "ask": "gera uma paleta a partir desse azul",
-        "get": "as cores calculadas, com o contraste conferido"
+        "get": "fundo, cor sólida e destaque, com o contraste conferido"
       },
       "en": {
         "ask": "make a palette from this blue",
-        "get": "calculated colors with their contrast checked"
+        "get": "a background, a solid and a highlight, with their contrast checked"
       }
     },
     "shared-components": {
