@@ -15,7 +15,7 @@ You have an idea, but no project or no colors yet.
 | [`new-project-from-template`](../../skills/new-project-from-template/SKILL.md) | "start a new app for a clinic" | a ready folder, with tests and the right skills inside |
 | [`design-first-ui-prompting`](../../skills/design-first-ui-prompting/SKILL.md) | "help me write the prompt for a login screen" | a spec with sizes, colors, copy and states |
 | [`judge-references`](../../skills/judge-references/SKILL.md) | "look at these sites and tell me what is worth using" | good and bad apart, with the reason, and what changes in the project |
-| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "make a palette from this blue" | calculated colors with their contrast checked |
+| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "make a palette from this blue" | a background, a solid and a highlight, with their contrast checked |
 
 ## Build
 

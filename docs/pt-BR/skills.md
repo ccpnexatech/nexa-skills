@@ -15,7 +15,7 @@ Você tem uma ideia e ainda não tem projeto, ou não tem as cores.
 | [`new-project-from-template`](../../skills/new-project-from-template/SKILL.md) | "cria um projeto novo de app para uma clínica" | pasta pronta, com testes e as skills certas dentro |
 | [`design-first-ui-prompting`](../../skills/design-first-ui-prompting/SKILL.md) | "me ajuda a escrever o prompt da tela de login" | uma ficha com medidas, cores, textos e estados |
 | [`judge-references`](../../skills/judge-references/SKILL.md) | "olha esses sites e me diz o que dá pra aproveitar" | o bom e o ruim separados, com o motivo, e o que muda no projeto |
-| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "gera uma paleta a partir desse azul" | as cores calculadas, com o contraste conferido |
+| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "gera uma paleta a partir desse azul" | fundo, cor sólida e destaque, com o contraste conferido |
 
 ## Construir
 
