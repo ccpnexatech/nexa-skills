@@ -48,6 +48,8 @@ Before any screen, write:
 - A title states the reading. A button says what it does. An empty screen teaches the first step.
 - An error says what happened and what to do, without internal codes.
 - A number comes with period, comparison and goal.
+- Read every translated sentence aloud, in context. Machine translation turns "lint" into "fiapo". Currency, decimal mark and dates follow the language too.
+- Sample data agrees with itself: the total is the sum of the parts, and the selected period is the one on the axis.
 
 ## 5. Themes and access
 
@@ -79,4 +81,4 @@ Open the screen and answer with evidence, not from the code:
 6. In grayscale, is anything lost?
 7. Remove one line, one size and one color. Did it get worse? If not, leave them out.
 
-Report what you changed and what you could not check. For dashboards, see also `no-ai-design-slop`. For sources, see [references/sources.md](references/sources.md).
+Report what you changed and what you could not check. For phone apps, use `mobile-app-ui`. For dashboards, see also `no-ai-design-slop`. For sources, see [references/sources.md](references/sources.md).

@@ -14,7 +14,8 @@ Você tem uma ideia e ainda não tem projeto, ou não tem as cores.
 | --- | --- | --- |
 | [`new-project-from-template`](../../skills/new-project-from-template/SKILL.md) | "cria um projeto novo de app para uma clínica" | pasta pronta, com testes e as skills certas dentro |
 | [`design-first-ui-prompting`](../../skills/design-first-ui-prompting/SKILL.md) | "me ajuda a escrever o prompt da tela de login" | uma ficha com medidas, cores, textos e estados |
-| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "gera uma paleta a partir desse azul" | as cores calculadas, com o contraste conferido |
+| [`judge-references`](../../skills/judge-references/SKILL.md) | "olha esses sites e me diz o que dá pra aproveitar" | o bom e o ruim separados, com o motivo, e o que muda no projeto |
+| [`golden-palette`](../../skills/golden-palette/SKILL.md) | "gera uma paleta a partir desse azul" | fundo, cor sólida e destaque, com o contraste conferido |
 
 ## Construir
 
@@ -50,6 +51,7 @@ A tela existe e pode ficar melhor.
 | Skill | Você pede | Você recebe |
 | --- | --- | --- |
 | [`professional-ui`](../../skills/professional-ui/SKILL.md) | "essa tela está sem graça, deixa mais profissional" | hierarquia, estados, formulário e textos melhores |
+| [`mobile-app-ui`](../../skills/mobile-app-ui/SKILL.md) | "essa tela do app parece site, deixa com cara de aplicativo" | uma resposta por tela, gestos certos e tudo perto do polegar |
 | [`no-ai-design-slop`](../../skills/no-ai-design-slop/SKILL.md) | "tira a cara de IA dessa página" | enfeites sem função removidos, com o motivo |
 | [`beautiful-shadows`](../../skills/beautiful-shadows/SKILL.md) | "a sombra desses cards está pesada" | sombras em camadas, como variáveis |
 | [`css-border-gradient`](../../skills/css-border-gradient/SKILL.md) | "borda gradiente fina no plano escolhido" | borda que funciona em fundo sólido ou translúcido |
@@ -99,6 +101,7 @@ Você quer saber se está bom, com prova.
 | [`iterate-until-verified`](../../skills/iterate-until-verified/SKILL.md) | "só para quando todos os testes passarem" | lista do que passou e do que travou |
 | [`workflow-score-to-target`](../../skills/workflow-score-to-target/SKILL.md) | "dá nota para cada tela e leva para 8" | critérios, nota antes e nota depois |
 | [`optimize-web-animations`](../../skills/optimize-web-animations/SKILL.md) | "a página está travando ao rolar" | medição antes, correção e medição depois |
+| [`compare-design-with-build`](../../skills/compare-design-with-build/SKILL.md) | "o app ficou igual ao design que eu aprovei? quero idêntico" | as telas lado a lado, as diferenças e o que não foi comparado |
 
 ## Entregar
 
@@ -110,3 +113,5 @@ Está pronto para mostrar ou publicar.
 | [`workflow-ship-change`](../../skills/workflow-ship-change/SKILL.md) | "commita e abre o PR" | commit, PR e o que ainda falta |
 | [`publish-project-to-github`](../../skills/publish-project-to-github/SKILL.md) | "sobe essa pasta como open source" | busca por segredos, README, licença e repositório |
 | [`create-project-history`](../../skills/create-project-history/SKILL.md) | "documenta como esse projeto foi feito" | HISTORY.md com decisões, provas e créditos |
+| [`verify-mobile-release`](../../skills/verify-mobile-release/SKILL.md) | "revalida o app, o servidor e o banco do zero antes de publicar" | cada parte conferida em ordem, com prova e com o que falta |
+| [`repository-course`](../../skills/repository-course/SKILL.md) | "cria um curso 101 do projeto dentro do repositório" | aulas curtas, da ideia à publicação, com exercícios |

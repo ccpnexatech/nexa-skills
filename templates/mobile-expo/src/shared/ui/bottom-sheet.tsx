@@ -13,6 +13,8 @@ import { scheduleOnRN } from 'react-native-worklets'
 import { ThemeScope, useText } from '../preferences/preferences-provider'
 
 const HIDDEN = 900
+/** Leaving is faster than arriving. */
+const LEAVING = { duration: 180, easing: Easing.in(Easing.cubic) }
 const SLOW = { duration: 240, easing: Easing.out(Easing.cubic) }
 
 interface Props {
@@ -30,7 +32,7 @@ export function BottomSheet({ onClose, children }: Props) {
 
   const close = useCallback(() => {
     position.set(
-      withTiming(HIDDEN, SLOW, () => {
+      withTiming(HIDDEN, LEAVING, () => {
         scheduleOnRN(onClose)
       }),
     )

@@ -20,6 +20,7 @@
   ["melhora os estados de vazio, erro e carregando desse formulário", "professional-ui"],
   ["gera uma paleta a partir do azul #2F5FC4", "golden-palette"],
   ["troca as cores do sistema, quero algo mais calmo, roxo", "golden-palette"],
+  ["escolhe um fundo, uma cor sólida e uma de destaque para a logo, com teoria das cores", "golden-palette"],
   ["tira a cara de IA dessa página", "no-ai-design-slop"],
   ["simplifica esse dashboard, está genérico e cheio de enfeite, pode editar", "no-ai-design-slop"],
   ["cada tela do produto anima de um jeito, define durações e curvas padrão", "animation-systems"],
@@ -106,5 +107,17 @@
   ["quero um passo a passo mostrando como usar cada tela da ferramenta", "guided-tour"],
   ["no primeiro acesso, destaca os botões e explica o que cada um faz", "guided-tour"],
   ["add a product tour to the orders screen, only for attendants", "guided-tour"],
-  ["o cadastro está comprido, divide em três etapas", "nextjs-feature"]
+  ["o cadastro está comprido, divide em três etapas", "nextjs-feature"],
+  ["a tela do app parece um site apertado, deixa com cara de aplicativo", "mobile-app-ui"],
+  ["no aplicativo, excluir a conta tem que ser difícil de fazer sem querer. qual gesto eu uso?", "mobile-app-ui"],
+  ["which gesture fits rescheduling a visit in our phone app, drag or tap?", "mobile-app-ui"],
+  ["olha essas nove galerias e separa referência boa de ruim", "judge-references"],
+  ["trouxe uns sites de inspiração, o que dá pra aproveitar no nosso produto?", "judge-references"],
+  ["o site ficou pronto. está parecido demais com a referência?", "audit-reference-originality"],
+  ["compara o layout aprovado com o que está no app, quero idêntico", "compare-design-with-build"],
+  ["the built screens drifted from the approved mockups, find every difference", "compare-design-with-build"],
+  ["o app funciona no meu computador mas instalado do zero abre na tela errada, revalida a versão", "verify-mobile-release"],
+  ["we release the app and a database migration tomorrow, what should we check?", "verify-mobile-release"],
+  ["faz um guia 101 do produto no repositório, com aulas e exercícios, pra quem está chegando", "repository-course"],
+  ["write a course in the repo that teaches this product to new people, from idea to release", "repository-course"]
 ]
