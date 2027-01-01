@@ -112,5 +112,11 @@
   ["which gesture fits rescheduling a visit in our phone app, drag or tap?", "mobile-app-ui"],
   ["olha essas nove galerias e separa referência boa de ruim", "judge-references"],
   ["trouxe uns sites de inspiração, o que dá pra aproveitar no nosso produto?", "judge-references"],
-  ["o site ficou pronto. está parecido demais com a referência?", "audit-reference-originality"]
+  ["o site ficou pronto. está parecido demais com a referência?", "audit-reference-originality"],
+  ["compara o layout aprovado com o que está no app, quero idêntico", "compare-design-with-build"],
+  ["the built screens drifted from the approved mockups, find every difference", "compare-design-with-build"],
+  ["o app funciona no meu computador mas instalado do zero abre na tela errada, revalida a versão", "verify-mobile-release"],
+  ["we release the app and a database migration tomorrow, what should we check?", "verify-mobile-release"],
+  ["faz um guia 101 do produto no repositório, com aulas e exercícios, pra quem está chegando", "repository-course"],
+  ["write a course in the repo that teaches this product to new people, from idea to release", "repository-course"]
 ]

@@ -591,6 +591,36 @@
         "ask": "document how this project was made",
         "get": "HISTORY.md with decisions, evidence and credits"
       }
+    },
+    "compare-design-with-build": {
+      "pt-BR": {
+        "ask": "o app ficou igual ao design que eu aprovei? quero idêntico",
+        "get": "as telas lado a lado, as diferenças e o que não foi comparado"
+      },
+      "en": {
+        "ask": "does the app match the design I approved?",
+        "get": "screens side by side, the differences and what was not compared"
+      }
+    },
+    "verify-mobile-release": {
+      "pt-BR": {
+        "ask": "revalida o app, o servidor e o banco do zero antes de publicar",
+        "get": "cada parte conferida em ordem, com prova e com o que falta"
+      },
+      "en": {
+        "ask": "check the app, server and database from scratch before the release",
+        "get": "each part checked in order, with proof and with what is missing"
+      }
+    },
+    "repository-course": {
+      "pt-BR": {
+        "ask": "cria um curso 101 do projeto dentro do repositório",
+        "get": "aulas curtas, da ideia à publicação, com exercícios"
+      },
+      "en": {
+        "ask": "write a 101 course about this project in the repository",
+        "get": "short lessons, from the idea to the release, with exercises"
+      }
     }
   }
 }

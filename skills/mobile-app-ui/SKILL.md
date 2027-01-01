@@ -27,7 +27,7 @@ When time matters, draw time: a "now" mark on a line reads faster than a list of
 
 - One question, one large answer, one main action near the thumb. The rest is small.
 - Lists go from edge to edge, with a thin line. A card is for something that can be picked up, opened or moved alone.
-- Three to five tabs, icon and word. A tab shows places, never actions.
+- Three to five tabs. A tab shows places, never actions. Icon and word by default. Icons alone only for shapes everyone knows, with a name for the screen reader and a label while holding.
 - Details of an item open in a sheet, and the list stays where it was. A new task opens a screen.
 - Sheet: content first, grabber visible, closes by dragging, by touching outside and by going back.
 - A long choice becomes a sentence with replaceable parts ("Remind me **10 minutes** before **every session**"), one part at a time.
@@ -39,7 +39,8 @@ When time matters, draw time: a "now" mark on a line reads faster than a list of
 |---|---|---|
 | Can be undone | one tap, then Undo for 6 s | "Are you sure?" |
 | Changes something else too | show the result first ("5 min go to the review"), then Apply | applying while the finger moves |
-| Cannot be undone | hold for 1 to 1.5 s, saying what is lost | a red button beside a grey one |
+| Cannot be undone | a confirmation that says what is lost, with the verb on the button | "Are you sure?" with Yes and No |
+| Cannot be undone, and repeated by trained staff | hold for 1 to 1.5 s, with the hint in view | a dialog at every item |
 | Spends money or sends to others | slide, with amount and recipient in view | a swipe hidden in a list |
 | Repeated on many rows | swipe the row | opening each one |
 | Picks a time or an amount | drag a ruler that snaps to steps | the keyboard |
@@ -74,7 +75,7 @@ One uncommon gesture per screen. A hidden gesture is a shortcut: the same action
 ## 6. Leave out
 
 - Greeting with name and photo at the top, in the place of the answer.
-- Four gray icons without words, in a floating pill over the last row of the list.
+- A floating bar over the last row of the list. Leave space under the list, or fade it.
 - Text below 14 px, and status in uppercase of 9 or 10 px.
 - A colored block for each number, all with the same weight.
 - Phone frames tilted and cut in the presentation: they hide whether the screen works.
@@ -84,7 +85,7 @@ One uncommon gesture per screen. A hidden gesture is a shortcut: the same action
 
 ## Example
 
-Request: "delete account button, make it safe". Holding shows the cost of the action, and a short touch explains itself:
+Request: "remove a badge at the gate, hundreds a day, without a dialog". Holding shows the cost of the action, and a short touch explains itself:
 
 ```tsx
 import { useState } from 'react'
@@ -136,7 +137,7 @@ export function HoldButton({ label, hint, onConfirm }: Props) {
 }
 ```
 
-`onLongPress` confirms, not the end of the animation. With reduced motion the bar fills at once, and the person still has to hold. A screen reader confirms with its own activation, so the label must say what is lost: "Delete account and 3 tickets".
+`onLongPress` confirms, not the end of the animation. With reduced motion the bar fills at once, and the person still has to hold. A screen reader confirms with its own activation, so the label must say what is lost: "Remove the badge of Ana". To delete an account, which a person does once, use the confirmation instead.
 
 ## Check
 

@@ -101,6 +101,7 @@ Você quer saber se está bom, com prova.
 | [`iterate-until-verified`](../../skills/iterate-until-verified/SKILL.md) | "só para quando todos os testes passarem" | lista do que passou e do que travou |
 | [`workflow-score-to-target`](../../skills/workflow-score-to-target/SKILL.md) | "dá nota para cada tela e leva para 8" | critérios, nota antes e nota depois |
 | [`optimize-web-animations`](../../skills/optimize-web-animations/SKILL.md) | "a página está travando ao rolar" | medição antes, correção e medição depois |
+| [`compare-design-with-build`](../../skills/compare-design-with-build/SKILL.md) | "o app ficou igual ao design que eu aprovei? quero idêntico" | as telas lado a lado, as diferenças e o que não foi comparado |
 
 ## Entregar
 
@@ -112,3 +113,5 @@ Está pronto para mostrar ou publicar.
 | [`workflow-ship-change`](../../skills/workflow-ship-change/SKILL.md) | "commita e abre o PR" | commit, PR e o que ainda falta |
 | [`publish-project-to-github`](../../skills/publish-project-to-github/SKILL.md) | "sobe essa pasta como open source" | busca por segredos, README, licença e repositório |
 | [`create-project-history`](../../skills/create-project-history/SKILL.md) | "documenta como esse projeto foi feito" | HISTORY.md com decisões, provas e créditos |
+| [`verify-mobile-release`](../../skills/verify-mobile-release/SKILL.md) | "revalida o app, o servidor e o banco do zero antes de publicar" | cada parte conferida em ordem, com prova e com o que falta |
+| [`repository-course`](../../skills/repository-course/SKILL.md) | "cria um curso 101 do projeto dentro do repositório" | aulas curtas, da ideia à publicação, com exercícios |

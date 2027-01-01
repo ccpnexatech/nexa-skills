@@ -84,6 +84,9 @@ Then, in each folder, open Claude and ask:
 | a new screen with route and data | `nextjs-feature` or `mobile-expo-feature` | `shared-components` |
 | gestures, sheets, confirmation and the feel of an app | `mobile-app-ui` | `mobile-expo-feature` |
 | to choose what to use from references | `judge-references` | `audit-reference-originality` |
+| to know if the product matches the approved design | `compare-design-with-build` | `image-to-code` |
+| to publish an app with its server and database | `verify-mobile-release` | `workflow-ship-change` |
+| to teach the whole product to newcomers | `repository-course` | `create-project-history` |
 | a component, a theme or a translation | `shared-components` | `professional-ui` |
 | people to learn a screen on the first visit | `guided-tour` | `shared-components` |
 | one offer and one button | `landing-page` | `build-awwwards-quality-sites` |
